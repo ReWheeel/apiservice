@@ -1,0 +1,16 @@
+package com.rewheel.apiservice.service;
+
+import com.rewheel.apiservice.dto.UserDTO;
+import org.springframework.data.domain.Page;
+
+import java.util.UUID;
+
+public interface UserService {
+    UserDTO createUser(UserDTO userDTO);
+    UserDTO getUserByUUID(UUID uuid);
+    UserDTO updateUser(UserDTO userDTO, UUID uuid);
+    String deleteUser(UUID uuid);
+    String updateUserPoints(UUID uuid, Integer points);
+
+    Page<UserDTO> getAllUsers(int page);
+}
