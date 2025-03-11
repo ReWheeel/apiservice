@@ -11,6 +11,6 @@ public interface UserService {
     UserDTO updateUser(UserDTO userDTO, UUID uuid);
     String deleteUser(UUID uuid);
     String updateUserPoints(UUID uuid, Integer points);
-
     Page<UserDTO> getAllUsers(int page);
+    UserDTO getMeByEmail(String username);
 }

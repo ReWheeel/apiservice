@@ -7,11 +7,14 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class ApiConstant {
 
-    // This is a constant class, so we should not have a public constructor
-    // Base path for the API
+    //* This is a constant class, so we should not have a public constructor
+    //*  Base path for the API
     @SuppressWarnings("java:S1075")
     public static final String API_BASE_PATH = "api/v1";
 
-    // Base path for users
+    //*  Base path for users
     public static final String USER_BASE_PATH = API_BASE_PATH + "/users";
+
+    //* Base path for authentication
+    public static final String AUTH_BASE_PATH = API_BASE_PATH + "/auth";
 }

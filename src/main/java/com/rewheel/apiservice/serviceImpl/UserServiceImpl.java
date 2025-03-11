@@ -99,4 +99,17 @@ public class UserServiceImpl implements UserService {
                 .build());
     }
 
+    @Override
+    public UserDTO getMeByEmail(String username) {
+        User user = userRepository.findByEmail(username).orElseThrow();
+        return UserDTO.builder()
+                .uuid(user.getUuid())
+                .nickname(user.getNickname())
+                .name(user.getName())
+                .email(user.getEmail())
+                .phone(user.getPhone())
+                .points(user.getPoints())
+                .build();
+    }
+
 }

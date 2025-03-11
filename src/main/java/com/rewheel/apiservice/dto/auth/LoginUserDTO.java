@@ -1,4 +1,4 @@
-package com.rewheel.apiservice.dto;
+package com.rewheel.apiservice.dto.auth;
 
 import lombok.Builder;
 import lombok.Getter;
