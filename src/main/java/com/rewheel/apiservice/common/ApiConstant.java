@@ -17,4 +17,7 @@ public class ApiConstant {
 
     //* Base path for authentication
     public static final String AUTH_BASE_PATH = API_BASE_PATH + "/auth";
+
+    //* Base path for friendships
+    public static final String FRIENDSHIP_BASE_PATH = API_BASE_PATH + "/friendships";
 }

@@ -20,6 +20,7 @@ public interface UserRepository  extends JpaRepository<User, UUID> {
     Page<User> findAll(Pageable pageable);
     Optional<User> findByEmail(String email);
 
+    Optional<User> findByUuid(UUID uuid);
     //* In this part I will search for users by their nickname, name, or email
     //* I create this function beacause JPA doesn't support search by multiple columns
     //* ItsDragon99(Oliver)

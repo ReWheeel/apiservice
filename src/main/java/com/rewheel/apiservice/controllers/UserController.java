@@ -47,6 +47,12 @@ public class UserController {
         return ResponseEntity.ok(message);
     }
 
+    @PutMapping("/{uuid}/points/{points}")
+    public ResponseEntity<String> updateUserPoints(@PathVariable UUID uuid, @RequestParam Integer points) {
+        String updatedUser = userService.updateUserPoints(uuid, points);
+        return ResponseEntity.ok(updatedUser);
+    }
+
 
 
 }

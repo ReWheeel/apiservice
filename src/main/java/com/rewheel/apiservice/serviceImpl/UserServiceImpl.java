@@ -2,6 +2,7 @@ package com.rewheel.apiservice.serviceImpl;
 
 import com.rewheel.apiservice.dto.UserDTO;
 import com.rewheel.apiservice.entity.User;
+import com.rewheel.apiservice.enums.UserRole;
 import com.rewheel.apiservice.exception.ResourceNotFound;
 import com.rewheel.apiservice.mapper.UserMapper;
 import com.rewheel.apiservice.repository.UserRepository;
@@ -116,5 +117,16 @@ public class UserServiceImpl implements UserService {
     public Optional<List<UserDTO>> searchUser(String search) {
         Optional<List<User>> users = userRepository.search(search);
         return users.map(UserMapper::mapToDTOList);
+    }
+
+    @Override
+    public UserDTO changeRole(UUID uuid, String role) {
+        User user = userRepository.findById(uuid).orElseThrow(
+                () -> new ResourceNotFound("User not found with UUID: " + uuid)
+        );
+        UserRole transformRole = role.toUpperCase().equals("ADMIN") ? UserRole.ADMIN : UserRole.USER;
+        user.setRole(transformRole);
+        User savedUser = userRepository.save(user);
+        return UserMapper.mapToDTO(savedUser);
     }
 }
