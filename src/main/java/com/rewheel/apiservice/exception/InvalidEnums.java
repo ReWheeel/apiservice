@@ -1,7 +1,7 @@
 package com.rewheel.apiservice.exception;
 
-public class InvalidEnum extends RuntimeException {
-    public InvalidEnum(String message) {
+public class InvalidEnums extends RuntimeException {
+    public InvalidEnums(String message) {
         super(message);
     }
 }

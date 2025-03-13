@@ -23,12 +23,12 @@ import java.util.UUID;
 @AllArgsConstructor
 public abstract class BaseEntity {
     // ! IMPORTANT
-    // I did some research in various repositories
-    // and their best practices, and there was always a "base" for the entities
-    // and  I had noticed was that the uuid and timestamps are repeated
-    // in most models, so that's why I created this file.
-    // I hope it's okay, if not, please let me know.
-    // @itsDragon99 (Oliver)
+    // ! I did some research in various repositories
+    // ! and their best practices, and there was always a "base" for the entities
+    // ! and  I had noticed was that the uuid and timestamps are repeated
+    // ! in most models, so that's why I created this file.
+    // ! 1 I hope it's okay, if not, please let me know.
+    // !  @itsDragon99 (Oliver)
 
     @Id
     @GeneratedValue

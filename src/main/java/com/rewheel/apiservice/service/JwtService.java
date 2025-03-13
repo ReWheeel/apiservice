@@ -9,4 +9,5 @@ public interface JwtService {
     String generateToken(Map<String, Object> extraClaims, UserDetails userDetails);
     boolean isTokenValid(String token, UserDetails userDetails);
     long getExpirationTime();
+
 }

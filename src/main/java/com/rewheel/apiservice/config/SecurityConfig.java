@@ -51,7 +51,6 @@ private final AuthenticationProvider authenticationProvider;
                 )
                 .authenticationProvider(authenticationProvider)
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
-//                .addFilterAfter(new CookieFilter(), UsernamePasswordAuthenticationFilter.class)
                 .build();
     }
 
