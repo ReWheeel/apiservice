@@ -21,12 +21,13 @@ public class Friendship extends BaseEntity {
     private FriendshipStatus status;
 
     @ManyToOne
-    @JoinColumn(name="user_uuid" , referencedColumnName = "uuid")
+    @JoinColumn(name = "user_uuid", referencedColumnName = "uuid")
     private User user;
 
     @ManyToOne
-    @JoinColumn(name="friend_uuid" , referencedColumnName = "uuid")
+    @JoinColumn(name = "friend_uuid", referencedColumnName = "uuid")
     private User friend;
+
 
 
 }

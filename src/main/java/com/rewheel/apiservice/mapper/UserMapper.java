@@ -6,6 +6,8 @@ import com.rewheel.apiservice.enums.UserRole;
 import com.rewheel.apiservice.exception.InvalidEnums;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -16,6 +18,7 @@ public class UserMapper {
     //* In this class, we have two methods: mapToDTO and mapToEntity.
     //* we will use these methods to convert User objects to UserDTO objects and vice versa.
     //* i see in famouse projects like spring boot, they use this pattern to convert objects to DTOs and vice versa.
+    //* ItsDragon99(Oliver)
     public static UserDTO mapToDTO(User user) {
         return UserDTO.builder()
                 .uuid(user.getUuid())
@@ -42,6 +45,7 @@ public class UserMapper {
                 .map(UserMapper::mapToEntity)
                 .collect(Collectors.toList());
     }
+
     public static UserRole mapToRole(String role) {
         try {
             return UserRole.valueOf(role.toUpperCase());
@@ -49,6 +53,8 @@ public class UserMapper {
             throw new InvalidEnums("Invalid role: " + role);
         }
     }
+
+
 
 
 }

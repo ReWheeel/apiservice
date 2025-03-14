@@ -33,5 +33,5 @@ public class FriendshipController {
         FriendshipDTO friendship = friendshipService.addFriendship(userFrom, userTo, status);
         return ResponseEntity.ok(friendship);
     }
-    
+
 }
