@@ -1,6 +1,10 @@
 package com.rewheel.apiservice.dto;
 
 import com.rewheel.apiservice.entity.User;
+import com.rewheel.apiservice.enums.PaymentMethod;
+import com.rewheel.apiservice.enums.TypePlan;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,13 +18,18 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class SuscriptionDTO {
-    private String plan;
-    private String payment;
+    private UUID uuid;
+
+    @Enumerated(EnumType.STRING)
+    private TypePlan plan;
+
+    @Enumerated(EnumType.STRING)
+    private PaymentMethod payment;
+
     private String description;
     private String price;
     private String start_date;
     private String end_date;
 
-    private List<User> users;
-    private List<EventDTO> events;
+
 }

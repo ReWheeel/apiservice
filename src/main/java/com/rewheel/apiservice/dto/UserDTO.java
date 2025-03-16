@@ -1,5 +1,7 @@
 package com.rewheel.apiservice.dto;
 
+import com.rewheel.apiservice.enums.PaymentMethod;
+import com.rewheel.apiservice.enums.UserRole;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -21,5 +23,8 @@ public class UserDTO {
 //    private String password;
     private String phone;
     private Integer points;
+    private UserRole role;
+    private PaymentMethod payment;
+
 
 }

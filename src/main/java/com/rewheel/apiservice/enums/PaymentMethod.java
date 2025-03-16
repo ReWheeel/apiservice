@@ -3,13 +3,14 @@ package com.rewheel.apiservice.enums;
 import lombok.Getter;
 
 @Getter
-public enum PaymentMethods {
+public enum PaymentMethod {
     PAYPAL("paypal"),
     STRIPE("stripe"),
-    MERCALOPAGO("mercalopago");
+    MERCADOPAGO("mercadopago");
 
-    private final String displayValue;
-    PaymentMethods(String displayValue) {
+   private final String displayValue;
+
+    PaymentMethod(String displayValue) {
         this.displayValue = displayValue;
     }
 }

@@ -1,10 +1,9 @@
 package com.rewheel.apiservice.entity;
 
 import com.rewheel.apiservice.common.BaseEntity;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import com.rewheel.apiservice.enums.PaymentMethod;
+import com.rewheel.apiservice.enums.TypePlan;
+import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
@@ -17,8 +16,13 @@ import java.util.List;
 @NoArgsConstructor
 @Table(name = "suscriptions")
 public class Suscription extends BaseEntity {
-    private  String plan;
-    private String payment;
+
+    @Enumerated(EnumType.STRING)
+    private TypePlan plan = TypePlan.BASIC;
+
+    @Enumerated(EnumType.STRING)
+    private PaymentMethod payment;
+
     private  String description;
     private  String price;
     private  String start_date;
@@ -29,5 +33,4 @@ public class Suscription extends BaseEntity {
 
     @OneToMany(mappedBy = "suscription", cascade = CascadeType.ALL , orphanRemoval = true)
     private List<Event> events;
-
 }

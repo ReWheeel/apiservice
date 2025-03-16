@@ -1,5 +1,8 @@
 package com.rewheel.apiservice.enums;
 
+import lombok.Getter;
+
+@Getter
 public enum UserRole {
     ADMIN("admin"),
     MODERATOR("mod"),

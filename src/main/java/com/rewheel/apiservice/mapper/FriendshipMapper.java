@@ -1,11 +1,8 @@
 package com.rewheel.apiservice.mapper;
 
 import com.rewheel.apiservice.dto.FriendshipDTO;
-import com.rewheel.apiservice.dto.UserDTO;
 import com.rewheel.apiservice.entity.Friendship;
-import com.rewheel.apiservice.entity.User;
 import com.rewheel.apiservice.enums.FriendshipStatus;
-import com.rewheel.apiservice.enums.UserRole;
 import com.rewheel.apiservice.exception.InvalidEnums;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
@@ -27,7 +24,7 @@ public class FriendshipMapper {
         return Friendship.builder()
                 .user(UserMapper.mapToEntity(friendshipDTO.getUser()))
                 .friend(UserMapper.mapToEntity(friendshipDTO.getFriend()))
-                .status(mapToStatus(friendshipDTO.getStatus()))
+                .status(statusParser(friendshipDTO.getStatus()))
                 .build();
     }
 
@@ -43,12 +40,13 @@ public class FriendshipMapper {
                 .collect(Collectors.toList());
     }
 
-    public static FriendshipStatus mapToStatus(String status) {
+    public static FriendshipStatus statusParser(String status) {
         try {
             return FriendshipStatus.valueOf(status.toUpperCase());
         } catch (IllegalArgumentException e) {
             throw new InvalidEnums("Invalid status: " + status);
         }
     }
+
 
 }

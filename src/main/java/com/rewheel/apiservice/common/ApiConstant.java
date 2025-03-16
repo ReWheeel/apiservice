@@ -29,4 +29,7 @@ public class ApiConstant {
 
     //* Base path for rewards
     public static final String REWARD_BASE_PATH = API_BASE_PATH + "/rewards";
+
+    //* Base path for suscriptions
+    public static final String SUSCRIPTION_BASE_PATH = API_BASE_PATH + "/suscriptions";
 }

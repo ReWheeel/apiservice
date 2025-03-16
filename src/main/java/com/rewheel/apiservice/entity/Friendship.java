@@ -12,7 +12,10 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @NoArgsConstructor
 @Table(name="friendships")
+@Getter
+
 public class Friendship extends BaseEntity {
+
     @Enumerated(EnumType.STRING)
     private FriendshipStatus status;
 

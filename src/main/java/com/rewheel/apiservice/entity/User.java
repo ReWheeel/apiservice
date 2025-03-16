@@ -1,6 +1,7 @@
 package com.rewheel.apiservice.entity;
 
 import com.rewheel.apiservice.common.BaseEntity;
+import com.rewheel.apiservice.enums.PaymentMethod;
 import com.rewheel.apiservice.enums.UserRole;
 import jakarta.persistence.*;
 import lombok.*;
@@ -41,6 +42,9 @@ public class User extends BaseEntity implements UserDetails {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private UserRole role = UserRole.USER;
+
+    @Enumerated(EnumType.STRING)
+    private PaymentMethod payment;
 
 
 //    @Override

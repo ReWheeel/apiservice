@@ -2,12 +2,11 @@ package com.rewheel.apiservice.mapper;
 
 import com.rewheel.apiservice.dto.UserDTO;
 import com.rewheel.apiservice.entity.User;
+import com.rewheel.apiservice.enums.PaymentMethod;
 import com.rewheel.apiservice.enums.UserRole;
 import com.rewheel.apiservice.exception.InvalidEnums;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -24,6 +23,7 @@ public class UserMapper {
                 .uuid(user.getUuid())
                 .email(user.getEmail())
                 .points(user.getPoints())
+                .role(user.getRole())
                 .build();
     }
 
@@ -32,6 +32,7 @@ public class UserMapper {
                 .uuid(userDTO.getUuid())
                 .email(userDTO.getEmail())
                 .points(userDTO.getPoints())
+                .role(getRole(userDTO.getRole().name()))
                 .build();
     }
 
@@ -46,14 +47,13 @@ public class UserMapper {
                 .collect(Collectors.toList());
     }
 
-    public static UserRole mapToRole(String role) {
+    public static UserRole getRole(String role) {
         try {
             return UserRole.valueOf(role.toUpperCase());
         } catch (IllegalArgumentException e) {
             throw new InvalidEnums("Invalid role: " + role);
         }
     }
-
 
 
 
