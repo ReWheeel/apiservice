@@ -2,19 +2,17 @@ package com.rewheel.apiservice.entity;
 
 import com.rewheel.apiservice.common.BaseEntity;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+import lombok.experimental.SuperBuilder;
 
 import java.util.Date;
 import java.util.List;
-
 @Entity
-@Getter
-@Setter
-@NoArgsConstructor
+@Data
+@SuperBuilder
 @AllArgsConstructor
+@NoArgsConstructor
+
 @Table(name = "events")
 public class Event extends BaseEntity{
     private String name;

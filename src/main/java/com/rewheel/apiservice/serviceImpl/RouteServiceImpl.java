@@ -6,13 +6,13 @@ import com.rewheel.apiservice.exception.ResourceNotFound;
 import com.rewheel.apiservice.mapper.RouteMapper;
 import com.rewheel.apiservice.repository.RouteRepository;
 import com.rewheel.apiservice.service.RouteService;
-import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
+
+
 import java.util.List;
 import java.util.UUID;
 
@@ -58,35 +58,48 @@ public class RouteServiceImpl implements RouteService {
     }
 
     @Override
-    public List<RouteDTO> getAllRoutesSortedByPoints {
-        Route route = routeRepository.findAllByOrderByPointsDesc()
+    public List<RouteDTO> getAllRoutesForUserSortedByPointsDesc(UUID uuid) {
+        List<Route> routes = routeRepository.findAllByUserUuidOrderByPointsDesc(uuid)
                 .orElseThrow(
-                        () -> new ResourceNotFound("Route not found with points: " + min + " - " + max)
+                        () -> new ResourceNotFound("Routes not found")
                 );
 
-        return List.of();
+        return RouteMapper.mapToRouteDTOList(routes);
     }
 
     @Override
-    public List<RouteDTO> getAllRoutesSortedByCreatedAt(String createdAt) {
-        return List.of();
-    }
-
-    @Override
-    public List<RouteDTO> getAllRoutesSortedByDistance(String distance) {
-        return List.of();
-    }
-
-    @Override
-    public List<RouteDTO> getAllRoutesSortedByDuration(String duration) {
-        return List.of();
-    }
-
-    @Override
-    public List<RouteDTO> getAllRoutesSortedByName(String name) {
-        List<Route> routes = routeRepository.findByName(name)
+    public List<RouteDTO> getAllRoutesForUserSortedByCreatedAt(UUID uuid) {
+        List<Route> routes = routeRepository.findAllByUserUuidOrderByCreatedAtDesc(uuid)
                 .orElseThrow(
-                        () -> new ResourceNotFound("Route not found with name: " + name)
+                        () -> new ResourceNotFound("Routes not found")
+                );
+        return RouteMapper.mapToRouteDTOList(routes);
+    }
+
+    @Override
+    public List<RouteDTO> getAllRoutesForUserSortedByDistance(UUID uuid) {
+        List<Route> routes = routeRepository.findAllByUserUuidOrderByDistanceKilometersDesc(uuid)
+                .orElseThrow(
+                        () -> new ResourceNotFound("Routes not found")
+                );
+        return RouteMapper.mapToRouteDTOList(routes);
+    }
+
+    @Override
+    public List<RouteDTO> getAllRoutesForUserSortedByDuration(UUID uuid) {
+        List<Route> routes = routeRepository.findAllByUserUuidOrderByDurationMinutesDesc(uuid)
+                .orElseThrow(
+                        () -> new ResourceNotFound("Routes not found")
+                );
+
+        return RouteMapper.mapToRouteDTOList(routes);
+    }
+
+    @Override
+    public List<RouteDTO> getAllRoutesForUserSortedByName(UUID uuid) {
+        List<Route> routes = routeRepository.findAllByUserUuidOrderByName(uuid)
+                .orElseThrow(
+                        () -> new ResourceNotFound("Route not found with UUID: " + uuid)
                 );
     return RouteMapper.mapToRouteDTOList(routes);
     }
@@ -95,15 +108,17 @@ public class RouteServiceImpl implements RouteService {
     public Page<RouteDTO> getAllRoutes(int page) {
         int size = 10;
         Page<Route> routes = routeRepository.findAll(PageRequest.of(page, size));
-        if(routes.isEmpty()) {
-            throw new ResourceNotFound("No routes found");
-        }
-      return routes.map(RouteMapper::mapToRouteDTO);
+
+        return RouteMapper.mapToRouteDTOPage(routes);
     }
 
     @Override
     public List<RouteDTO> getAllRoutesByUserUUID(UUID uuid) {
-        return List.of();
+        List<Route> routes = routeRepository.findAllByUserUuid(uuid)
+                .orElseThrow(
+                        () -> new ResourceNotFound("Routes not found")
+                );
+        return RouteMapper.mapToRouteDTOList(routes);
     }
 
 

@@ -3,10 +3,8 @@ package com.rewheel.apiservice.entity;
 import com.rewheel.apiservice.common.BaseEntity;
 import com.rewheel.apiservice.enums.UserRole;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+
 import java.util.List;
 import lombok.experimental.SuperBuilder;
 import org.springframework.security.core.GrantedAuthority;
@@ -15,11 +13,11 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.util.Collection;
 
 @Entity
-@Getter
-@Setter
+@Data
 @SuperBuilder
-@NoArgsConstructor
 @AllArgsConstructor
+@NoArgsConstructor
+@Getter
 @Table(name = "users")
 public class User extends BaseEntity implements UserDetails {
     @Column(unique = true, length = 36)

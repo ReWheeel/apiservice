@@ -4,6 +4,8 @@ import com.rewheel.apiservice.dto.RouteDTO;
 import com.rewheel.apiservice.entity.Route;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
+import org.springframework.data.domain.Page;
+
 
 import java.util.List;
 
@@ -40,4 +42,10 @@ public class RouteMapper {
                 .map(RouteMapper::mapToEntity)
                 .collect(java.util.stream.Collectors.toList());
     }
+
+    public static Page<RouteDTO> mapToRouteDTOPage(Page<Route> routes) {
+        return routes.map(RouteMapper::mapToRouteDTO);
+    }
+
+
 }

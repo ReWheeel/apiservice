@@ -20,4 +20,10 @@ public class ApiConstant {
 
     //* Base path for friendships
     public static final String FRIENDSHIP_BASE_PATH = API_BASE_PATH + "/friendships";
+
+    //* Base path for routes
+    public static final String ROUTE_BASE_PATH = API_BASE_PATH + "/routes";
+
+    //* Base path for businesses
+    public static final String BUSINESS_BASE_PATH = API_BASE_PATH + "/businesses";
 }

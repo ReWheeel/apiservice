@@ -38,7 +38,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public UserDTO updateUser(UserDTO userDTO, UUID uuid) {
-        User user = userRepository.findById(uuid).orElseThrow(
+        User user = userRepository.findByUuid(uuid).orElseThrow(
                 () -> new ResourceNotFound("User not found with UUID: " + uuid)
         );
         user = UserMapper.mapToEntity(userDTO);
@@ -114,9 +114,13 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public Optional<List<UserDTO>> searchUser(String search) {
-        Optional<List<User>> users = userRepository.search(search);
-        return users.map(UserMapper::mapToDTOList);
+    public List<UserDTO> searchUser(String search) {
+        List<User> users = userRepository.search(search)
+                .orElseThrow(
+                        () -> new ResourceNotFound("No user found with search: " + search)
+                );
+
+        return UserMapper.mapToDTOList(users);
     }
 
     @Override

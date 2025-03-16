@@ -3,18 +3,14 @@ package com.rewheel.apiservice.entity;
 import com.rewheel.apiservice.common.BaseEntity;
 import com.rewheel.apiservice.enums.FriendshipStatus;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import lombok.experimental.SuperBuilder;
 
-@Getter
-@Setter
+@Entity
+@Data
 @SuperBuilder
 @AllArgsConstructor
 @NoArgsConstructor
-@Entity
 @Table(name="friendships")
 public class Friendship extends BaseEntity {
     @Enumerated(EnumType.STRING)

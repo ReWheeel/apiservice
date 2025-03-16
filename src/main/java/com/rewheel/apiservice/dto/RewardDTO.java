@@ -5,17 +5,19 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.List;
+import java.math.BigInteger;
+import java.util.UUID;
 
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class RewardDTO {
+    private UUID uuid;
     private String description;
     private Boolean status;
-    private Integer points;
+    private BigInteger points;
     private String image_url;
-    private List<TransactionDTO> transactions;
-    private BusinessDTO business;
+
+    private UUID business_uuid;
 }

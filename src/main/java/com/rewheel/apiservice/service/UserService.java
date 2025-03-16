@@ -16,7 +16,7 @@ public interface UserService {
     Page<UserDTO> getAllUsers(int page);
     UserDTO getMeByEmail(String username);
 
-    Optional<List<UserDTO>> searchUser(String search);
+    List<UserDTO> searchUser(String search);
 
     UserDTO changeRole(UUID uuid, String role);
 }
