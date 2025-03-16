@@ -35,4 +35,7 @@ public class ApiConstant {
 
     //* Base path for transactions
     public static final String TRANSACTION_BASE_PATH = API_BASE_PATH + "/transactions";
+
+    //* Base path for events
+    public static final String EVENT_BASE_PATH = API_BASE_PATH + "/events";
 }

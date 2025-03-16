@@ -5,17 +5,22 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigInteger;
+import java.util.Date;
+import java.util.UUID;
+
 @Data
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class EventDTO {
+    private UUID uuid;
     private String name;
     private String description;
     private String location;
-    private String points_reward;
-    private String start_date;
-    private String end_date;
+    private BigInteger points_reward;
+    private Date start_date;
+    private Date end_date;
     private String image_url;
-    private String suscription_uuid;
+    private UUID suscription_uuid;
 }

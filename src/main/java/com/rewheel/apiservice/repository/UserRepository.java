@@ -33,8 +33,6 @@ public interface UserRepository  extends JpaRepository<User, UUID> {
         OR LOWER(u.email) LIKE LOWER(CONCAT('%', :keyword, '%'))
     )
     """)
-
-
     Optional<List<User>> search(@Param("keyword") String keyword);
 
 }

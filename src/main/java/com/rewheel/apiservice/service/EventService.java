@@ -1,4 +1,27 @@
 package com.rewheel.apiservice.service;
 
+
+import com.rewheel.apiservice.dto.EventDTO;
+import org.springframework.data.domain.Page;
+
+import java.math.BigInteger;
+import java.util.Date;
+import java.util.List;
+import java.util.UUID;
+
 public interface EventService {
+    EventDTO createEvent(EventDTO event);
+    EventDTO updateEvent(EventDTO eventDTO, UUID uuid);
+    EventDTO getEventByUUID(UUID uuid);
+    String deleteEvent(UUID uuid);
+
+    EventDTO getEventByName(String name);
+    List<EventDTO> getAllEventsByLocation(String location);
+    List<EventDTO> getAllEventsByPointsReward(BigInteger points_reward);
+    List<EventDTO> getAllEventsByStartDate(Date start_date);
+    List<EventDTO> getAllEventsByEndDate(Date end_date);
+    List<EventDTO> getEventBySuscriptionUUID(UUID uuid);
+
+    List<EventDTO> searchEvent(String search);
+    Page<EventDTO> getAllEvents(int page);
 }
