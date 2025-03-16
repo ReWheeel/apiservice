@@ -32,4 +32,7 @@ public class ApiConstant {
 
     //* Base path for suscriptions
     public static final String SUSCRIPTION_BASE_PATH = API_BASE_PATH + "/suscriptions";
+
+    //* Base path for transactions
+    public static final String TRANSACTION_BASE_PATH = API_BASE_PATH + "/transactions";
 }
