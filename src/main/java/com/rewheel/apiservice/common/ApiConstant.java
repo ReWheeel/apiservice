@@ -26,4 +26,7 @@ public class ApiConstant {
 
     //* Base path for businesses
     public static final String BUSINESS_BASE_PATH = API_BASE_PATH + "/businesses";
+
+    //* Base path for rewards
+    public static final String REWARD_BASE_PATH = API_BASE_PATH + "/rewards";
 }
