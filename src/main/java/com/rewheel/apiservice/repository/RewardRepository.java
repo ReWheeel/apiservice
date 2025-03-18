@@ -1,0 +1,23 @@
+package com.rewheel.apiservice.repository;
+
+import com.rewheel.apiservice.entity.Reward;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.math.BigInteger;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+public interface RewardRepository extends JpaRepository<Reward, UUID> {
+    Optional<Reward> findByUuid(UUID uuid);
+
+    Optional<List<Reward>> findALlByPoints(BigInteger points);
+
+//    Optional<Reward> findAllByBusinessAndUuid(Business business, UUID uuid);
+
+    Page<Reward> findAll(Pageable pageable);
+    Page<Reward> findAllByStatus(Boolean status, PageRequest pageRequest);
+}
