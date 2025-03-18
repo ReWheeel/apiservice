@@ -2,9 +2,11 @@ package com.rewheel.apiservice.serviceImpl;
 
 import com.rewheel.apiservice.dto.RouteDTO;
 import com.rewheel.apiservice.entity.Route;
+import com.rewheel.apiservice.entity.User;
 import com.rewheel.apiservice.exception.ResourceNotFound;
 import com.rewheel.apiservice.mapper.RouteMapper;
 import com.rewheel.apiservice.repository.RouteRepository;
+import com.rewheel.apiservice.repository.UserRepository;
 import com.rewheel.apiservice.service.RouteService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -21,9 +23,16 @@ import java.util.UUID;
 public class RouteServiceImpl implements RouteService {
 
     private final RouteRepository routeRepository;
+    private final UserRepository userRepository;
+
     @Override
     public RouteDTO createRoute(RouteDTO routeDTO) {
+        User user = userRepository.findByUuid(routeDTO.getUser_uuid())
+                .orElseThrow(
+                        () -> new ResourceNotFound("User not found with UUID: " + routeDTO.getUser_uuid())
+                );
         Route route = RouteMapper.mapToEntity(routeDTO);
+        route.setUser(user);
         Route savedRoute = routeRepository.save(route);
         return RouteMapper.mapToRouteDTO(route);
     }
@@ -43,8 +52,8 @@ public class RouteServiceImpl implements RouteService {
                 .orElseThrow(
                         () -> new ResourceNotFound("Route not found with UUID: " + uuid)
                 );
-        route = RouteMapper.mapToEntity(routeDTO);
-        return null;
+        route = RouteMapper.mapUpdateToEntity(route, routeDTO);
+        return RouteMapper.mapToRouteDTO(routeRepository.save(route));
     }
 
     @Override

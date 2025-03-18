@@ -2,6 +2,7 @@ package com.rewheel.apiservice.mapper;
 
 import com.rewheel.apiservice.dto.RouteDTO;
 import com.rewheel.apiservice.entity.Route;
+import com.rewheel.apiservice.repository.UserRepository;
 import lombok.AccessLevel;
 import lombok.NoArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -11,10 +12,12 @@ import java.util.List;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class RouteMapper {
+
     public static RouteDTO mapToRouteDTO(Route route) {
         return  RouteDTO.builder()
-                .distance_kilometers(route.getDistance_kilometers())
-                .duration_minutes(route.getDuration_minutes())
+                .uuid(route.getUuid())
+                .distance_kilometers(route.getDistanceKilometers())
+                .duration_minutes(route.getDurationMinutes())
                 .start_point(route.getStart_point())
                 .end_point(route.getEnd_point())
                 .points(route.getPoints())
@@ -24,13 +27,22 @@ public class RouteMapper {
     }
     public static Route mapToEntity(RouteDTO routeDTO) {
         return Route.builder()
-                .distance_kilometers(routeDTO.getDistance_kilometers())
-                .duration_minutes(routeDTO.getDuration_minutes())
+                .distanceKilometers(routeDTO.getDistance_kilometers())
+                .durationMinutes(routeDTO.getDuration_minutes())
                 .start_point(routeDTO.getStart_point())
                 .end_point(routeDTO.getEnd_point())
                 .points(routeDTO.getPoints())
                 .name(routeDTO.getName())
                 .build();
+    }
+    public static Route mapUpdateToEntity(Route route, RouteDTO routeDTO) {
+        route.setDistanceKilometers(routeDTO.getDistance_kilometers() != null ? routeDTO.getDistance_kilometers() : route.getDistanceKilometers());
+        route.setDurationMinutes(routeDTO.getDuration_minutes() != null ? routeDTO.getDuration_minutes() : route.getDurationMinutes());
+        route.setStart_point(routeDTO.getStart_point() != null ? routeDTO.getStart_point() : route.getStart_point());
+        route.setEnd_point(routeDTO.getEnd_point() != null ? routeDTO.getEnd_point() : route.getEnd_point());
+        route.setPoints(routeDTO.getPoints() != null ? routeDTO.getPoints() : route.getPoints());
+        route.setName(routeDTO.getName() != null ? routeDTO.getName() : route.getName());
+        return route;
     }
     public static List<RouteDTO> mapToRouteDTOList(List<Route> routes) {
         return routes.stream()

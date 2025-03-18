@@ -18,8 +18,9 @@ import static com.rewheel.apiservice.common.ApiConstant.ROUTE_BASE_PATH;
 public class RouteController {
     private final RouteService routeService;
 
-    @PostMapping
-    public ResponseEntity<RouteDTO> createRoute(@RequestBody RouteDTO routeDTO) {
+    @PostMapping("/user/{uuid}")
+    public ResponseEntity<RouteDTO> createRoute(@RequestBody RouteDTO routeDTO, @PathVariable UUID uuid) {
+        routeDTO.setUser_uuid(uuid);
         return ResponseEntity.ok(routeService.createRoute(routeDTO));
     }
 
@@ -53,7 +54,7 @@ public class RouteController {
         return ResponseEntity.ok(routeService.getAllRoutesForUserSortedByPointsDesc(uuid));
     }
 
-    @GetMapping("/user/{uuid}/created-at")
+    @GetMapping("/user/{uuid}/createdAt")
     public ResponseEntity<List<RouteDTO>> getRoutesSortedByCreatedAt(@PathVariable UUID uuid) {
         return ResponseEntity.ok(routeService.getAllRoutesForUserSortedByCreatedAt(uuid));
     }

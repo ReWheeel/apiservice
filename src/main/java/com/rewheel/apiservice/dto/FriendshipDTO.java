@@ -13,8 +13,6 @@ import lombok.NoArgsConstructor;
 public class FriendshipDTO {
     private UserDTO user;
     private UserDTO friend;
-    private String status;
-    private FriendshipStatus friendship;
-
+    private FriendshipStatus status;
 
 }

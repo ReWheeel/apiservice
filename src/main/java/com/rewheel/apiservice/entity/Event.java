@@ -19,9 +19,15 @@ public class Event extends BaseEntity{
     private String name;
     private String description;
     private String location;
-    private BigInteger points_reward;
-    private Date start_date;
-    private Date end_date;
+    private BigInteger points;
+
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(name = "start_date")
+    private Date startDate;
+
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(name = "end_date")
+    private Date endDate;
     private String image_url;
 
     @ManyToOne

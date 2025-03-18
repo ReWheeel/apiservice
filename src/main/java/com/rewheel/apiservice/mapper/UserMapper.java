@@ -1,8 +1,8 @@
 package com.rewheel.apiservice.mapper;
 
 import com.rewheel.apiservice.dto.UserDTO;
+import com.rewheel.apiservice.dto.auth.RegisterDTO;
 import com.rewheel.apiservice.entity.User;
-import com.rewheel.apiservice.enums.PaymentMethod;
 import com.rewheel.apiservice.enums.UserRole;
 import com.rewheel.apiservice.exception.InvalidEnums;
 import lombok.AccessLevel;
@@ -16,26 +16,57 @@ public class UserMapper {
 
     //* In this class, we have two methods: mapToDTO and mapToEntity.
     //* we will use these methods to convert User objects to UserDTO objects and vice versa.
-    //* i see in famouse projects like spring boot, they use this pattern to convert objects to DTOs and vice versa.
+    //* I see in famous projects like spring boot, they use this pattern to convert objects to DTOs and vice versa.
     //* ItsDragon99(Oliver)
     public static UserDTO mapToDTO(User user) {
+        UserDTO userDTO = mapWithoutFriendshipsToDTO(user);
+        userDTO.setFriendships(user.getFriendships() != null ? FriendshipMapper.mapToDTOList(user.getFriendships()) : null);
+        userDTO.setRoutes(user.getRoutes() != null ? RouteMapper.mapToRouteDTOList(user.getRoutes()) : null);
+        userDTO.setSuscription(user.getSuscription() != null ? SuscriptionMapper.mapToDTO(user.getSuscription()) : null);
+        return userDTO;
+    }
+
+    public static UserDTO mapWithoutFriendshipsToDTO(User user) {
         return UserDTO.builder()
                 .uuid(user.getUuid())
                 .email(user.getEmail())
                 .points(user.getPoints())
                 .role(user.getRole())
+                .phone(user.getPhone())
+                .name(user.getName())
+                .nickname(user.getNickname())
                 .build();
     }
+
 
     public static User mapToEntity(UserDTO userDTO) {
         return User.builder()
                 .uuid(userDTO.getUuid())
                 .email(userDTO.getEmail())
                 .points(userDTO.getPoints())
+                .phone(userDTO.getPhone())
+                .name(userDTO.getName())
+                .nickname(userDTO.getNickname())
                 .role(getRole(userDTO.getRole().name()))
                 .build();
     }
+    public static User mapUpdateToEntity(User user, UserDTO userDTO) {
+        user.setEmail(userDTO.getEmail() != null && !userDTO.getEmail().isEmpty() ? userDTO.getEmail() : user.getEmail());
+        user.setPoints(userDTO.getPoints() != null ? userDTO.getPoints() : user.getPoints());
+        user.setRole(userDTO.getRole() != null && !userDTO.getRole().name().isEmpty() ? getRole(userDTO.getRole().name()) : user.getRole());
+        user.setPhone(userDTO.getPhone() != null && !userDTO.getPhone().isEmpty() ? userDTO.getPhone() : user.getPhone());
+        user.setName(userDTO.getName() != null && !userDTO.getName().isEmpty() ? userDTO.getName() : user.getName());
+        user.setNickname(userDTO.getNickname() != null && !userDTO.getNickname().isEmpty() ? userDTO.getNickname() : user.getNickname());
+        return user;
+    }
 
+    public static  User mapRegisterToEntity(RegisterDTO registerDTO) {
+        return User.builder()
+                .role(UserRole.USER)
+                .email(registerDTO.getEmail())
+                .password(registerDTO.getPassword())
+                .build();
+    }
     public static List<UserDTO> mapToDTOList(List<User> users) {
         return users.stream()
                 .map(UserMapper::mapToDTO)

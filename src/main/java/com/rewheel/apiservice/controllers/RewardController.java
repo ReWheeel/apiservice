@@ -37,21 +37,10 @@ public class RewardController {
         return ResponseEntity.ok(reward);
     }
 
-    @GetMapping("/name/{name}")
-    public ResponseEntity<RewardDTO> getRewardByName(@PathVariable String name) {
-        RewardDTO reward = rewardService.getRewardByName(name);
-        return ResponseEntity.ok(reward);
-    }
 
-    @GetMapping("/points/{points}")
-    public ResponseEntity<List<RewardDTO>> getRewardByPoints(@PathVariable BigDecimal points) {
-        List<RewardDTO> rewards = rewardService.getRewardByPoints(points);
-        return ResponseEntity.ok(rewards);
-    }
-
-    @GetMapping("/status/{status}")
-    public ResponseEntity<List<RewardDTO>> getRewardByStatus(@PathVariable Boolean status) {
-        List<RewardDTO> rewards = rewardService.getRewardByStatus(status);
+    @GetMapping("/points")
+    public ResponseEntity<List<RewardDTO>> getRewardByPoints(@RequestParam BigDecimal points) {
+        List<RewardDTO> rewards = rewardService.getAllRewardsByPoints(points);
         return ResponseEntity.ok(rewards);
     }
 
@@ -73,9 +62,15 @@ public class RewardController {
         return ResponseEntity.ok(updatedReward);
     }
 
-    @GetMapping("/all-status")
-    public ResponseEntity<Page<RewardDTO>> findByStatus(@RequestParam Boolean status, @RequestParam int page) {
+    @GetMapping("/status")
+    public ResponseEntity<Page<RewardDTO>> findByStatus(@RequestParam(defaultValue = "true") Boolean status, @RequestParam(defaultValue = "0") int page) {
         Page<RewardDTO> rewards = rewardService.findByStatus(status, page);
+        return ResponseEntity.ok(rewards);
+    }
+
+    @GetMapping("/all")
+    public ResponseEntity<Page<RewardDTO>> getAllRewards(@RequestParam(defaultValue = "0") int page) {
+        Page<RewardDTO> rewards = rewardService.getAllRewards(page);
         return ResponseEntity.ok(rewards);
     }
 

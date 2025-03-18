@@ -30,7 +30,7 @@ public class GlobalExceptionHandler extends RuntimeException {
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorDetails> handleGenericException(Exception ex) {
         ErrorDetails errorDetails = new ErrorDetails(
-                "Upsi Dupsi! An unexpected error has ocurred" + ex.getMessage(),
+                "Upsi Dupsi! An unexpected error has ocurred " + ex.getMessage(),
                 LocalDateTime.now()
         );
         return new ResponseEntity<>(errorDetails, HttpStatus.INTERNAL_SERVER_ERROR);

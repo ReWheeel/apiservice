@@ -10,7 +10,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.List;
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.UUID;
 
 @Data
@@ -23,13 +24,13 @@ public class SuscriptionDTO {
     @Enumerated(EnumType.STRING)
     private TypePlan plan;
 
+
     @Enumerated(EnumType.STRING)
     private PaymentMethod payment;
 
     private String description;
     private String price;
-    private String start_date;
-    private String end_date;
-
+    private Date start_date;
+    private Date end_date;
 
 }

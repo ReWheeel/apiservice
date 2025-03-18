@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.awt.print.Pageable;
+import java.math.BigInteger;
 import java.util.UUID;
 
 import static com.rewheel.apiservice.common.ApiConstant.USER_BASE_PATH;
@@ -47,8 +48,8 @@ public class UserController {
         return ResponseEntity.ok(message);
     }
 
-    @PutMapping("/{uuid}/points/{points}")
-    public ResponseEntity<String> updateUserPoints(@PathVariable UUID uuid, @RequestParam Integer points) {
+    @PutMapping("/{uuid}/points")
+    public ResponseEntity<String> updateUserPoints(@PathVariable UUID uuid, @RequestParam BigInteger points) {
         String updatedUser = userService.updateUserPoints(uuid, points);
         return ResponseEntity.ok(updatedUser);
     }

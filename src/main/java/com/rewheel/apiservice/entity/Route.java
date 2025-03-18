@@ -15,8 +15,13 @@ import java.math.BigInteger;
 @Table(name="routes")
 public class Route extends BaseEntity {
     private String name;
-    private Double distance_kilometers;
-    private Double duration_minutes;
+
+    @Column(name = "distance_kilometers")
+    private Double distanceKilometers;
+
+    @Column(name = "duration_minutes")
+    private Double durationMinutes;
+
     private String start_point;
     private String end_point;
     private BigInteger points;

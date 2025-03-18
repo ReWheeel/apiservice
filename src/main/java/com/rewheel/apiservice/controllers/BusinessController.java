@@ -37,7 +37,7 @@ public class BusinessController {
         return ResponseEntity.ok(updatedBusiness);
     }
 
-    @PatchMapping("/{uuid}/status")
+    @PutMapping("/{uuid}/status")
     public ResponseEntity<BusinessDTO> updateBusinessStatus(@PathVariable UUID uuid, @RequestParam Boolean status) {
         BusinessDTO updatedBusiness = businessService.updateBusinessStatus(uuid, status);
         return ResponseEntity.ok(updatedBusiness);
@@ -103,8 +103,8 @@ public class BusinessController {
         return ResponseEntity.ok(business);
     }
 
-    @GetMapping
-    public ResponseEntity<Page<BusinessDTO>> getAllBusinesses(@RequestParam int page) {
+    @GetMapping("/all")
+    public ResponseEntity<Page<BusinessDTO>> getAllBusinesses(@RequestParam(defaultValue = "0") int page) {
         Page<BusinessDTO> businesses = businessService.getAllBusinesses(page);
         return ResponseEntity.ok(businesses);
     }

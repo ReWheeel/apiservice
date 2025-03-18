@@ -1,10 +1,14 @@
 package com.rewheel.apiservice.serviceImpl;
 
 import com.rewheel.apiservice.dto.TransactionDTO;
+import com.rewheel.apiservice.entity.Reward;
 import com.rewheel.apiservice.entity.Transaction;
+import com.rewheel.apiservice.entity.User;
 import com.rewheel.apiservice.exception.ResourceNotFound;
 import com.rewheel.apiservice.mapper.TransactionMapper;
+import com.rewheel.apiservice.repository.RewardRepository;
 import com.rewheel.apiservice.repository.TransactionRepository;
+import com.rewheel.apiservice.repository.UserRepository;
 import com.rewheel.apiservice.service.TransactionService;
 import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
@@ -12,17 +16,27 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
+import java.math.BigInteger;
 import java.util.List;
 import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public class TransactionServiceImpl implements TransactionService {
     private final TransactionRepository transactionRepository;
+    private final UserRepository userRepository;
+    private final RewardRepository rewardRepository;
     @Override
-    public TransactionDTO createTransaction(TransactionDTO transactionDTO) {
+    public TransactionDTO createTransaction(TransactionDTO transactionDTO, UUID user_uuid, UUID reward_uuid) {
+        User user =  userRepository.findByUuid(user_uuid).orElseThrow(
+                () -> new ResourceNotFound("User not found with UUID: " + user_uuid)
+        );
+        Reward reward = rewardRepository.findByUuid(reward_uuid).orElseThrow(
+                () -> new ResourceNotFound("Reward not found with UUID: " + reward_uuid)
+        );
         Transaction transaction = TransactionMapper.mapToEntity(transactionDTO);
-        Transaction savedTransaction = transactionRepository.save(transaction);
-        return TransactionMapper.mapToDTO(savedTransaction);
+        transaction.setUser(user);
+        transaction.setReward(reward);
+        return TransactionMapper.mapToDTO(transactionRepository.save(transaction));
     }
 
     @Override
@@ -38,9 +52,8 @@ public class TransactionServiceImpl implements TransactionService {
         Transaction transaction = transactionRepository.findByUuid(uuid).orElseThrow(
                 () -> new ResourceNotFound("Transaction not found with UUID: " + uuid)
         );
-        transaction = TransactionMapper.mapToEntity(transactionDTO);
-        Transaction savedTransaction = transactionRepository.save(transaction);
-        return TransactionMapper.mapToDTO(savedTransaction);
+        transaction = TransactionMapper.mapToUpdateEntity(transactionDTO, transaction);
+        return TransactionMapper.mapToDTO(transactionRepository.save(transaction));
     }
 
     @Override
@@ -78,21 +91,18 @@ public class TransactionServiceImpl implements TransactionService {
     }
 
     @Override
-    public Page<TransactionDTO> getAllTransactions(int page) {
+    public Page<TransactionDTO> getTransactionByPoints(BigInteger points, int page) {
         int size = 10;
-        Page<Transaction> transactions = transactionRepository.findAllTransactions(PageRequest.of(page, size));
-        if (transactions != null) {
-            return transactions.map(TransactionMapper::mapToDTO);
-        }
-        return null;
+        Page<Transaction> transactions = transactionRepository.findAllByPoints(points, PageRequest.of(page, size));
+        return transactions.map(TransactionMapper::mapToDTO);
     }
 
     @Override
-    public List<TransactionDTO> searchTransaction(String search) {
-
-        List <Transaction> transactions = transactionRepository.search(search).orElseThrow(
-                () -> new ResourceNotFound("Transaction not found with search: " + search)
-        );
-        return TransactionMapper.mapListToDTO(transactions);
+    public Page<TransactionDTO> getAllTransactions(int page) {
+        int size = 10;
+        Page<Transaction> transactions = transactionRepository.findAll(PageRequest.of(page, size));
+        return transactions.map(TransactionMapper::mapToDTO);
     }
+
+
 }

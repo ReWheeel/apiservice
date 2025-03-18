@@ -1,11 +1,11 @@
-CREATE TABLE routes (
+CREATE TABLE rewards (
     uuid UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    name VARCHAR(255) NOT NULL,
-    distance_kilometers DOUBLE NOT NULL,
-    duration_minutes DOUBLE NOT NULL,
-    start_point VARCHAR(255),
-    end_point VARCHAR(255),
+    description TEXT,
+    status BOOLEAN,
     points BIGINT,
-    user_uuid UUID NOT NULL,
-    FOREIGN KEY (user_uuid) REFERENCES users(uuid)
+    image_url VARCHAR(255),
+    business_uuid UUID,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (business_uuid) REFERENCES businesses(uuid)
 );

@@ -13,6 +13,11 @@ import java.util.stream.Collectors;
 
 public class BusinessMapper {
     public static BusinessDTO mapToDTO(Business business) {
+        BusinessDTO businessDTO = mapToDTOWithoutRewards(business);
+        businessDTO.setRewards(RewardMapper.mapToDTOListWithoutBusiness(business.getRewards()));
+        return businessDTO;
+    }
+    public static BusinessDTO mapToDTOWithoutRewards(Business business) {
         return BusinessDTO.builder()
                 .uuid(business.getUuid())
                 .name(business.getName())
@@ -35,6 +40,17 @@ public class BusinessMapper {
                 .website(businessDTO.getWebsite())
                 .status(businessDTO.getStatus())
                 .build();
+    }
+
+    public static  Business mapToUpdateEntity(Business business, BusinessDTO businessDTO) {
+        business.setName(businessDTO.getName() != null ? businessDTO.getName() : business.getName());
+        business.setEmail(businessDTO.getEmail() != null ? businessDTO.getEmail() : business.getEmail());
+        business.setCategory(businessDTO.getCategory() != null ? businessDTO.getCategory() : business.getCategory());
+        business.setLocation(businessDTO.getLocation() != null ? businessDTO.getLocation() : business.getLocation());
+        business.setPhone(businessDTO.getPhone() != null ? businessDTO.getPhone() : business.getPhone());
+        business.setWebsite(businessDTO.getWebsite() != null ? businessDTO.getWebsite() : business.getWebsite());
+        business.setStatus(businessDTO.getStatus() != null ? businessDTO.getStatus() : business.getStatus());
+        return business;
     }
 
     public static List<BusinessDTO> mapToDTOList(List<Business> businesses) {

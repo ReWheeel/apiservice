@@ -2,7 +2,6 @@ package com.rewheel.apiservice.service;
 
 import com.rewheel.apiservice.dto.RewardDTO;
 import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -14,10 +13,7 @@ public interface RewardService {
     String deleteReward(UUID uuid);
 
     RewardDTO getRewardByUuid(UUID uuid);
-    RewardDTO getRewardByName(String name);
 
-    List<RewardDTO> getRewardByPoints(BigDecimal points);
-    List<RewardDTO> getRewardByStatus(Boolean status);
 //    List<RewardDTO> getRewardByBusinessAndUuid(UUID uuid);
 
     RewardDTO updateReward(RewardDTO RewardDTO, UUID uuid);
@@ -27,6 +23,8 @@ public interface RewardService {
     //* Get all rewards
     //* for admin and moderators
     Page<RewardDTO> findByStatus(Boolean status,int page);
+    Page<RewardDTO> getAllRewards(int page);
+    List<RewardDTO> getAllRewardsByPoints(BigDecimal points);
 
 
 }

@@ -1,7 +1,6 @@
 package com.rewheel.apiservice.repository;
 
 import com.rewheel.apiservice.entity.Event;
-import lombok.Data;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -19,21 +18,22 @@ public interface EventRepository extends JpaRepository<Event, UUID> {
     Optional<Event> findByName(String name);
 
     Optional<List<Event>> findByLocation(String location);
-    Optional<List<Event>> findByPoints_reward(BigInteger points_reward);
-    Optional<List<Event>> findByStart_date(Date start_date);
-    Optional<List<Event>> findByEnd_date(Date end_date);
+    Optional<List<Event>> findAllByPoints(BigInteger points_reward);
+
+    Optional<List<Event>> findAllByStartDate(Date startDate);
+
+    Optional<List<Event>> findAllByEndDate(Date endDate);
 
     Optional<List<Event>> findBySuscription_uuid(UUID suscription_uuid);
-   @Query("""
-            SELECT e FROM Event e
-                    where(
-                        :keyword IS NULL OR :keyword= ''
-                        OR LOWER(e.name) LIKE LOWER(CONCAT('%', :keyword, '%'))
-                        OR LOWER(e.description) LIKE LOWER(CONCAT('%', :keyword, '%'))
-                        OR LOWER(e.location) LIKE LOWER(CONCAT('%', :keyword, '%'))
-                        OR LOWER(e.points_reward) LIKE LOWER(CONCAT('%', :keyword, '%'))
-                    )
-                    
-        """)
-    Optional<List<Event>> search(@Param("keyword") String keyword);
+    @Query("""
+         SELECT e FROM Event e
+         WHERE (
+             :keyword IS NULL OR :keyword = ''
+             OR LOWER(e.name) LIKE LOWER(CONCAT('%', :keyword, '%'))
+             OR LOWER(e.description) LIKE LOWER(CONCAT('%', :keyword, '%'))
+             OR LOWER(e.location) LIKE LOWER(CONCAT('%', :keyword, '%'))
+         )
+     """)
+    List<Event> search(@Param("keyword") String keyword);
+
 }

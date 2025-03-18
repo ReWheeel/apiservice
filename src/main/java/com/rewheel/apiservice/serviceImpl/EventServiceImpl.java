@@ -72,7 +72,7 @@ public class EventServiceImpl implements EventService {
 
     @Override
     public List<EventDTO> getAllEventsByPointsReward(BigInteger points_reward) {
-        List<Event> event = eventRepository.findByPoints_reward(points_reward).orElseThrow(
+        List<Event> event = eventRepository.findAllByPoints(points_reward).orElseThrow(
                 () -> new ResourceNotFound("Event not found with points_reward: " + points_reward)
         );
         return  EventMapper.mapToDTOList(event);
@@ -80,7 +80,7 @@ public class EventServiceImpl implements EventService {
 
     @Override
     public List<EventDTO> getAllEventsByStartDate(Date start_date) {
-        List<Event> event = eventRepository.findByStart_date(start_date).orElseThrow(
+        List<Event> event = eventRepository.findAllByStartDate(start_date).orElseThrow(
                 () -> new ResourceNotFound("Event not found with start_date: " + start_date)
         );
         return  EventMapper.mapToDTOList(event);
@@ -88,7 +88,7 @@ public class EventServiceImpl implements EventService {
 
     @Override
     public List<EventDTO> getAllEventsByEndDate(Date end_date) {
-        List <Event> event = eventRepository.findByEnd_date(end_date).orElseThrow(
+        List <Event> event = eventRepository.findAllByEndDate(end_date).orElseThrow(
                 () -> new ResourceNotFound("Event not found with end_date: " + end_date)
         );
         return  EventMapper.mapToDTOList(event);
@@ -105,9 +105,9 @@ public class EventServiceImpl implements EventService {
     @Override
     public List<EventDTO> searchEvent(String search) {
 
-        List<Event> event = eventRepository.search(search).orElseThrow(
-                () -> new ResourceNotFound("Event not found with search: " + search)
-        );
+        List<Event> event = eventRepository.search(search);
+        if(event.isEmpty())
+            throw new ResourceNotFound("Event not found with search: " + search);
         return  EventMapper.mapToDTOList(event);
     }
 

@@ -13,36 +13,49 @@ import com.rewheel.apiservice.repository.FriendshipRepository;
 import com.rewheel.apiservice.repository.UserRepository;
 import com.rewheel.apiservice.service.FriendshipService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.Stack;
 import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 public class FriendshipServiceImpl implements FriendshipService {
-    private FriendshipRepository friendshipRepository;
-    private UserRepository userRepository;
+    private final FriendshipRepository friendshipRepository;
+    private final UserRepository userRepository;
+
+    @Override
+    public Page<FriendshipDTO> getAllFriendships(int page) {
+        int size = 10;
+        Page<Friendship> friendships = friendshipRepository.findAll(PageRequest.of(page, size));
+        return friendships.map(FriendshipMapper::mapToDTO);
+
+    }
 
     @Override
     public FriendshipDTO addFriendship(UUID userFrom, UUID userTo, String status) {
-        Optional<Friendship> existingFriendship = friendshipRepository
-                                                        .hasFriendship(userFrom, userTo);
-        if (existingFriendship.isPresent()) {
-            Friendship friendship = existingFriendship.get();
-            switch (friendship.getStatus()) {
+        Friendship existingFriendship = friendshipRepository.hasFriendship(userFrom, userTo);
+        if(status.equals("REJECTED") && existingFriendship != null){
+            friendshipRepository.delete(existingFriendship);
+            return FriendshipMapper.mapToDTO(existingFriendship);
+        }
+        if (existingFriendship != null) {
+            switch (existingFriendship.getStatus()) {
                 case PENDING:
                     if ("ACCEPTED".equalsIgnoreCase(status)) {
-                        friendship.setStatus(FriendshipStatus.ACCEPTED);
+                        existingFriendship.setStatus(FriendshipStatus.ACCEPTED);
                     } else if ("REJECTED".equalsIgnoreCase(status)) {
-                        friendship.setStatus(FriendshipStatus.REJECTED);
-                        friendshipRepository.delete(friendship);
+                        existingFriendship.setStatus(FriendshipStatus.REJECTED);
+                        friendshipRepository.delete(existingFriendship);
                     } else {
                         throw new InvalidArgument("Check the status of the friendship");
                     }
-                    friendshipRepository.save(friendship);
-                    return FriendshipMapper.mapToDTO(friendship);
+                    friendshipRepository.save(existingFriendship);
+                    return FriendshipMapper.mapToDTO(existingFriendship);
                 case ACCEPTED:
                     throw new ResourceNotFound("Friendship already accepted");
                 case REJECTED:
@@ -51,12 +64,11 @@ public class FriendshipServiceImpl implements FriendshipService {
                     throw new InvalidArgument("Unexpected friendship status");
             }
         }
-
-        return createFriendship(userFrom, userTo, status);
+        return createFriendship(userFrom, userTo);
     }
 
     @Override
-    public List<FriendshipDTO> getAllFriendships(UUID userUUID) {
+    public List<FriendshipDTO> getAllMyFriendships(UUID userUUID) {
         List<Friendship> allMyFriends = friendshipRepository.findAllMyFriends(userUUID);
 
         if (allMyFriends.isEmpty()) {
@@ -77,15 +89,13 @@ public class FriendshipServiceImpl implements FriendshipService {
         return FriendshipMapper.mapToDTOList(allMyPendingFriends);
     }
 
-    private FriendshipDTO createFriendship(UUID userFrom, UUID userTo, String status) {
-        FriendshipStatus friendshipStatus = FriendshipStatus.valueOf(status.toUpperCase());
-
+    public FriendshipDTO createFriendship(UUID userFrom, UUID userTo) {
+        FriendshipStatus friendshipStatus = FriendshipStatus.valueOf("PENDING");
         User userToEntity = userRepository.findByUuid(userTo)
                 .orElseThrow(() -> new ResourceNotFound("User with UUID " + userTo + " not found"));
 
         User userFromEntity = userRepository.findByUuid(userFrom)
                 .orElseThrow(() -> new ResourceNotFound("User with UUID " + userFrom + " not found"));
-
         Friendship newFriendship = Friendship.builder()
                 .user(userFromEntity)
                 .friend(userToEntity)

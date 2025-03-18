@@ -6,7 +6,9 @@ import lombok.Getter;
 public enum PaymentMethod {
     PAYPAL("paypal"),
     STRIPE("stripe"),
-    MERCADOPAGO("mercadopago");
+    MERCADOPAGO("mercadopago"),
+    NOPAYMENT("nopayment");
+
 
    private final String displayValue;
 

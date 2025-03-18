@@ -12,6 +12,7 @@ import java.math.BigInteger;
 @SuperBuilder
 @AllArgsConstructor
 @NoArgsConstructor
+@ToString(exclude = {"user", "reward"})
 @Table(name = "transactions")
 public class Transaction extends BaseEntity {
     private String description;

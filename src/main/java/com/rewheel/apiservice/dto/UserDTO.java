@@ -1,13 +1,13 @@
 package com.rewheel.apiservice.dto;
 
-import com.rewheel.apiservice.enums.PaymentMethod;
 import com.rewheel.apiservice.enums.UserRole;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.time.LocalDateTime;
+import java.math.BigInteger;
+import java.util.List;
 import java.util.UUID;
 
 @Data
@@ -22,9 +22,12 @@ public class UserDTO {
     //! For security reasons, password should not be returned in the response
 //    private String password;
     private String phone;
-    private Integer points;
+    private BigInteger points;
     private UserRole role;
-    private PaymentMethod payment;
+
+    private SuscriptionDTO suscription;
+    private List<RouteDTO> routes;
+    private List<FriendshipDTO> friendships;
 
 
 }

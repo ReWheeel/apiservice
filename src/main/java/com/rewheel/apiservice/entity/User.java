@@ -6,12 +6,14 @@ import com.rewheel.apiservice.enums.UserRole;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.math.BigInteger;
 import java.util.List;
 import lombok.experimental.SuperBuilder;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
+import java.util.UUID;
 
 @Entity
 @Data
@@ -33,18 +35,16 @@ public class User extends BaseEntity implements UserDetails {
     @Column(unique = false, length = 60, nullable = true)
     private String password;
 
-    @Column(unique = true, nullable = true)
+    @Column(unique = true, nullable = true, length = 11)
     private String phone;
 
     @Column(unique = false, nullable = true, columnDefinition = "default 0")
-    private Integer points = 0;
+    private BigInteger points = BigInteger.valueOf(0);
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private UserRole role = UserRole.USER;
 
-    @Enumerated(EnumType.STRING)
-    private PaymentMethod payment;
 
 
 //    @Override
@@ -89,7 +89,7 @@ public class User extends BaseEntity implements UserDetails {
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Transaction> transactions;
 
-    @ManyToOne
+    @OneToOne
     @JoinColumn(name = "suscription_uuid", referencedColumnName = "uuid")
     private Suscription suscription;
 

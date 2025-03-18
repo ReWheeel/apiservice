@@ -12,6 +12,7 @@ import java.util.List;
 @SuperBuilder
 @AllArgsConstructor
 @NoArgsConstructor
+@ToString(exclude = "rewards")
 @Table(name = "businesses")
 public class Business extends BaseEntity {
     private String name;
@@ -22,7 +23,7 @@ public class Business extends BaseEntity {
     private String website;
     private Boolean status;
 
-    @OneToMany(mappedBy = "rewards", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "business", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Reward> rewards;
 
 }

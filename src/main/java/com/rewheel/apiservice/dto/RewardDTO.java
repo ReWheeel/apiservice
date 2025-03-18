@@ -20,4 +20,5 @@ public class RewardDTO {
     private String image_url;
 
     private UUID business_uuid;
+    private BusinessDTO business;
 }

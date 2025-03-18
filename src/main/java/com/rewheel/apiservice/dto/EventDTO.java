@@ -18,7 +18,7 @@ public class EventDTO {
     private String name;
     private String description;
     private String location;
-    private BigInteger points_reward;
+    private BigInteger points;
     private Date start_date;
     private Date end_date;
     private String image_url;

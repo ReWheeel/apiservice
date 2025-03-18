@@ -15,8 +15,8 @@ public class TransactionMapper {
                 .uuid(transaction.getUuid())
                 .description(transaction.getDescription())
                 .points(transaction.getPoints())
-                .user_uuid(transaction.getUser().getUuid())
-                .transaction_uuid(transaction.getReward().getUuid())
+                .user(UserMapper.mapToDTO(transaction.getUser()))
+                .reward(RewardMapper.mapToDTO(transaction.getReward()))
                 .build();
     }
     public static Transaction mapToEntity(TransactionDTO transactionDTO) {
@@ -27,6 +27,14 @@ public class TransactionMapper {
                 .build();
     }
 
+    public static Transaction mapToUpdateEntity(TransactionDTO transactionDTO, Transaction transaction) {
+        transaction.setUuid(transactionDTO.getUuid() != null ? transactionDTO.getUuid() : transaction.getUuid());
+        transaction.setDescription(transactionDTO.getDescription() != null ? transactionDTO.getDescription() : transaction.getDescription());
+        transaction.setPoints(transactionDTO.getPoints() != null ? transactionDTO.getPoints() : transaction.getPoints());
+        transaction.setUser(transactionDTO.getUser() != null ? UserMapper.mapToEntity(transactionDTO.getUser()) : transaction.getUser());
+        transaction.setReward(transactionDTO.getReward() != null ? RewardMapper.mapToEntity(transactionDTO.getReward()) : transaction.getReward());
+        return transaction;
+    }
     public static List<TransactionDTO> mapListToDTO(List<Transaction> transactions) {
         return transactions.stream()
                 .map(TransactionMapper::mapToDTO)

@@ -18,7 +18,7 @@ public class SuscriptionServiceImpl implements SuscriptionService {
 
     @Override
     public SuscriptionDTO getSuscriptionByUUID(UUID uuid) {
-        Suscription suscription = suscriptionRepository.findById(uuid).orElseThrow(
+        Suscription suscription = suscriptionRepository.findByUuid(uuid).orElseThrow(
                 () -> new ResourceNotFound("Suscription not found with UUID: " + uuid)
         );
         return SuscriptionMapper.mapToDTO(suscription);
@@ -26,7 +26,7 @@ public class SuscriptionServiceImpl implements SuscriptionService {
 
     @Override
     public SuscriptionDTO updateSuscription(SuscriptionDTO suscriptionDTO, UUID uuid) {
-        Suscription suscription = suscriptionRepository.findById(uuid).orElseThrow(
+        Suscription suscription = suscriptionRepository.findByUuid(uuid).orElseThrow(
                 () -> new ResourceNotFound("Suscription not found with UUID: " + uuid)
         );
         suscription = SuscriptionMapper.mapToEntity(suscriptionDTO);
@@ -36,7 +36,7 @@ public class SuscriptionServiceImpl implements SuscriptionService {
 
     @Override
     public String deleteSuscription(UUID uuid) {
-        Suscription suscription = suscriptionRepository.findById(uuid).orElseThrow(
+        Suscription suscription = suscriptionRepository.findByUuid(uuid).orElseThrow(
                 () -> new ResourceNotFound("Suscription not found with UUID: " + uuid)
         );
         suscriptionRepository.delete(suscription);

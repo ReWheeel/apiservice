@@ -17,7 +17,7 @@ public interface UserRepository  extends JpaRepository<User, UUID> {
     User findByNickname(String nickname);
     User findByPhone(String phone);
 //    User findByEmail(String email);
-    Page<User> findAll(Pageable pageable);
+//    Page<User> findAll(Pageable pageable);
     Optional<User> findByEmail(String email);
 
     Optional<User> findByUuid(UUID uuid);

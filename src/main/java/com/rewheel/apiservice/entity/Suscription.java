@@ -7,6 +7,8 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.List;
 
 @Entity
@@ -20,17 +22,37 @@ public class Suscription extends BaseEntity {
     @Enumerated(EnumType.STRING)
     private TypePlan plan = TypePlan.BASIC;
 
+    private  String description;
+
+
     @Enumerated(EnumType.STRING)
     private PaymentMethod payment;
 
-    private  String description;
     private  String price;
-    private  String start_date;
-    private  String end_date;
+    private Date start_date;
+    private Date end_date;
 
-    @OneToMany(mappedBy = "suscription", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<User> users;
+//    @OneToOne(mappedBy = "suscription", cascade = CascadeType.ALL, orphanRemoval = true)
+//    private User user;
 
     @OneToMany(mappedBy = "suscription", cascade = CascadeType.ALL , orphanRemoval = true)
     private List<Event> events;
+
+
+    @PrePersist
+    @PreUpdate
+    private void updateDescription() {
+        if (this.plan != null) {
+            this.description = this.plan.getDescription();
+        }
+    }
+
+    public void setPlan(TypePlan plan) {
+        this.plan = plan;
+        if (plan != null) {
+            this.description = plan.getDescription();
+        }
+    }
+
+
 }

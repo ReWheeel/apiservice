@@ -1,40 +1,46 @@
 package com.rewheel.apiservice.serviceImpl;
 
 import com.rewheel.apiservice.dto.RewardDTO;
+import com.rewheel.apiservice.entity.Business;
 import com.rewheel.apiservice.entity.Reward;
 import com.rewheel.apiservice.exception.ResourceNotFound;
 import com.rewheel.apiservice.mapper.RewardMapper;
+import com.rewheel.apiservice.repository.BusinessRepository;
 import com.rewheel.apiservice.repository.RewardRepository;
 import com.rewheel.apiservice.service.RewardService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 public class RewardServiceImpl implements RewardService {
     private final RewardRepository rewardRepository;
+    private final BusinessRepository businessRepository;
 
     @Override
-    public RewardDTO createReward(RewardDTO RewardDTO) {
-        Reward reward = RewardMapper.mapToEntity(RewardDTO);
-        Reward savedReward = rewardRepository.save(reward);
-        return RewardMapper.mapToDTO(savedReward);
+    public RewardDTO createReward(RewardDTO rewardDTO) {
+        Reward reward = RewardMapper.mapToEntity(rewardDTO);
+        Business business = businessRepository.findByUuid(rewardDTO.getBusiness_uuid()).orElseThrow(
+                () -> new ResourceNotFound("Business not found with UUID: " + reward.getBusiness().getUuid())
+        );
+        reward.setBusiness(business);
+        return RewardMapper.mapToDTO(rewardRepository.save(reward));
     }
 
     @Override
     public String deleteReward(UUID uuid) {
-        Reward reward = rewardRepository.findById(uuid).orElseThrow(
+        Reward reward = rewardRepository.findByUuid(uuid).orElseThrow(
                 () -> new ResourceNotFound("Reward not found with UUID: " + uuid)
         );
         rewardRepository.delete(reward);
-        return "The reward with UUID: " + uuid+ "reward: "+ reward +  " has been deleted";
+        return "The reward with UUID: " + uuid+ "reward: "+ reward.toString() +  " has been deleted";
     }
 
     @Override
@@ -45,16 +51,10 @@ public class RewardServiceImpl implements RewardService {
         return RewardMapper.mapToDTO(reward);
     }
 
-    @Override
-    public RewardDTO getRewardByName(String name) {
-        Reward reward = rewardRepository.findByName(name).orElseThrow(
-                () -> new ResourceNotFound("Reward not found with name: " + name)
-        );
-        return RewardMapper.mapToDTO(reward);
-    }
+
 
     @Override
-    public List<RewardDTO> getRewardByPoints(BigDecimal points) {
+    public List<RewardDTO> getAllRewardsByPoints(BigDecimal points) {
         List<Reward> rewards = rewardRepository.findALlByPoints(points.toBigInteger()).orElseThrow(
                 () -> new ResourceNotFound("Reward not found with points: " + points)
         );
@@ -63,22 +63,12 @@ public class RewardServiceImpl implements RewardService {
 
 
     @Override
-    public List<RewardDTO> getRewardByStatus(Boolean status) {
-        List <Reward> rewards = rewardRepository.findAllByStatus(status).orElseThrow(
-                () -> new ResourceNotFound("Reward not found with status: " + status)
-        );
-        return RewardMapper.mapToDTOList(rewards);
-    }
-
-
-    @Override
-    public RewardDTO updateReward(RewardDTO RewardDTO, UUID uuid) {
+    public RewardDTO updateReward(RewardDTO rewardDTO, UUID uuid) {
         Reward reward = rewardRepository.findByUuid(uuid).orElseThrow(
                 () -> new ResourceNotFound("Reward not found with UUID: " + uuid)
         );
-        reward = RewardMapper.mapToEntity(RewardDTO);
-        Reward savedReward = rewardRepository.save(reward);
-        return RewardMapper.mapToDTO(savedReward);
+        reward = RewardMapper.mapToUpdateEntity(reward, rewardDTO);
+        return RewardMapper.mapToDTO(rewardRepository.save(reward));
     }
 
     @Override
@@ -103,6 +93,15 @@ public class RewardServiceImpl implements RewardService {
 
     @Override
     public Page<RewardDTO> findByStatus(Boolean status, int page) {
+        int size = 10;
+        Page<Reward> rewards = rewardRepository.findAllByStatus(
+                status, PageRequest.of(page, size)
+        );
+        return rewards.map(RewardMapper::mapToDTO);
+    }
+
+    @Override
+    public Page<RewardDTO> getAllRewards(int page) {
         int size = 10;
         Page<Reward> rewards = rewardRepository.findAll(
                 PageRequest.of(page, size)

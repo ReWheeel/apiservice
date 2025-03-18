@@ -14,9 +14,9 @@ import java.util.stream.Collectors;
 public class FriendshipMapper {
     public static FriendshipDTO mapToDTO(Friendship friendship) {
         return FriendshipDTO.builder()
-                .user(UserMapper.mapToDTO(friendship.getUser()))
-                .friend(UserMapper.mapToDTO(friendship.getFriend()))
-                .status(friendship.getStatus().name())
+                .user(UserMapper.mapWithoutFriendshipsToDTO(friendship.getUser()))
+                .friend(UserMapper.mapWithoutFriendshipsToDTO(friendship.getFriend()))
+                .status(friendship.getStatus())
                 .build();
     }
 
@@ -24,7 +24,7 @@ public class FriendshipMapper {
         return Friendship.builder()
                 .user(UserMapper.mapToEntity(friendshipDTO.getUser()))
                 .friend(UserMapper.mapToEntity(friendshipDTO.getFriend()))
-                .status(statusParser(friendshipDTO.getStatus()))
+                .status(friendshipDTO.getStatus())
                 .build();
     }
 

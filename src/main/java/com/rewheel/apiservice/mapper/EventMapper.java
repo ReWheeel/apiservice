@@ -15,9 +15,9 @@ public class EventMapper {
                 .name(event.getName())
                 .description(event.getDescription())
                 .location(event.getLocation())
-                .points_reward(event.getPoints_reward())
-                .start_date(event.getStart_date())
-                .end_date(event.getEnd_date())
+                .points(event.getPoints())
+                .start_date(event.getStartDate())
+                .end_date(event.getEndDate())
                 .image_url(event.getImage_url())
                 .suscription_uuid(event.getSuscription().getUuid())
                 .build();
@@ -27,9 +27,9 @@ public class EventMapper {
                 .name(eventDTO.getName())
                 .description(eventDTO.getDescription())
                 .location(eventDTO.getLocation())
-                .points_reward(eventDTO.getPoints_reward())
-                .start_date(eventDTO.getStart_date())
-                .end_date(eventDTO.getEnd_date())
+                .points(eventDTO.getPoints())
+                .startDate(eventDTO.getStart_date())
+                .endDate(eventDTO.getEnd_date())
                 .image_url(eventDTO.getImage_url())
                 .build();
     }

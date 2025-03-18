@@ -13,6 +13,7 @@ import java.util.List;
 @SuperBuilder
 @AllArgsConstructor
 @NoArgsConstructor
+@ToString(exclude = "business")
 @Table(name = "rewards")
 public class Reward extends BaseEntity {
     private String description;
@@ -20,7 +21,7 @@ public class Reward extends BaseEntity {
     private BigInteger points;
     private String image_url;
 
-    @OneToMany(mappedBy = "transaction", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "reward", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Transaction> transactions;
 
     @ManyToOne

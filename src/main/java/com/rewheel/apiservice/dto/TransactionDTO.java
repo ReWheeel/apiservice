@@ -16,6 +16,6 @@ public class TransactionDTO {
     private UUID uuid;
     private String description;
     private BigInteger points;
-    private UUID user_uuid;
-    private UUID transaction_uuid;
+    private UserDTO user;
+    private RewardDTO reward;
 }

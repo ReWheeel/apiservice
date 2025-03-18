@@ -22,5 +22,4 @@ public class RouteDTO {
     private BigInteger points;
 
     private UUID user_uuid;
-    private UUID reward_uuid;
 }

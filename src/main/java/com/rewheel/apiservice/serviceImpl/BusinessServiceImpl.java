@@ -41,9 +41,8 @@ public class BusinessServiceImpl implements BusinessService {
                 orElseThrow(
                         () -> new ResourceNotFound("Business not found with UUID: " + uuid)
                 );
-        business = BusinessMapper.mapToEntity(businessDTO);
-        Business savedBusiness = businessRepository.save(business);
-        return BusinessMapper.mapToDTO(savedBusiness);
+        business = BusinessMapper.mapToUpdateEntity(business, businessDTO);
+        return BusinessMapper.mapToDTO(businessRepository.save(business));
     }
 
     @Override

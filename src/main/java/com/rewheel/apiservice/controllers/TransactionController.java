@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigInteger;
 import java.util.List;
 import java.util.UUID;
 
@@ -19,9 +20,9 @@ import static com.rewheel.apiservice.common.ApiConstant.TRANSACTION_BASE_PATH;
 public class TransactionController {
     private final TransactionService transactionService;
 
-    @PostMapping
-    public ResponseEntity<TransactionDTO> createTransaction(@RequestBody TransactionDTO transactionDTO) {
-        TransactionDTO createdTransaction = transactionService.createTransaction(transactionDTO);
+    @PostMapping("/{uuid}/{rewardUuid}")
+    public ResponseEntity<TransactionDTO> createTransaction(@RequestBody TransactionDTO transactionDTO, @PathVariable UUID uuid, @PathVariable UUID rewardUuid) {
+        TransactionDTO createdTransaction = transactionService.createTransaction(transactionDTO, uuid, rewardUuid);
         return new ResponseEntity<>(createdTransaction, HttpStatus.CREATED);
     }
 
@@ -66,10 +67,10 @@ public class TransactionController {
         Page<TransactionDTO> transactions = transactionService.getAllTransactions(page);
         return ResponseEntity.ok(transactions);
     }
-
-    @GetMapping("/search")
-    public ResponseEntity<List<TransactionDTO>> searchTransaction(@RequestParam String search) {
-        List<TransactionDTO> transactions = transactionService.searchTransaction(search);
+    @GetMapping("/points/{points}")
+    public ResponseEntity<Page<TransactionDTO>> getTransactionByPoints(@PathVariable BigInteger points, @RequestParam(defaultValue = "0") int page) {
+        Page<TransactionDTO> transactions = transactionService.getTransactionByPoints(points, page);
         return ResponseEntity.ok(transactions);
     }
+
 }

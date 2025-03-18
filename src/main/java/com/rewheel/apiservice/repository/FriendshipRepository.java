@@ -13,16 +13,18 @@ import java.util.UUID;
 
 @Repository
 public interface FriendshipRepository extends JpaRepository<Friendship, UUID> {
-    Optional<Friendship> findByFriendshipUUID(UUID friendshipId);
+
+    Optional<Friendship> findByFriend_Uuid(UUID friendUuid);
+
     @Query("""
     SELECT f FROM Friendship f 
-        WHERE (f.user = :userFrom AND f.friend = :userTo) 
-            OR (f.user = :userTo AND f.friend = :userFrom)
+        WHERE (f.user.uuid = :userFrom AND f.friend.uuid = :userTo) 
+            OR (f.user.uuid = :userTo AND f.friend.uuid = :userFrom)
         """)
-    Optional<Friendship> hasFriendship(@Param("userFrom") UUID userFrom,
+    Friendship hasFriendship(@Param("userFrom") UUID userFrom,
                           @Param("userTo") UUID userTo);
 
-    Optional<Friendship> findByUserAndFriend(UUID user, UUID friend);
+    Optional<Friendship> findByUser_UuidAndFriend_Uuid(UUID user, UUID friend);
 
     @Query("""
         SELECT f FROM Friendship f 

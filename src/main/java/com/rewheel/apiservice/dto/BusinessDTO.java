@@ -22,5 +22,6 @@ public class BusinessDTO {
     private String website;
     private Boolean status;
 
+    List<RewardDTO> rewards;
 
 }
