@@ -7,7 +7,6 @@ CREATE TABLE users (
     phone VARCHAR(50),
     points INT DEFAULT 0,
     role VARCHAR(50),
-    payment_method VARCHAR(50),
     suscription_uuid UUID,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
