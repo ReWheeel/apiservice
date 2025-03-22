@@ -35,7 +35,7 @@ public class Suscription extends BaseEntity {
 //    @OneToOne(mappedBy = "suscription", cascade = CascadeType.ALL, orphanRemoval = true)
 //    private User user;
 
-    @OneToMany(mappedBy = "suscription", cascade = CascadeType.ALL , orphanRemoval = true)
+    @OneToMany(mappedBy = "suscription", cascade = CascadeType.ALL , orphanRemoval = true, fetch = FetchType.EAGER)
     private List<Event> events;
 
 

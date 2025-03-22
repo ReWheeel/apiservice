@@ -38,6 +38,9 @@ public class User extends BaseEntity implements UserDetails {
     @Column(unique = true, nullable = true, length = 11)
     private String phone;
 
+    @Column(unique = false, nullable = true)
+    private String photo;
+
     @Column(unique = false, nullable = true, columnDefinition = "default 0")
     private BigInteger points = BigInteger.valueOf(0);
 
@@ -86,17 +89,17 @@ public class User extends BaseEntity implements UserDetails {
         return true;
     }
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<Transaction> transactions;
 
     @OneToOne
     @JoinColumn(name = "suscription_uuid", referencedColumnName = "uuid")
     private Suscription suscription;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true,  fetch = FetchType.EAGER)
     private List<Route> routes;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true,  fetch = FetchType.EAGER)
     private List<Friendship> friendships;
 
 

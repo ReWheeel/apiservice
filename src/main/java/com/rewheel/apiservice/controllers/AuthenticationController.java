@@ -19,13 +19,11 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping(AUTH_BASE_PATH)
 @RestController
 public class AuthenticationController {
-    private final JwtService jwtService;
 
     private final AuthenticationService authenticationService;
     private final UserService userService;
 
-    public AuthenticationController(JwtService jwtService, AuthenticationService authenticationService, UserService userService) {
-        this.jwtService = jwtService;
+    public AuthenticationController( AuthenticationService authenticationService, UserService userService) {
         this.authenticationService = authenticationService;
         this.userService = userService;
     }
@@ -38,37 +36,17 @@ public class AuthenticationController {
 
     @PostMapping("/login")
     public ResponseEntity<LoginJwtDTO> authenticate(@RequestBody LoginUserDTO loginUserDto, HttpServletResponse response) {
-        User authenticatedUser = authenticationService.authenticate(loginUserDto);
+        LoginJwtDTO authenticatedUser = authenticationService.authenticate(loginUserDto);
 
-        String jwtToken = jwtService.generateToken(authenticatedUser);
-        //! For the moment we are not using cookies
-        //! We are using the Authorization header because it is more secure and mobile not support cookies
-        //! or not is the best way to use it
-        //! Uncomment the following code to use cookies
-        //! (Oliver)
-//        Cookie cookie = new Cookie("jwtToken", jwtToken);
-//        cookie.setHttpOnly(true);
-//        cookie.setSecure(true);
-//        cookie.setPath("/");
-//        cookie.setMaxAge(7 * 24 * 60 * 60);
-//        response.addCookie(cookie);
-
-        LoginJwtDTO loginResponse = LoginJwtDTO.builder()
-                .token(jwtToken)
-                .expiresIn(jwtService.getExpirationTime())
-                .build();
-
-        return ResponseEntity.ok(loginResponse);
+        return ResponseEntity.ok(authenticatedUser);
     }
 
     @GetMapping("/me")
     public ResponseEntity<UserDTO> getMe(@RequestHeader("Authorization") String authHeader) {
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-            return ResponseEntity.status(401).build();  // No se envió un token válido
+            return ResponseEntity.status(401).build();
         }
-        String token = authHeader.substring(7);
-        String email = jwtService.extractUsername(token);
-        UserDTO user = userService.getMeByEmail(email);
+        UserDTO user = authenticationService.me(authHeader);
         return ResponseEntity.ok(user);
     }
 

@@ -23,6 +23,7 @@ public class UserDTO {
 //    private String password;
     private String phone;
     private BigInteger points;
+    private String photo;
     private UserRole role;
 
     private SuscriptionDTO suscription;

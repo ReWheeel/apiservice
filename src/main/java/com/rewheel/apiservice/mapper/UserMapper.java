@@ -35,6 +35,7 @@ public class UserMapper {
                 .phone(user.getPhone())
                 .name(user.getName())
                 .nickname(user.getNickname())
+                .photo(user.getPhoto())
                 .build();
     }
 
@@ -48,6 +49,7 @@ public class UserMapper {
                 .name(userDTO.getName())
                 .nickname(userDTO.getNickname())
                 .role(getRole(userDTO.getRole().name()))
+                .photo(userDTO.getPhoto())
                 .build();
     }
     public static User mapUpdateToEntity(User user, UserDTO userDTO) {
@@ -57,6 +59,7 @@ public class UserMapper {
         user.setPhone(userDTO.getPhone() != null && !userDTO.getPhone().isEmpty() ? userDTO.getPhone() : user.getPhone());
         user.setName(userDTO.getName() != null && !userDTO.getName().isEmpty() ? userDTO.getName() : user.getName());
         user.setNickname(userDTO.getNickname() != null && !userDTO.getNickname().isEmpty() ? userDTO.getNickname() : user.getNickname());
+        user.setPhoto(userDTO.getPhoto() != null && !userDTO.getPhoto().isEmpty() ? userDTO.getPhoto() : user.getPhoto());
         return user;
     }
 

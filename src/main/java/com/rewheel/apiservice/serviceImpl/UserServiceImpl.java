@@ -11,6 +11,7 @@ import com.rewheel.apiservice.mapper.UserMapper;
 import com.rewheel.apiservice.repository.SuscriptionRepository;
 import com.rewheel.apiservice.repository.UserRepository;
 import com.rewheel.apiservice.service.UserService;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -37,7 +38,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserDTO createUser(UserDTO userDTO) {
         User user = UserMapper.mapToEntity(userDTO);
-        user.setPassword(passwordEncoder.encode("p4ssw0rd_12Generic"));
+//        user.setPassword(passwordEncoder.encode("p4ssw0rd_12Generic"));
         UUID SUSCRIPTION_BASIC_UNIVERSAL = UUID.fromString("b2d68a5b-8d9f-4b24-8c75-3f620aa76029");
         Suscription suscription = suscriptionRepository.findByUuid(SUSCRIPTION_BASIC_UNIVERSAL)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Suscription not found"))
@@ -48,6 +49,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Transactional
     public UserDTO getUserByUUID(UUID uuid) {
         User user = userRepository.findByUuid(uuid).orElseThrow(
                 () -> new ResourceNotFound("User not found with UUID: " + uuid)

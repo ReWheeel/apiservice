@@ -8,6 +8,7 @@ CREATE TABLE users (
     points BIGINT DEFAULT 0,
     role VARCHAR(50),
     suscription_uuid UUID,
+    photo VARCHAR(255) NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (suscription_uuid) REFERENCES suscriptions(uuid),
