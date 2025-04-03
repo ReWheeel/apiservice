@@ -35,19 +35,19 @@ public class Oauth2Controller {
         if (principal == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "User not authenticated");
         }
+
         String email = principal.getAttribute("email");
-        String photo = principal.getAttribute("picture");
+//        String photo = principal.getAttribute("picture");
         String name = principal.getAttribute("name");
         String nickname = principal.getAttribute("given_name");
         UserDTO user = UserDTO.builder()
                 .email(email)
-                .photo(photo)
+//                .photo(photo)
                 .name(name)
                 .role(UserRole.USER)
                 .nickname(nickname)
                 .build();
-//        System.out.println("User Attributes: " + principal.getAttributes());
-//        return principal.getAttributes();
+        System.out.println("User Attributes: " + principal.getAttributes());
         return  authenticationService.oauth2Authenticate(user);
     }
 }
