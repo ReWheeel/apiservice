@@ -1,5 +1,6 @@
 package com.rewheel.apiservice.dto;
 
+import com.rewheel.apiservice.entity.Suscription;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -23,4 +24,6 @@ public class EventDTO {
     private Date end_date;
     private String image_url;
     private UUID suscription_uuid;
+    private SuscriptionDTO suscription;
+
 }

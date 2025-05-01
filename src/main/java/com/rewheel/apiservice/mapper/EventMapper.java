@@ -20,6 +20,7 @@ public class EventMapper {
                 .end_date(event.getEndDate())
                 .image_url(event.getImage_url())
                 .suscription_uuid(event.getSuscription().getUuid())
+                .suscription(SuscriptionMapper.mapToDTO(event.getSuscription()))
                 .build();
     }
     public static Event mapToEntity(EventDTO eventDTO){
@@ -34,6 +35,15 @@ public class EventMapper {
                 .build();
     }
 
+    public static Event mapToUpdateEntity(Event event, EventDTO eventDTO) {
+        event.setName(eventDTO.getName() != null ? eventDTO.getName() : event.getName());
+        event.setDescription(eventDTO.getDescription() != null ? eventDTO.getDescription() : event.getDescription());
+        event.setLocation(eventDTO.getLocation() != null ? eventDTO.getLocation() : event.getLocation());
+        event.setPoints(eventDTO.getPoints() != null ? eventDTO.getPoints() : event.getPoints());
+        event.setStartDate(eventDTO.getStart_date() != null ? eventDTO.getStart_date() : event.getStartDate());
+        event.setEndDate(eventDTO.getEnd_date() != null ? eventDTO.getEnd_date() : event.getEndDate());
+        return event;
+    }
     public static List<EventDTO> mapToDTOList(List<Event> events) {
         return events.stream()
                 .map(EventMapper::mapToDTO)

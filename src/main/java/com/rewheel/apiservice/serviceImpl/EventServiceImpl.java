@@ -33,7 +33,7 @@ public class EventServiceImpl implements EventService {
         Event event = eventRepository.findByUuid(uuid).orElseThrow(
                 () -> new ResourceNotFound("Event not found with UUID: " + uuid)
         );
-        event = EventMapper.mapToEntity(eventDTO);
+        event = EventMapper.mapToUpdateEntity(event, eventDTO);
         return  EventMapper.mapToDTO(eventRepository.save(event));
     }
 
