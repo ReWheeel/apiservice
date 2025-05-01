@@ -18,8 +18,7 @@ public class RouteMapper {
                 .uuid(route.getUuid())
                 .distance_kilometers(route.getDistanceKilometers())
                 .duration_minutes(route.getDurationMinutes())
-                .start_point(route.getStart_point())
-                .end_point(route.getEnd_point())
+                .geo_points(route.getGeoPoints())
                 .points(route.getPoints())
                 .name(route.getName())
                 .user_uuid(route.getUser().getUuid())
@@ -29,8 +28,7 @@ public class RouteMapper {
         return Route.builder()
                 .distanceKilometers(routeDTO.getDistance_kilometers())
                 .durationMinutes(routeDTO.getDuration_minutes())
-                .start_point(routeDTO.getStart_point())
-                .end_point(routeDTO.getEnd_point())
+                .geoPoints(routeDTO.getGeo_points())
                 .points(routeDTO.getPoints())
                 .name(routeDTO.getName())
                 .build();
@@ -38,9 +36,9 @@ public class RouteMapper {
     public static Route mapUpdateToEntity(Route route, RouteDTO routeDTO) {
         route.setDistanceKilometers(routeDTO.getDistance_kilometers() != null ? routeDTO.getDistance_kilometers() : route.getDistanceKilometers());
         route.setDurationMinutes(routeDTO.getDuration_minutes() != null ? routeDTO.getDuration_minutes() : route.getDurationMinutes());
-        route.setStart_point(routeDTO.getStart_point() != null ? routeDTO.getStart_point() : route.getStart_point());
-        route.setEnd_point(routeDTO.getEnd_point() != null ? routeDTO.getEnd_point() : route.getEnd_point());
+        route.setGeoPoints(routeDTO.getGeo_points() != null ? routeDTO.getGeo_points() : route.getGeoPoints());
         route.setPoints(routeDTO.getPoints() != null ? routeDTO.getPoints() : route.getPoints());
+
         route.setName(routeDTO.getName() != null ? routeDTO.getName() : route.getName());
         return route;
     }

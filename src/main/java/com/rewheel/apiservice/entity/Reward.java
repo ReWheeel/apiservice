@@ -16,6 +16,7 @@ import java.util.List;
 @ToString(exclude = "business")
 @Table(name = "rewards")
 public class Reward extends BaseEntity {
+    private String title;
     private String description;
     private Boolean status;
     private BigInteger points;

@@ -66,6 +66,7 @@ public class UserMapper {
     public static  User mapRegisterToEntity(RegisterDTO registerDTO) {
         return User.builder()
                 .role(UserRole.USER)
+                .name(registerDTO.getName())
                 .email(registerDTO.getEmail())
                 .password(registerDTO.getPassword())
                 .build();
