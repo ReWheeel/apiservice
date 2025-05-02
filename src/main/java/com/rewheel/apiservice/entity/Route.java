@@ -27,6 +27,8 @@ public class Route extends BaseEntity {
     @Column(name = "geo_points")
     private String geoPoints;
 
+    private String start_point;
+    private String end_point;
     private BigInteger points;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name="user_uuid" , referencedColumnName = "uuid", nullable = false)
