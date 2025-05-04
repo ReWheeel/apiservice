@@ -41,7 +41,7 @@ public class User extends BaseEntity implements UserDetails {
     @Column(unique = false, nullable = true)
     private String photo;
 
-    @Column(unique = false, nullable = true, columnDefinition = "default 0")
+    @Column(columnDefinition = "BIGINT DEFAULT 0")
     private BigInteger points = BigInteger.valueOf(0);
 
     @Enumerated(EnumType.STRING)
