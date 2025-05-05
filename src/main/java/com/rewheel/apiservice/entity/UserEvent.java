@@ -28,5 +28,5 @@ public class UserEvent extends BaseEntity {
     private Event event;
 
 
-    private String status;
+//    private String status;
 }
