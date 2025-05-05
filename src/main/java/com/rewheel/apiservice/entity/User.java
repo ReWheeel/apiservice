@@ -69,6 +69,11 @@ public class User extends BaseEntity implements UserDetails {
         return email;
     }
 
+    public UserRole getRole() {
+        return role;
+    }
+
+
     @Override
     public boolean isAccountNonExpired() {
         return true;
@@ -102,6 +107,8 @@ public class User extends BaseEntity implements UserDetails {
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true,  fetch = FetchType.EAGER)
     private List<Friendship> friendships;
 
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<UserEvent> userEvents;
 
 
 }

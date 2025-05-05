@@ -38,4 +38,10 @@ public class ApiConstant {
 
     //* Base path for events
     public static final String EVENT_BASE_PATH = API_BASE_PATH + "/events";
+
+    //* Base path for images
+    public static final String IMAGE_BASE_PATH = API_BASE_PATH + "/images";
+
+    //* Base path for user_events
+    public static final String USER_EVENT_BASE_PATH = API_BASE_PATH + "/user-events";
 }
