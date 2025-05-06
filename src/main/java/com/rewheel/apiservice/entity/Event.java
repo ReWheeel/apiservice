@@ -34,7 +34,8 @@ public class Event extends BaseEntity{
     @JoinColumn(name = "suscription_uuid", referencedColumnName = "uuid")
     private Suscription suscription;
 
-    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    @ToString.Exclude
     private List<UserEvent> userEvents;
 
 }

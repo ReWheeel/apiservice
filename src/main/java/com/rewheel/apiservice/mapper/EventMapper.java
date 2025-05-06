@@ -12,6 +12,7 @@ import java.util.stream.Collectors;
 public class EventMapper {
     public  static EventDTO mapToDTO(Event event){
         return EventDTO.builder()
+                .uuid(event.getUuid())
                 .name(event.getName())
                 .description(event.getDescription())
                 .location(event.getLocation())

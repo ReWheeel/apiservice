@@ -23,8 +23,14 @@ public class UserMapper {
         userDTO.setFriendships(user.getFriendships() != null ? FriendshipMapper.mapToDTOList(user.getFriendships()) : null);
         userDTO.setRoutes(user.getRoutes() != null ? RouteMapper.mapToRouteDTOList(user.getRoutes()) : null);
         userDTO.setSuscription(user.getSuscription() != null ? SuscriptionMapper.mapToDTO(user.getSuscription()) : null);
+
+        userDTO.setEvents(user.getUserEvents().stream()
+                .map(userEvent -> EventMapper.mapToDTO(userEvent.getEvent()))
+                .collect(Collectors.toList()));
+
         return userDTO;
     }
+
 
     public static UserDTO mapWithoutFriendshipsToDTO(User user) {
         return UserDTO.builder()

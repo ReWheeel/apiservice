@@ -5,6 +5,7 @@ import com.rewheel.apiservice.enums.PaymentMethod;
 import com.rewheel.apiservice.enums.UserRole;
 import jakarta.persistence.*;
 import lombok.*;
+import lombok.ToString;
 
 import java.math.BigInteger;
 import java.util.List;
@@ -107,7 +108,8 @@ public class User extends BaseEntity implements UserDetails {
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true,  fetch = FetchType.EAGER)
     private List<Friendship> friendships;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    @ToString.Exclude 
     private List<UserEvent> userEvents;
 
 

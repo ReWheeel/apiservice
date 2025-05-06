@@ -8,6 +8,7 @@ import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 import lombok.experimental.SuperBuilder;
 
 import java.util.Date;
@@ -19,12 +20,15 @@ import java.util.Date;
 @NoArgsConstructor
 @SuperBuilder
 public class UserEvent extends BaseEntity {
+
     @ManyToOne
     @JoinColumn(name = "user_uuid", referencedColumnName = "uuid")
+    @ToString.Exclude
     private User user;
 
     @ManyToOne
     @JoinColumn(name = "event_uuid", referencedColumnName = "uuid")
+    @ToString.Exclude 
     private Event event;
 
 

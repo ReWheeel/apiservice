@@ -54,6 +54,7 @@ public class UserServiceImpl implements UserService {
         User user = userRepository.findByUuid(uuid).orElseThrow(
                 () -> new ResourceNotFound("User not found with UUID: " + uuid)
         );
+        user.getUserEvents().size();
         return UserMapper.mapToDTO(user);
     }
 
@@ -89,6 +90,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Transactional
     public Page<UserDTO> getAllUsers(int page) {
         int size = 10;
         Page<User> users = userRepository.findAll(PageRequest.of(page, size));
@@ -96,6 +98,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Transactional
     public UserDTO getMeByEmail(String username) {
         User user = userRepository.findByEmail(username).orElseThrow(
                 () -> new ResourceNotFound("User not found with email: " + username)
@@ -104,6 +107,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Transactional
     public List<UserDTO> searchUser(String search) {
         List<User> users = userRepository.search(search)
                 .orElseThrow(

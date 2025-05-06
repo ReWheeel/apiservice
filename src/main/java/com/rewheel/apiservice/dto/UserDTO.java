@@ -30,5 +30,7 @@ public class UserDTO {
     private List<RouteDTO> routes;
     private List<FriendshipDTO> friendships;
 
+    private List<UserEventDTO> userEvents;
+    private List<EventDTO> events; 
 
 }
