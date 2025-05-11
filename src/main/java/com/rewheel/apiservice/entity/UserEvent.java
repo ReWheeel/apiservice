@@ -1,6 +1,7 @@
 package com.rewheel.apiservice.entity;
 
 import com.rewheel.apiservice.common.BaseEntity;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -24,11 +25,13 @@ public class UserEvent extends BaseEntity {
     @ManyToOne
     @JoinColumn(name = "user_uuid", referencedColumnName = "uuid")
     @ToString.Exclude
+    @JsonIgnore
     private User user;
 
     @ManyToOne
     @JoinColumn(name = "event_uuid", referencedColumnName = "uuid")
-    @ToString.Exclude 
+    @ToString.Exclude
+    @JsonIgnore
     private Event event;
 
 

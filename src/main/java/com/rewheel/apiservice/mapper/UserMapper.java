@@ -24,9 +24,12 @@ public class UserMapper {
         userDTO.setRoutes(user.getRoutes() != null ? RouteMapper.mapToRouteDTOList(user.getRoutes()) : null);
         userDTO.setSuscription(user.getSuscription() != null ? SuscriptionMapper.mapToDTO(user.getSuscription()) : null);
 
-        userDTO.setEvents(user.getUserEvents().stream()
-                .map(userEvent -> EventMapper.mapToDTO(userEvent.getEvent()))
-                .collect(Collectors.toList()));
+        // Validar que userEvents no sea nulo antes de mapear
+        if (user.getUserEvents() != null) {
+            userDTO.setEvents(user.getUserEvents().stream()
+                    .map(userEvent -> EventMapper.mapToDTO(userEvent.getEvent()))
+                    .collect(Collectors.toList()));
+        }
 
         return userDTO;
     }

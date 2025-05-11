@@ -12,6 +12,7 @@ import java.util.List;
 import lombok.experimental.SuperBuilder;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.util.Collection;
 import java.util.UUID;
@@ -102,14 +103,17 @@ public class User extends BaseEntity implements UserDetails {
     @JoinColumn(name = "suscription_uuid", referencedColumnName = "uuid")
     private Suscription suscription;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true,  fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    @ToString.Exclude // Evita la recursión infinita en toString()
+    @JsonIgnore // Evita problemas de serialización
     private List<Route> routes;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true,  fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<Friendship> friendships;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     @ToString.Exclude 
+    @JsonIgnore
     private List<UserEvent> userEvents;
 
 

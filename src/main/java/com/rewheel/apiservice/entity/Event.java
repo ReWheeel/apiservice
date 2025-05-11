@@ -4,6 +4,7 @@ import com.rewheel.apiservice.common.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.math.BigInteger;
 import java.util.Date;
@@ -36,6 +37,7 @@ public class Event extends BaseEntity{
 
     @OneToMany(mappedBy = "event", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     @ToString.Exclude
+    @JsonIgnore
     private List<UserEvent> userEvents;
 
 }
