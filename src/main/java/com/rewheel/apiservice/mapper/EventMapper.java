@@ -19,6 +19,7 @@ public class EventMapper {
                 .points(event.getPoints())
                 .start_date(event.getStartDate())
                 .end_date(event.getEndDate())
+                .place_name(event.getPlaceName())
                 .image_url(event.getImage_url())
                 .suscription_uuid(event.getSuscription().getUuid())
                 .suscription(SuscriptionMapper.mapToDTO(event.getSuscription()))
@@ -32,6 +33,7 @@ public class EventMapper {
                 .points(eventDTO.getPoints())
                 .startDate(eventDTO.getStart_date())
                 .endDate(eventDTO.getEnd_date())
+                .placeName(eventDTO.getPlace_name())
                 .image_url(eventDTO.getImage_url())
                 .build();
     }

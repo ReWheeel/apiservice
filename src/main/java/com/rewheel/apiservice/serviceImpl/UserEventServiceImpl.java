@@ -4,10 +4,12 @@ import com.rewheel.apiservice.dto.EventDTO;
 import com.rewheel.apiservice.dto.UserDTO;
 import com.rewheel.apiservice.dto.UserEventDTO;
 import com.rewheel.apiservice.entity.Event;
+import com.rewheel.apiservice.entity.User;
 import com.rewheel.apiservice.entity.UserEvent;
 import com.rewheel.apiservice.exception.ResourceNotFound;
 import com.rewheel.apiservice.mapper.EventMapper;
 import com.rewheel.apiservice.mapper.UserEventMapper;
+import com.rewheel.apiservice.mapper.UserMapper;
 import com.rewheel.apiservice.repository.EventRepository;
 import com.rewheel.apiservice.repository.UserEventRepository;
 import com.rewheel.apiservice.repository.UserRepository;
@@ -18,6 +20,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -42,6 +45,13 @@ public class UserEventServiceImpl implements UserEventService {
         UserEvent userEvent =  UserEventMapper.mapToEntity(userEventDTO);
         userEventRepository.delete(userEvent);
         return "User with UUID: " + userEvent.getUser().getUuid() + " has been removed from the event with UUID: " + userEvent.getEvent().getUuid();
+    }
+
+    @Override
+    public List<UserDTO> getUsersInTheEvent(UUID eventUUID) {
+        List<User> users = userEventRepository.findUsersByEventUuid(eventUUID);
+        return UserMapper.maptoDTOListOnlyUser(users);
+
     }
 
     @Override

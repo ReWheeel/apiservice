@@ -48,6 +48,18 @@ public class UserMapper {
                 .build();
     }
 
+    public static UserDTO mapOnlyUser(User user) {
+        return UserDTO.builder()
+                .uuid(user.getUuid())
+                .email(user.getEmail())
+                .points(user.getPoints())
+                .role(user.getRole())
+                .phone(user.getPhone())
+                .name(user.getName())
+                .nickname(user.getNickname())
+                .photo(user.getPhoto())
+                .build();
+    }
 
     public static User mapToEntity(UserDTO userDTO) {
         return User.builder()
@@ -83,6 +95,11 @@ public class UserMapper {
     public static List<UserDTO> mapToDTOList(List<User> users) {
         return users.stream()
                 .map(UserMapper::mapToDTO)
+                .collect(Collectors.toList());
+    }
+    public static List<UserDTO> maptoDTOListOnlyUser(List<User> users) {
+        return users.stream()
+                .map(UserMapper::mapOnlyUser)
                 .collect(Collectors.toList());
     }
     public static List<User> mapToEntityList(List<UserDTO> userDTOs) {

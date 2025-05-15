@@ -5,7 +5,6 @@ import com.rewheel.apiservice.enums.PaymentMethod;
 import com.rewheel.apiservice.enums.UserRole;
 import jakarta.persistence.*;
 import lombok.*;
-import lombok.ToString;
 
 import java.math.BigInteger;
 import java.util.List;
@@ -25,6 +24,7 @@ import java.util.UUID;
 @Getter
 @Table(name = "users")
 public class User extends BaseEntity implements UserDetails {
+
     @Column(unique = true, length = 36)
     private String nickname;
 
@@ -101,11 +101,13 @@ public class User extends BaseEntity implements UserDetails {
 
     @OneToOne
     @JoinColumn(name = "suscription_uuid", referencedColumnName = "uuid")
+    @ToString.Exclude
     private Suscription suscription;
 
+
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
-    @ToString.Exclude // Evita la recursión infinita en toString()
-    @JsonIgnore // Evita problemas de serialización
+    @ToString.Exclude
+    @JsonIgnore 
     private List<Route> routes;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)

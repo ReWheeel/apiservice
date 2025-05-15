@@ -22,6 +22,8 @@ public class Event extends BaseEntity{
     private String location;
     private BigInteger points;
 
+    private String placeName;
+
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = "start_date")
     private Date startDate;
