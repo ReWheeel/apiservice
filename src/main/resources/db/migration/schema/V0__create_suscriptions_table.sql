@@ -1,3 +1,5 @@
+DROP TABLE IF EXISTS suscriptions;
+
 CREATE TABLE suscriptions (
     uuid UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     plan VARCHAR(50) NOT NULL DEFAULT 'BASIC',

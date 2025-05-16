@@ -7,6 +7,9 @@ import com.rewheel.apiservice.mapper.SuscriptionMapper;
 import com.rewheel.apiservice.repository.SuscriptionRepository;
 import com.rewheel.apiservice.service.SuscriptionService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.UUID;
@@ -14,7 +17,21 @@ import java.util.UUID;
 @Service
 @RequiredArgsConstructor
 public class SuscriptionServiceImpl implements SuscriptionService {
-    SuscriptionRepository suscriptionRepository;
+    @Autowired
+    private SuscriptionRepository suscriptionRepository;
+
+    public Page<SuscriptionDTO> getAllSuscriptions(int page) {
+        int size = 10;
+        Page<Suscription> suscriptions = suscriptionRepository.findAll(PageRequest.of(page, size));
+        return suscriptions.map(SuscriptionMapper::mapToDTO);
+    }
+
+    @Override
+    public SuscriptionDTO createSuscription(SuscriptionDTO suscriptionDTO) {
+        Suscription suscription = SuscriptionMapper.mapToEntity(suscriptionDTO);
+        suscriptionRepository.save(suscription);
+        return SuscriptionMapper.mapToDTO(suscription);
+    }
 
     @Override
     public SuscriptionDTO getSuscriptionByUUID(UUID uuid) {
@@ -29,9 +46,9 @@ public class SuscriptionServiceImpl implements SuscriptionService {
         Suscription suscription = suscriptionRepository.findByUuid(uuid).orElseThrow(
                 () -> new ResourceNotFound("Suscription not found with UUID: " + uuid)
         );
-        suscription = SuscriptionMapper.mapToEntity(suscriptionDTO);
-        Suscription savedSuscription = suscriptionRepository.save(suscription);
-        return SuscriptionMapper.mapToDTO(savedSuscription);
+        suscription = SuscriptionMapper.mapToUpdateEntity(suscription, suscriptionDTO);
+        suscriptionRepository.save(suscription);
+        return SuscriptionMapper.mapToDTO(suscription);
     }
 
     @Override

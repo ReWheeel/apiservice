@@ -19,6 +19,7 @@ public class UserDTO {
     private String nickname;
     private String name;
     private String email;
+    private String password = null;
     //! For security reasons, password should not be returned in the response
 //    private String password;
     private String phone;
@@ -30,5 +31,7 @@ public class UserDTO {
     private List<RouteDTO> routes;
     private List<FriendshipDTO> friendships;
 
+    private List<UserEventDTO> userEvents;
+    private List<EventDTO> events; 
 
 }

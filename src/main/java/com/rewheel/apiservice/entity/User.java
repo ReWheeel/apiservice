@@ -11,6 +11,7 @@ import java.util.List;
 import lombok.experimental.SuperBuilder;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.util.Collection;
 import java.util.UUID;
@@ -21,8 +22,11 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
+// @ToString(exclude = {"transactions", "suscription", "routes", "friendships", "userEvents"})
+@ToString
 @Table(name = "users")
 public class User extends BaseEntity implements UserDetails {
+
     @Column(unique = true, length = 36)
     private String nickname;
 
@@ -41,7 +45,7 @@ public class User extends BaseEntity implements UserDetails {
     @Column(unique = false, nullable = true)
     private String photo;
 
-    @Column(unique = false, nullable = true, columnDefinition = "default 0")
+    @Column(columnDefinition = "BIGINT DEFAULT 0")
     private BigInteger points = BigInteger.valueOf(0);
 
     @Enumerated(EnumType.STRING)
@@ -69,6 +73,11 @@ public class User extends BaseEntity implements UserDetails {
         return email;
     }
 
+    public UserRole getRole() {
+        return role;
+    }
+
+
     @Override
     public boolean isAccountNonExpired() {
         return true;
@@ -94,14 +103,24 @@ public class User extends BaseEntity implements UserDetails {
 
     @OneToOne
     @JoinColumn(name = "suscription_uuid", referencedColumnName = "uuid")
+    @ToString.Exclude
     private Suscription suscription;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true,  fetch = FetchType.EAGER)
+
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    @ToString.Exclude
+    @JsonIgnore 
     private List<Route> routes;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true,  fetch = FetchType.EAGER)
+    
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+        @ToString.Exclude
     private List<Friendship> friendships;
 
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    @ToString.Exclude 
+    @JsonIgnore
+    private List<UserEvent> userEvents;
 
 
 }

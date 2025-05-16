@@ -37,6 +37,13 @@ public class SuscriptionMapper {
                 .build();
     }
 
+    public static Suscription mapToUpdateEntity(Suscription suscription, SuscriptionDTO suscriptionDTO) {
+        suscription.setPlan(suscriptionDTO.getPlan() != null ? getPlan(suscriptionDTO.getPlan().name()) : suscription.getPlan());
+        suscription.setPayment(suscriptionDTO.getPayment() != null ? getPayment(suscriptionDTO.getPayment().name()) : suscription.getPayment());
+        suscription.setDescription(suscriptionDTO.getDescription() != null ? suscriptionDTO.getDescription() : suscription.getDescription());
+        suscription.setPrice(suscriptionDTO.getPrice() != null ? suscriptionDTO.getPrice() : suscription.getPrice());
+        return suscription;
+    }
     public static List<SuscriptionDTO> mapToDTOList(List<Suscription> suscriptions) {
         return suscriptions.stream()
                 .map(SuscriptionMapper::mapToDTO)

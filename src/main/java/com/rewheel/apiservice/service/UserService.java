@@ -19,4 +19,8 @@ public interface UserService {
     List<UserDTO> searchUser(String search);
 
     UserDTO changeRole(UUID uuid, String role);
+
+
+    List<UserDTO> getAllUsersForSearch();
+
 }

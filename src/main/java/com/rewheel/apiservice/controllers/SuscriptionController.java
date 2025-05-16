@@ -19,10 +19,23 @@ import static com.rewheel.apiservice.common.ApiConstant.SUSCRIPTION_BASE_PATH;
 public class SuscriptionController {
     private final SuscriptionService suscriptionService;
 
+    @GetMapping("/all")
+    public ResponseEntity<Page<SuscriptionDTO>> getAllSuscriptions(@RequestParam(defaultValue = "0") int page) {
+        Page<SuscriptionDTO> suscriptions = suscriptionService.getAllSuscriptions(page);
+        return ResponseEntity.ok(suscriptions);
+    }
+
+
     @GetMapping("/{uuid}")
     public ResponseEntity<SuscriptionDTO> getSuscriptionByUUID(@PathVariable UUID uuid) {
         SuscriptionDTO suscription = suscriptionService.getSuscriptionByUUID(uuid);
         return ResponseEntity.ok(suscription);
+    }
+
+    @PostMapping
+    public ResponseEntity<SuscriptionDTO> createSuscription(@RequestBody SuscriptionDTO suscriptionDTO) {
+        SuscriptionDTO createdSuscription = suscriptionService.createSuscription(suscriptionDTO);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdSuscription);
     }
 
     @PutMapping("/{uuid}")

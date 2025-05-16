@@ -30,12 +30,15 @@ public class TransactionServiceImpl implements TransactionService {
         User user =  userRepository.findByUuid(user_uuid).orElseThrow(
                 () -> new ResourceNotFound("User not found with UUID: " + user_uuid)
         );
+        user.setPoints(user.getPoints().subtract(transactionDTO.getPoints()));
+
         Reward reward = rewardRepository.findByUuid(reward_uuid).orElseThrow(
                 () -> new ResourceNotFound("Reward not found with UUID: " + reward_uuid)
         );
         Transaction transaction = TransactionMapper.mapToEntity(transactionDTO);
         transaction.setUser(user);
         transaction.setReward(reward);
+        userRepository.save(user);
         return TransactionMapper.mapToDTO(transactionRepository.save(transaction));
     }
 
@@ -67,9 +70,7 @@ public class TransactionServiceImpl implements TransactionService {
 
     @Override
     public List<TransactionDTO> getTransactionByUserUUID(UUID uuid) {
-        List<Transaction> transaction = transactionRepository.findAllByUser_Uuid(uuid).orElseThrow(
-                () -> new ResourceNotFound("Transaction not found with UUID: " + uuid)
-        );
+        List<Transaction> transaction = transactionRepository.findAllByUser_Uuid(uuid);
         return TransactionMapper.mapListToDTO(transaction);
     }
 

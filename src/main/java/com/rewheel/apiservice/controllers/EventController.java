@@ -1,7 +1,9 @@
 package com.rewheel.apiservice.controllers;
 
 import com.rewheel.apiservice.dto.EventDTO;
+import com.rewheel.apiservice.dto.UserDTO;
 import com.rewheel.apiservice.service.EventService;
+import com.rewheel.apiservice.service.UserEventService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
@@ -20,6 +22,7 @@ import static com.rewheel.apiservice.common.ApiConstant.EVENT_BASE_PATH;
 @RequestMapping(EVENT_BASE_PATH)
 public class EventController {
     private final EventService eventService;
+    private final UserEventService userEventService;
 
     @PostMapping
     public ResponseEntity<EventDTO> createEvent(@RequestBody EventDTO eventDTO) {
@@ -92,4 +95,11 @@ public class EventController {
         Page<EventDTO> events = eventService.getAllEvents(page);
         return ResponseEntity.ok(events);
     }
+    @GetMapping("/{uuid}/participants")
+    public ResponseEntity<List<UserDTO>> getUserEventsByEventUUID(@PathVariable UUID uuid) {
+        List<UserDTO> users = userEventService.getUsersInTheEvent(uuid);
+        return ResponseEntity.ok(users);
+    }
+
+
 }

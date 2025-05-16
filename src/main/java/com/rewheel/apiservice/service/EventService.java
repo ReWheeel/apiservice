@@ -2,6 +2,7 @@ package com.rewheel.apiservice.service;
 
 
 import com.rewheel.apiservice.dto.EventDTO;
+import com.rewheel.apiservice.dto.UserDTO;
 import org.springframework.data.domain.Page;
 
 import java.math.BigInteger;

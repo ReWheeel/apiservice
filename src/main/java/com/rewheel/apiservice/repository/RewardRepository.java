@@ -5,6 +5,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.math.BigInteger;
 import java.util.List;
@@ -20,4 +22,11 @@ public interface RewardRepository extends JpaRepository<Reward, UUID> {
 
     Page<Reward> findAll(Pageable pageable);
     Page<Reward> findAllByStatus(Boolean status, PageRequest pageRequest);
+    @Query("""
+        SELECT t FROM Transaction t
+        JOIN t.user u
+        JOIN t.reward r
+        WHERE u.uuid = :userUuid
+    """)
+    Optional<List<Reward>> findAllByUserUuid(@Param("userUuid") UUID userUuid);
 }

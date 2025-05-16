@@ -1,39 +1,65 @@
 package com.rewheel.apiservice.serviceImpl;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.rewheel.apiservice.dto.EventDTO;
 import com.rewheel.apiservice.entity.Event;
+import com.rewheel.apiservice.entity.Suscription;
 import com.rewheel.apiservice.exception.ResourceNotFound;
 import com.rewheel.apiservice.mapper.EventMapper;
 import com.rewheel.apiservice.repository.EventRepository;
+import com.rewheel.apiservice.repository.SuscriptionRepository;
 import com.rewheel.apiservice.service.EventService;
+import com.rewheel.apiservice.service.MapService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
 
 import java.math.BigInteger;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
 public class EventServiceImpl implements EventService {
     private  final EventRepository eventRepository;
-
+    private final MapService mapService;
+    private final SuscriptionRepository suscriptionRepository;
     @Override
     public EventDTO createEvent(EventDTO eventDTO) {
         Event event = EventMapper.mapToEntity(eventDTO);
+        String location = null;
+        try {
+            location = getDisplayNameForEvent(event.getLocation());
+        } catch (Exception e) {
+            throw new ResourceNotFound("Error preparing event: " + e.getMessage());
+        }
+
+        UUID suscriptionUuid = eventDTO.getSuscription_uuid();
+        if (suscriptionUuid == null) {
+            throw new ResourceNotFound("Suscription UUID is null");
+        }
+
+        Suscription suscription = suscriptionRepository.findByUuid(suscriptionUuid)
+                .orElseThrow(() -> new ResourceNotFound("Suscription not found with UUID: " + suscriptionUuid));
+
+        event.setSuscription(suscription);
+        event.setPlaceName(location);
         Event savedEvent = eventRepository.save(event);
         return EventMapper.mapToDTO(savedEvent);
     }
+
 
     @Override
     public EventDTO updateEvent(EventDTO eventDTO, UUID uuid) {
         Event event = eventRepository.findByUuid(uuid).orElseThrow(
                 () -> new ResourceNotFound("Event not found with UUID: " + uuid)
         );
-        event = EventMapper.mapToEntity(eventDTO);
+        event = EventMapper.mapToUpdateEntity(event, eventDTO);
         return  EventMapper.mapToDTO(eventRepository.save(event));
     }
 
@@ -117,4 +143,18 @@ public class EventServiceImpl implements EventService {
         Page<Event> events = eventRepository.findAll(PageRequest.of(page, size));
         return events.map(EventMapper::mapToDTO);
     }
+
+    public String getDisplayNameForEvent(String locationJson) throws Exception {
+        ObjectMapper objectMapper = new ObjectMapper();
+        List<Map<String, Double>> coordinates = objectMapper.readValue(
+                locationJson, new TypeReference<List<Map<String, Double>>>() {}
+        );
+        double latitude = coordinates.get(0).get("lat");
+        double longitude = coordinates.get(0).get("lng");
+
+        return mapService.getLocationName(latitude, longitude);
+    }
+
+
+
 }

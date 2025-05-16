@@ -20,11 +20,20 @@ public class UserMapper {
     //* ItsDragon99(Oliver)
     public static UserDTO mapToDTO(User user) {
         UserDTO userDTO = mapWithoutFriendshipsToDTO(user);
-        userDTO.setFriendships(user.getFriendships() != null ? FriendshipMapper.mapToDTOList(user.getFriendships()) : null);
+        userDTO.setFriendships(user.getFriendships() != null ? FriendshipMapper.mapToDTOListWithoutFriendships(user.getFriendships()) : null);
         userDTO.setRoutes(user.getRoutes() != null ? RouteMapper.mapToRouteDTOList(user.getRoutes()) : null);
         userDTO.setSuscription(user.getSuscription() != null ? SuscriptionMapper.mapToDTO(user.getSuscription()) : null);
+
+        // Validar que userEvents no sea nulo antes de mapear
+        if (user.getUserEvents() != null) {
+            userDTO.setEvents(user.getUserEvents().stream()
+                    .map(userEvent -> EventMapper.mapToDTO(userEvent.getEvent()))
+                    .collect(Collectors.toList()));
+        }
+
         return userDTO;
     }
+
 
     public static UserDTO mapWithoutFriendshipsToDTO(User user) {
         return UserDTO.builder()
@@ -39,6 +48,19 @@ public class UserMapper {
                 .build();
     }
 
+
+    public static UserDTO mapOnlyUser(User user) {
+        return UserDTO.builder()
+                .uuid(user.getUuid())
+                .email(user.getEmail())
+                .points(user.getPoints())
+                .role(user.getRole())
+                .phone(user.getPhone())
+                .name(user.getName())
+                .nickname(user.getNickname())
+                .photo(user.getPhoto())
+                .build();
+    }
 
     public static User mapToEntity(UserDTO userDTO) {
         return User.builder()
@@ -66,6 +88,7 @@ public class UserMapper {
     public static  User mapRegisterToEntity(RegisterDTO registerDTO) {
         return User.builder()
                 .role(UserRole.USER)
+                .name(registerDTO.getName())
                 .email(registerDTO.getEmail())
                 .password(registerDTO.getPassword())
                 .build();
@@ -73,6 +96,11 @@ public class UserMapper {
     public static List<UserDTO> mapToDTOList(List<User> users) {
         return users.stream()
                 .map(UserMapper::mapToDTO)
+                .collect(Collectors.toList());
+    }
+    public static List<UserDTO> maptoDTOListOnlyUser(List<User> users) {
+        return users.stream()
+                .map(UserMapper::mapOnlyUser)
                 .collect(Collectors.toList());
     }
     public static List<User> mapToEntityList(List<UserDTO> userDTOs) {

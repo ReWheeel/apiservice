@@ -31,6 +31,8 @@ public class RouteServiceImpl implements RouteService {
                 .orElseThrow(
                         () -> new ResourceNotFound("User not found with UUID: " + routeDTO.getUser_uuid())
                 );
+        user.setPoints(routeDTO.getPoints());
+        userRepository.save(user);
         Route route = RouteMapper.mapToEntity(routeDTO);
         route.setUser(user);
         Route savedRoute = routeRepository.save(route);

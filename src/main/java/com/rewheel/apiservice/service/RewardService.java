@@ -14,6 +14,8 @@ public interface RewardService {
 
     RewardDTO getRewardByUuid(UUID uuid);
 
+    List<RewardDTO> getAllMyRewards(UUID userUuid);
+
 //    List<RewardDTO> getRewardByBusinessAndUuid(UUID uuid);
 
     RewardDTO updateReward(RewardDTO RewardDTO, UUID uuid);

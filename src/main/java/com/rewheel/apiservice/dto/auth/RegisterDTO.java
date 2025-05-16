@@ -11,6 +11,8 @@ import lombok.Setter;
 @Setter
 @Builder
 public class RegisterDTO {
+
+    private String name;
     private String email;
     private String password;
 

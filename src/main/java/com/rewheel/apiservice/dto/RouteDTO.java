@@ -17,8 +17,9 @@ public class RouteDTO {
     private String name;
     private Double distance_kilometers;
     private Double duration_minutes;
-    private String start_point;
-    private String end_point;
+
+    private String geo_points;
+
     private BigInteger points;
 
     private UUID user_uuid;

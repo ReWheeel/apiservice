@@ -2,6 +2,7 @@ package com.rewheel.apiservice.serviceImpl;
 
 import com.rewheel.apiservice.dto.FriendshipDTO;
 
+import com.rewheel.apiservice.dto.UserDTO;
 import com.rewheel.apiservice.entity.Friendship;
 import com.rewheel.apiservice.entity.User;
 import com.rewheel.apiservice.enums.FriendshipStatus;
@@ -9,18 +10,21 @@ import com.rewheel.apiservice.exception.InvalidArgument;
 import com.rewheel.apiservice.exception.ResourceNotFound;
 
 import com.rewheel.apiservice.mapper.FriendshipMapper;
+import com.rewheel.apiservice.mapper.UserMapper;
 import com.rewheel.apiservice.repository.FriendshipRepository;
 import com.rewheel.apiservice.repository.UserRepository;
 import com.rewheel.apiservice.service.FriendshipService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.Stack;
-import java.util.UUID;
+import java.math.BigInteger;
+import java.util.*;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @Service
 @RequiredArgsConstructor
@@ -70,24 +74,45 @@ public class FriendshipServiceImpl implements FriendshipService {
     @Override
     public List<FriendshipDTO> getAllMyFriendships(UUID userUUID) {
         List<Friendship> allMyFriends = friendshipRepository.findAllMyFriends(userUUID);
-
-        if (allMyFriends.isEmpty()) {
-            throw new ResourceNotFound("No friends found for user with UUID " + userUUID);
-        }
-
-        return FriendshipMapper.mapToDTOList(allMyFriends);
+        return FriendshipMapper.mapToDTOListWithoutFriendships(allMyFriends);
     }
 
     @Override
     public List<FriendshipDTO> getAllPendingFriendships(UUID userUUID) {
         List<Friendship> allMyPendingFriends = friendshipRepository.findAllMyPendingFriends(userUUID);
+        return FriendshipMapper.mapToDTOListWithoutFriendships(allMyPendingFriends);
+    }
 
-        if (allMyPendingFriends.isEmpty()) {
-            throw new ResourceNotFound("No pending friends found for user with UUID " + userUUID);
+    @Override
+    public List<UserDTO> leaderBoard(UUID userUUID) {
+        Optional<User> optionalUser = userRepository.findByUuid(userUUID);
+        if (optionalUser.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found");
         }
 
-        return FriendshipMapper.mapToDTOList(allMyPendingFriends);
+        User user = optionalUser.get();
+
+        List<User> friends = Optional.ofNullable(friendshipRepository.findAllMyFriends(userUUID))
+                .orElse(Collections.emptyList())
+                .stream()
+                .map(Friendship::getFriend)
+                .collect(Collectors.toList());
+
+        friends.add(user);
+
+        List<User> topUsers = friends.stream()
+                .sorted((u1, u2) -> {
+                    BigInteger points1 = Optional.ofNullable(u1.getPoints()).orElse(BigInteger.ZERO);
+                    BigInteger points2 = Optional.ofNullable(u2.getPoints()).orElse(BigInteger.ZERO);
+                    return points2.compareTo(points1);
+                })
+                .limit(20)
+                .toList();
+
+        return UserMapper.maptoDTOListOnlyUser(topUsers);
     }
+
+
 
     public FriendshipDTO createFriendship(UUID userFrom, UUID userTo) {
         FriendshipStatus friendshipStatus = FriendshipStatus.valueOf("PENDING");
@@ -108,4 +133,18 @@ public class FriendshipServiceImpl implements FriendshipService {
     }
 
 
+    @Override
+    public List<UserDTO> getAllUserUnknown(UUID userUUID) {
+        List<User> allUsers = userRepository.findAll();
+        List<UUID> friendUUIDs = friendshipRepository.findAllMyFriends(userUUID)
+                .stream()
+                .map(friendship -> friendship.getFriend().getUuid())
+                .collect(Collectors.toList());
+
+        List<User> unknownUsers = allUsers.stream()
+                .filter(user -> !friendUUIDs.contains(user.getUuid()) && !user.getUuid().equals(userUUID))
+                .collect(Collectors.toList());
+
+        return UserMapper.maptoDTOListOnlyUser(unknownUsers);
+    }
 }

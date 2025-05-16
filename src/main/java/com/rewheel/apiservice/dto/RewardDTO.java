@@ -14,6 +14,7 @@ import java.util.UUID;
 @AllArgsConstructor
 public class RewardDTO {
     private UUID uuid;
+    private String title;
     private String description;
     private Boolean status;
     private BigInteger points;

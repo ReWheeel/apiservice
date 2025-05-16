@@ -21,6 +21,7 @@ public class RewardMapper {
     public static RewardDTO mapToDTOWithoutBusiness(Reward reward) {
         return RewardDTO.builder()
                 .uuid(reward.getUuid())
+                .title(reward.getTitle())
                 .description(reward.getDescription())
                 .status(reward.getStatus())
                 .points(BigInteger.valueOf(reward.getPoints().intValue()))
@@ -32,6 +33,7 @@ public class RewardMapper {
     public static Reward mapToEntity(RewardDTO rewardDTO) {
         return Reward.builder()
                 .uuid(rewardDTO.getUuid())
+                .title(rewardDTO.getTitle())
                 .description(rewardDTO.getDescription())
                 .status(rewardDTO.getStatus())
                 .points(BigInteger.valueOf(rewardDTO.getPoints().intValue()))
@@ -39,6 +41,7 @@ public class RewardMapper {
                 .build();
     }
     public static Reward mapToUpdateEntity(Reward reward, RewardDTO rewardDTO) {
+        reward.setTitle(rewardDTO.getTitle() != null ? rewardDTO.getTitle() : reward.getTitle());
         reward.setPoints(rewardDTO.getPoints() != null ? BigInteger.valueOf(rewardDTO.getPoints().intValue()) : reward.getPoints());
         reward.setDescription(rewardDTO.getDescription() != null ? rewardDTO.getDescription() : reward.getDescription());
         reward.setStatus(rewardDTO.getStatus() != null ? rewardDTO.getStatus() : reward.getStatus());

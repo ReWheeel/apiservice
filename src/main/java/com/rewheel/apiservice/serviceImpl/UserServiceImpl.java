@@ -54,6 +54,7 @@ public class UserServiceImpl implements UserService {
         User user = userRepository.findByUuid(uuid).orElseThrow(
                 () -> new ResourceNotFound("User not found with UUID: " + uuid)
         );
+        user.getUserEvents().size();
         return UserMapper.mapToDTO(user);
     }
 
@@ -62,6 +63,9 @@ public class UserServiceImpl implements UserService {
         User user = userRepository.findByUuid(uuid).orElseThrow(
                 () -> new ResourceNotFound("User not found with UUID: " + uuid)
         );
+        if(userDTO.getPassword() != null){
+            user.setPassword(passwordEncoder.encode(userDTO.getPassword()));
+        }
         User userUpdate = UserMapper.mapUpdateToEntity(user, userDTO);
         return UserMapper.mapToDTO(userRepository.save(userUpdate));
     }
@@ -89,6 +93,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Transactional
     public Page<UserDTO> getAllUsers(int page) {
         int size = 10;
         Page<User> users = userRepository.findAll(PageRequest.of(page, size));
@@ -96,6 +101,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Transactional
     public UserDTO getMeByEmail(String username) {
         User user = userRepository.findByEmail(username).orElseThrow(
                 () -> new ResourceNotFound("User not found with email: " + username)
@@ -104,6 +110,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    @Transactional
     public List<UserDTO> searchUser(String search) {
         List<User> users = userRepository.search(search)
                 .orElseThrow(
@@ -122,5 +129,11 @@ public class UserServiceImpl implements UserService {
         user.setRole(transformRole);
         User savedUser = userRepository.save(user);
         return UserMapper.mapToDTO(savedUser);
+    }
+
+    @Override
+    public List<UserDTO> getAllUsersForSearch() {
+        List<User> users = userRepository.findAll();
+        return UserMapper.maptoDTOListOnlyUser(users);
     }
 }
