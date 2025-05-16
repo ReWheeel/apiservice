@@ -1,6 +1,7 @@
 package com.rewheel.apiservice.service;
 
 import com.rewheel.apiservice.dto.FriendshipDTO;
+import com.rewheel.apiservice.dto.UserDTO;
 import org.springframework.data.domain.Page;
 
 import java.util.List;
@@ -14,4 +15,6 @@ public interface FriendshipService {
     List<FriendshipDTO> getAllMyFriendships(UUID userUUID);
 
     List<FriendshipDTO> getAllPendingFriendships(UUID userUUID);
+
+    List<UserDTO> leaderBoard(UUID userUUID);
 }

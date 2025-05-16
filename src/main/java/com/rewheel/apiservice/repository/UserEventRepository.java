@@ -11,6 +11,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
@@ -21,4 +22,6 @@ public interface UserEventRepository  extends JpaRepository<UserEvent, UUID> {
 
     @Query("SELECT ue.user FROM UserEvent ue WHERE ue.event.uuid = :eventUuid")
     List<User> findUsersByEventUuid(@Param("eventUuid") UUID eventUuid);
+
+    Optional<UserEvent> findByUserAndEvent(User user, Event event);
 }

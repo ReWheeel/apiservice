@@ -37,12 +37,12 @@ public class Oauth2Controller {
         }
 
         String email = principal.getAttribute("email");
-//        String photo = principal.getAttribute("picture");
+        String photo = principal.getAttribute("picture");
         String name = principal.getAttribute("name");
         String nickname = principal.getAttribute("given_name");
         UserDTO user = UserDTO.builder()
                 .email(email)
-//                .photo(photo)
+                .photo(photo)
                 .name(name)
                 .role(UserRole.USER)
                 .nickname(nickname)

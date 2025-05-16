@@ -63,6 +63,7 @@ public class UserServiceImpl implements UserService {
         User user = userRepository.findByUuid(uuid).orElseThrow(
                 () -> new ResourceNotFound("User not found with UUID: " + uuid)
         );
+        user.setPassword(passwordEncoder.encode(userDTO.getPassword()));
         User userUpdate = UserMapper.mapUpdateToEntity(user, userDTO);
         return UserMapper.mapToDTO(userRepository.save(userUpdate));
     }

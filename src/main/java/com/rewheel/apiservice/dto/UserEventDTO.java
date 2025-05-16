@@ -12,5 +12,4 @@ import lombok.NoArgsConstructor;
 public class UserEventDTO {
     private UserDTO user;
     private EventDTO event;
-
 }

@@ -34,6 +34,15 @@ public class FriendshipMapper {
                 .collect(Collectors.toList());
     }
 
+    public static List<FriendshipDTO> mapToDTOListWithoutFriendships(List<Friendship> friends) {
+        return friends.stream()
+                .map(friendship -> FriendshipDTO.builder()
+                        .user(UserMapper.mapWithoutFriendshipsToDTO(friendship.getUser()))
+                        .friend(UserMapper.mapWithoutFriendshipsToDTO(friendship.getFriend()))
+                        .status(friendship.getStatus())
+                        .build())
+                .collect(Collectors.toList());
+    }
     public static List<Friendship> mapToEntityList(List<FriendshipDTO> friendsDTOS) {
         return friendsDTOS.stream()
                 .map(FriendshipMapper::mapToEntity)

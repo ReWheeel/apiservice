@@ -1,6 +1,7 @@
 package com.rewheel.apiservice.controllers;
 
 import com.rewheel.apiservice.dto.FriendshipDTO;
+import com.rewheel.apiservice.dto.UserDTO;
 import com.rewheel.apiservice.service.FriendshipService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -38,4 +39,9 @@ public class FriendshipController {
         return ResponseEntity.ok(friendship);
     }
 
+    @GetMapping("/leaderBoard/{uuid}")
+    public ResponseEntity<List<UserDTO>> leaderBoard(@PathVariable UUID uuid) {
+        List<UserDTO> friendships = friendshipService.leaderBoard(uuid);
+        return ResponseEntity.ok(friendships);
+    }
 }

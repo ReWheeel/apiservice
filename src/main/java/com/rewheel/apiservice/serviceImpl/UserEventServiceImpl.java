@@ -35,23 +35,45 @@ public class UserEventServiceImpl implements UserEventService {
 
     @Override
     public UserEventDTO createUserEvent(UserEventDTO userEventDTO) {
-        UserEvent userEvent = UserEventMapper.mapToEntity(userEventDTO);
+        UUID userUuid = userEventDTO.getUser().getUuid();
+        UUID eventUuid = userEventDTO.getEvent().getUuid();
+
+        User user = userRepository.findByUuid(userUuid)
+                .orElseThrow(() -> new ResourceNotFound("User not found"));
+
+        Event event = eventRepository.findByUuid(eventUuid)
+                .orElseThrow(() -> new ResourceNotFound("Event not found"));
+
+        UserEvent userEvent = new UserEvent();
+        userEvent.setUser(user);
+        userEvent.setEvent(event);
         userEvent = userEventRepository.save(userEvent);
         return UserEventMapper.mapToDTO(userEvent);
     }
 
     @Override
     public String deleteUserInTheEvent(UserEventDTO userEventDTO) {
-        UserEvent userEvent =  UserEventMapper.mapToEntity(userEventDTO);
+        UUID userUuid = userEventDTO.getUser().getUuid();
+        UUID eventUuid = userEventDTO.getEvent().getUuid();
+
+        User user = userRepository.findByUuid(userUuid)
+                .orElseThrow(() -> new ResourceNotFound("User not found"));
+
+        Event event = eventRepository.findByUuid(eventUuid)
+                .orElseThrow(() -> new ResourceNotFound("Event not found"));
+
+        UserEvent userEvent = userEventRepository.findByUserAndEvent(user, event)
+                .orElseThrow(() -> new ResourceNotFound("UserEvent not found"));
+
         userEventRepository.delete(userEvent);
-        return "User with UUID: " + userEvent.getUser().getUuid() + " has been removed from the event with UUID: " + userEvent.getEvent().getUuid();
+        return "UserEvent deleted successfully";
     }
+
 
     @Override
     public List<UserDTO> getUsersInTheEvent(UUID eventUUID) {
         List<User> users = userEventRepository.findUsersByEventUuid(eventUUID);
         return UserMapper.maptoDTOListOnlyUser(users);
-
     }
 
     @Override

@@ -22,6 +22,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
+//@ToString(exclude = {"transactions", "suscription", "routes", "friendships", "userEvents"})
 @Table(name = "users")
 public class User extends BaseEntity implements UserDetails {
 
@@ -110,7 +111,9 @@ public class User extends BaseEntity implements UserDetails {
     @JsonIgnore 
     private List<Route> routes;
 
+    
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+        @ToString.Exclude
     private List<Friendship> friendships;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)

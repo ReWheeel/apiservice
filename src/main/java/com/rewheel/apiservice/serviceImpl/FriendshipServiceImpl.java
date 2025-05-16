@@ -2,6 +2,7 @@ package com.rewheel.apiservice.serviceImpl;
 
 import com.rewheel.apiservice.dto.FriendshipDTO;
 
+import com.rewheel.apiservice.dto.UserDTO;
 import com.rewheel.apiservice.entity.Friendship;
 import com.rewheel.apiservice.entity.User;
 import com.rewheel.apiservice.enums.FriendshipStatus;
@@ -9,6 +10,7 @@ import com.rewheel.apiservice.exception.InvalidArgument;
 import com.rewheel.apiservice.exception.ResourceNotFound;
 
 import com.rewheel.apiservice.mapper.FriendshipMapper;
+import com.rewheel.apiservice.mapper.UserMapper;
 import com.rewheel.apiservice.repository.FriendshipRepository;
 import com.rewheel.apiservice.repository.UserRepository;
 import com.rewheel.apiservice.service.FriendshipService;
@@ -70,23 +72,30 @@ public class FriendshipServiceImpl implements FriendshipService {
     @Override
     public List<FriendshipDTO> getAllMyFriendships(UUID userUUID) {
         List<Friendship> allMyFriends = friendshipRepository.findAllMyFriends(userUUID);
-
-        if (allMyFriends.isEmpty()) {
-            throw new ResourceNotFound("No friends found for user with UUID " + userUUID);
-        }
-
-        return FriendshipMapper.mapToDTOList(allMyFriends);
+        return FriendshipMapper.mapToDTOListWithoutFriendships(allMyFriends);
     }
 
     @Override
     public List<FriendshipDTO> getAllPendingFriendships(UUID userUUID) {
         List<Friendship> allMyPendingFriends = friendshipRepository.findAllMyPendingFriends(userUUID);
+        return FriendshipMapper.mapToDTOListWithoutFriendships(allMyPendingFriends);
+    }
 
-        if (allMyPendingFriends.isEmpty()) {
-            throw new ResourceNotFound("No pending friends found for user with UUID " + userUUID);
-        }
+    @Override
+    public List<UserDTO> leaderBoard(UUID userUUID) {
+        User user = userRepository.findByUuid(userUUID)
+                .orElseThrow(() -> new ResourceNotFound("User not found with UUID: " + userUUID));
 
-        return FriendshipMapper.mapToDTOList(allMyPendingFriends);
+        List<User> friends = friendshipRepository.findAllMyFriends(userUUID).stream()
+                .map(Friendship::getFriend)
+                .toList();
+
+        friends.add(user);
+        List<User> topUsers = friends.stream()
+                .sorted((u1, u2) -> u2.getPoints().compareTo(u1.getPoints()))
+                .limit(20)
+                .toList();
+        return UserMapper.maptoDTOListOnlyUser(topUsers);
     }
 
     public FriendshipDTO createFriendship(UUID userFrom, UUID userTo) {

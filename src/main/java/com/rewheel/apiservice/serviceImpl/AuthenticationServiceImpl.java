@@ -104,6 +104,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         String token = authHeader.substring(7);
         String email = jwtService.extractUsername(token);
         UserDTO user = userService.getMeByEmail(email);
+
         return user;
     }
 

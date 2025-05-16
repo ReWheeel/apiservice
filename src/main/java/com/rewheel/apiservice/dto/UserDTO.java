@@ -19,6 +19,7 @@ public class UserDTO {
     private String nickname;
     private String name;
     private String email;
+    private String password = null;
     //! For security reasons, password should not be returned in the response
 //    private String password;
     private String phone;

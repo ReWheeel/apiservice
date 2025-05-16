@@ -20,7 +20,7 @@ public class UserMapper {
     //* ItsDragon99(Oliver)
     public static UserDTO mapToDTO(User user) {
         UserDTO userDTO = mapWithoutFriendshipsToDTO(user);
-        userDTO.setFriendships(user.getFriendships() != null ? FriendshipMapper.mapToDTOList(user.getFriendships()) : null);
+        userDTO.setFriendships(user.getFriendships() != null ? FriendshipMapper.mapToDTOListWithoutFriendships(user.getFriendships()) : null);
         userDTO.setRoutes(user.getRoutes() != null ? RouteMapper.mapToRouteDTOList(user.getRoutes()) : null);
         userDTO.setSuscription(user.getSuscription() != null ? SuscriptionMapper.mapToDTO(user.getSuscription()) : null);
 
@@ -47,6 +47,7 @@ public class UserMapper {
                 .photo(user.getPhoto())
                 .build();
     }
+
 
     public static UserDTO mapOnlyUser(User user) {
         return UserDTO.builder()
