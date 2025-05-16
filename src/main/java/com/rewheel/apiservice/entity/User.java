@@ -22,7 +22,8 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
-//@ToString(exclude = {"transactions", "suscription", "routes", "friendships", "userEvents"})
+// @ToString(exclude = {"transactions", "suscription", "routes", "friendships", "userEvents"})
+@ToString
 @Table(name = "users")
 public class User extends BaseEntity implements UserDetails {
 

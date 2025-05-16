@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.awt.print.Pageable;
 import java.math.BigInteger;
+import java.util.List;
 import java.util.UUID;
 
 import static com.rewheel.apiservice.common.ApiConstant.USER_BASE_PATH;
@@ -25,6 +26,13 @@ public class UserController {
     {
         return ResponseEntity.ok(userService.getAllUsers(page));
     }
+
+    @GetMapping("/allForSearch")
+    public ResponseEntity<List<UserDTO>> getUserSearch()
+    {
+        return ResponseEntity.ok(userService.getAllUsersForSearch());
+    }
+
     @PostMapping
     public ResponseEntity<UserDTO> createUser(@RequestBody UserDTO userDTO) {
         UserDTO createdUser = userService.createUser(userDTO);

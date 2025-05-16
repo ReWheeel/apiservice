@@ -17,4 +17,6 @@ public interface FriendshipService {
     List<FriendshipDTO> getAllPendingFriendships(UUID userUUID);
 
     List<UserDTO> leaderBoard(UUID userUUID);
+
+    List<UserDTO> getAllUserUnknown(UUID userUUID);
 }

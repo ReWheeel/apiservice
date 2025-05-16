@@ -17,12 +17,14 @@ import com.rewheel.apiservice.service.FriendshipService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.Stack;
-import java.util.UUID;
+import java.math.BigInteger;
+import java.util.*;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @Service
 @RequiredArgsConstructor
@@ -83,20 +85,34 @@ public class FriendshipServiceImpl implements FriendshipService {
 
     @Override
     public List<UserDTO> leaderBoard(UUID userUUID) {
-        User user = userRepository.findByUuid(userUUID)
-                .orElseThrow(() -> new ResourceNotFound("User not found with UUID: " + userUUID));
+        Optional<User> optionalUser = userRepository.findByUuid(userUUID);
+        if (optionalUser.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found");
+        }
 
-        List<User> friends = friendshipRepository.findAllMyFriends(userUUID).stream()
+        User user = optionalUser.get();
+
+        List<User> friends = Optional.ofNullable(friendshipRepository.findAllMyFriends(userUUID))
+                .orElse(Collections.emptyList())
+                .stream()
                 .map(Friendship::getFriend)
-                .toList();
+                .collect(Collectors.toList());
 
         friends.add(user);
+
         List<User> topUsers = friends.stream()
-                .sorted((u1, u2) -> u2.getPoints().compareTo(u1.getPoints()))
+                .sorted((u1, u2) -> {
+                    BigInteger points1 = Optional.ofNullable(u1.getPoints()).orElse(BigInteger.ZERO);
+                    BigInteger points2 = Optional.ofNullable(u2.getPoints()).orElse(BigInteger.ZERO);
+                    return points2.compareTo(points1);
+                })
                 .limit(20)
                 .toList();
+
         return UserMapper.maptoDTOListOnlyUser(topUsers);
     }
+
+
 
     public FriendshipDTO createFriendship(UUID userFrom, UUID userTo) {
         FriendshipStatus friendshipStatus = FriendshipStatus.valueOf("PENDING");
@@ -117,4 +133,18 @@ public class FriendshipServiceImpl implements FriendshipService {
     }
 
 
+    @Override
+    public List<UserDTO> getAllUserUnknown(UUID userUUID) {
+        List<User> allUsers = userRepository.findAll();
+        List<UUID> friendUUIDs = friendshipRepository.findAllMyFriends(userUUID)
+                .stream()
+                .map(friendship -> friendship.getFriend().getUuid())
+                .collect(Collectors.toList());
+
+        List<User> unknownUsers = allUsers.stream()
+                .filter(user -> !friendUUIDs.contains(user.getUuid()) && !user.getUuid().equals(userUUID))
+                .collect(Collectors.toList());
+
+        return UserMapper.maptoDTOListOnlyUser(unknownUsers);
+    }
 }

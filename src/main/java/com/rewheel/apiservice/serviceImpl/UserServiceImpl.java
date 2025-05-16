@@ -128,4 +128,10 @@ public class UserServiceImpl implements UserService {
         User savedUser = userRepository.save(user);
         return UserMapper.mapToDTO(savedUser);
     }
+
+    @Override
+    public List<UserDTO> getAllUsersForSearch() {
+        List<User> users = userRepository.findAll();
+        return UserMapper.maptoDTOListOnlyUser(users);
+    }
 }
