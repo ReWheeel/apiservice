@@ -35,6 +35,13 @@ public class RewardServiceImpl implements RewardService {
     }
 
     @Override
+    public List<RewardDTO> getAllMyRewards(UUID userUuid) {
+        List<Reward> rewards = rewardRepository.findAllByUserUuid(userUuid)
+                .orElseThrow(() -> new ResourceNotFound("No rewards found for user UUID: " + userUuid));
+        return RewardMapper.mapToDTOList(rewards);
+    }
+
+    @Override
     public String deleteReward(UUID uuid) {
         Reward reward = rewardRepository.findByUuid(uuid).orElseThrow(
                 () -> new ResourceNotFound("Reward not found with UUID: " + uuid)
@@ -70,6 +77,7 @@ public class RewardServiceImpl implements RewardService {
         reward = RewardMapper.mapToUpdateEntity(reward, rewardDTO);
         return RewardMapper.mapToDTO(rewardRepository.save(reward));
     }
+
 
     @Override
     public RewardDTO updateRewardPoints(UUID uuid, BigDecimal points) {

@@ -19,7 +19,7 @@ public interface TransactionRepository  extends JpaRepository<Transaction, UUID>
     Optional<List<Transaction>> findAllByPoints(BigInteger points);
     //* For users
     Optional<Transaction> findByUserUuidAndRewardUuid(UUID userUuid, UUID rewardUuid);
-    Optional<List<Transaction>> findAllByUser_Uuid(UUID userUuid);
+    List<Transaction>findAllByUser_Uuid(UUID userUuid);
     Optional<List<Transaction>> findAllByRewardUuid(UUID rewardUuid);
 
     Page<Transaction> findAllByPoints(BigInteger points, Pageable pageable);

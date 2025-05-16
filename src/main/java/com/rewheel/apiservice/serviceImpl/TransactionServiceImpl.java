@@ -70,9 +70,7 @@ public class TransactionServiceImpl implements TransactionService {
 
     @Override
     public List<TransactionDTO> getTransactionByUserUUID(UUID uuid) {
-        List<Transaction> transaction = transactionRepository.findAllByUser_Uuid(uuid).orElseThrow(
-                () -> new ResourceNotFound("Transaction not found with UUID: " + uuid)
-        );
+        List<Transaction> transaction = transactionRepository.findAllByUser_Uuid(uuid);
         return TransactionMapper.mapListToDTO(transaction);
     }
 
