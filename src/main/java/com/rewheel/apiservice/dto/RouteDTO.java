@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.math.BigInteger;
+import java.util.List;
 import java.util.UUID;
 
 @Data
@@ -18,8 +19,8 @@ public class RouteDTO {
     private Double distance_kilometers;
     private Double duration_minutes;
 
-    private String geo_points;
-
+//    private String geo_points;
+    private List<GeoPointDTO> geo_points;
     private BigInteger points;
 
     private UUID user_uuid;

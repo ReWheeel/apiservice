@@ -1,10 +1,12 @@
 package com.rewheel.apiservice.serviceImpl;
 
 import com.rewheel.apiservice.dto.RouteDTO;
+import com.rewheel.apiservice.entity.GeoPoint;
 import com.rewheel.apiservice.entity.Route;
 import com.rewheel.apiservice.entity.User;
 import com.rewheel.apiservice.exception.ResourceNotFound;
 import com.rewheel.apiservice.mapper.RouteMapper;
+import com.rewheel.apiservice.repository.GeoPointRepository;
 import com.rewheel.apiservice.repository.RouteRepository;
 import com.rewheel.apiservice.repository.UserRepository;
 import com.rewheel.apiservice.service.RouteService;
@@ -35,6 +37,11 @@ public class RouteServiceImpl implements RouteService {
         userRepository.save(user);
         Route route = RouteMapper.mapToEntity(routeDTO);
         route.setUser(user);
+        for (GeoPoint geoPoint : route.getGeoPoints()) {
+            geoPoint.setRoute(route);
+//            GeoPointRepository geoPointRepository = geoPoint.save();
+//            geoPoint.save();
+        }
         Route savedRoute = routeRepository.save(route);
         return RouteMapper.mapToRouteDTO(route);
     }
