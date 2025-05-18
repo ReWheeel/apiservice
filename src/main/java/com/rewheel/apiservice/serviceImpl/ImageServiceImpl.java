@@ -41,7 +41,7 @@ public class ImageServiceImpl implements ImageService {
                     .toBodilessEntity()
                     .block();
 
-            return supabaseUrl + "/storage/v1/object/public/" ;
+            return supabaseUrl + "/storage/v1/object/public/" + path;
         } catch (Exception e) {
             throw new RuntimeException("Error uploading image: " + e.getMessage(), e);
         }
