@@ -11,22 +11,22 @@ import lombok.experimental.SuperBuilder;
 @SuperBuilder
 @AllArgsConstructor
 @NoArgsConstructor
-@Table(name="friendships")
+@Table(name = "friendships")
 @Getter
-
 public class Friendship extends BaseEntity {
 
-@Enumerated(EnumType.STRING)
-private FriendshipStatus status;
+    @Enumerated(EnumType.STRING)
+    private FriendshipStatus status;
 
-@ManyToOne
-@JoinColumn(name = "user_uuid", referencedColumnName = "uuid")
-private User user;
+    @Column(name = "status_detail", nullable = true)
+    private String statusDetail;
 
-@ManyToOne
-@JoinColumn(name = "friend_uuid", referencedColumnName = "uuid")
-private User friend;
+    @ManyToOne
+    @JoinColumn(name = "user_uuid", referencedColumnName = "uuid")
+    private User user;
 
-
+    @ManyToOne
+    @JoinColumn(name = "friend_uuid", referencedColumnName = "uuid")
+    private User friend;
 
 }

@@ -14,6 +14,7 @@ import com.rewheel.apiservice.mapper.UserMapper;
 import com.rewheel.apiservice.repository.FriendshipRepository;
 import com.rewheel.apiservice.repository.UserRepository;
 import com.rewheel.apiservice.service.FriendshipService;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -24,7 +25,6 @@ import org.springframework.web.server.ResponseStatusException;
 import java.math.BigInteger;
 import java.util.*;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 @Service
 @RequiredArgsConstructor
@@ -42,7 +42,8 @@ public class FriendshipServiceImpl implements FriendshipService {
 
     @Override
     public FriendshipDTO addFriendship(UUID userFrom, UUID userTo, String status) {
-        Friendship existingFriendship = friendshipRepository.hasFriendship(userFrom, userTo);
+        Friendship existingFriendship = friendshipRepository.hasFriendship(userFrom, userTo)
+                .orElseThrow(() -> new ResourceNotFound("Friendship does not exist"));
         if(status.equals("REJECTED") && existingFriendship != null){
             friendshipRepository.delete(existingFriendship);
             return FriendshipMapper.mapToDTO(existingFriendship);
@@ -69,6 +70,65 @@ public class FriendshipServiceImpl implements FriendshipService {
             }
         }
         return createFriendship(userFrom, userTo);
+    }
+
+    @Override
+    public FriendshipDTO sendFriendshipRequest(UUID userFrom, UUID userTo) {
+        Friendship existingFriendship = friendshipRepository.hasFriendship(userFrom, userTo)
+                .orElseGet(() -> {
+                    FriendshipDTO newFriendship = createFriendship(userFrom, userTo);
+                    return FriendshipMapper.mapToEntity(newFriendship);
+                });
+        return FriendshipMapper.mapToDTO(existingFriendship);
+    }
+
+    @Override
+    public FriendshipDTO acceptFriendshipRequest(UUID userFrom, UUID userTo) {
+        //* In this case userFrom is the one who is accepting the request
+        //* In this case userTo is the one who sent the request that appears in your menu
+        Friendship existingFriendship = friendshipRepository.hasFriendship(userFrom, userTo)
+                .orElseThrow(() -> new ResourceNotFound("Friendship does not exist"));
+        if (existingFriendship.getStatus() == FriendshipStatus.PENDING &&
+                existingFriendship.getStatusDetail().equals("PENDING-"+userFrom)) {
+
+                existingFriendship.setStatus(FriendshipStatus.ACCEPTED);
+                existingFriendship.setStatusDetail(FriendshipStatus.ACCEPTED.name());
+                friendshipRepository.save(existingFriendship);
+                return FriendshipMapper.mapToDTO(existingFriendship);
+
+            } else {
+                throw new ResourceNotFound("Friendship already accepted or rejected");
+        }
+    }
+
+    @Override
+    @Transactional
+    public String rejectFriendshipRequest(UUID userFrom, UUID userTo) {
+        Friendship existingFriendship = friendshipRepository.hasFriendship(userFrom, userTo)
+                .orElseThrow(() -> new ResourceNotFound("Friendship does not exist"));
+        if (existingFriendship.getStatus() == FriendshipStatus.PENDING &&
+                existingFriendship.getStatusDetail().equals("PENDING-"+userFrom)) {
+//                existingFriendship.setStatus(FriendshipStatus.REJECTED);
+            friendshipRepository.deleteFriendshipByUuid(existingFriendship.getUuid());
+            return "The friendship has been successfully rejected";
+            } else {
+            throw new ResourceNotFound("Friendship already accepted or rejected");
+            }
+    }
+
+    @Override
+    @Transactional
+    public String deleteFriendshipRequest(UUID userFrom, UUID userTo) {
+        Friendship existingFriendship = friendshipRepository.hasFriendship(userFrom, userTo)
+                .orElseThrow(() -> new ResourceNotFound("Friendship does not exist"));
+
+        if (existingFriendship.getStatus() == FriendshipStatus.ACCEPTED) {
+            friendshipRepository.deleteFriendshipByUuid(existingFriendship.getUuid());
+            friendshipRepository.flush();
+            return "The friendship has been successfully deleted.";
+        } else {
+            throw new ResourceNotFound("Friendship already rejected");
+        }
     }
 
     @Override
@@ -116,13 +176,19 @@ public class FriendshipServiceImpl implements FriendshipService {
 
     public FriendshipDTO createFriendship(UUID userFrom, UUID userTo) {
         FriendshipStatus friendshipStatus = FriendshipStatus.valueOf("PENDING");
+
+        //* This user is the one who is sending the request
+        User userFromEntity = userRepository.findByUuid(userFrom)
+                .orElseThrow(() -> new ResourceNotFound("User with UUID " + userFrom + " not found"));
+
+        //* This user is the one who is receiving the request
         User userToEntity = userRepository.findByUuid(userTo)
                 .orElseThrow(() -> new ResourceNotFound("User with UUID " + userTo + " not found"));
 
-        User userFromEntity = userRepository.findByUuid(userFrom)
-                .orElseThrow(() -> new ResourceNotFound("User with UUID " + userFrom + " not found"));
+
         Friendship newFriendship = Friendship.builder()
                 .user(userFromEntity)
+                .statusDetail(friendshipStatus.name() + "-"+  userToEntity.getUuid())
                 .friend(userToEntity)
                 .status(friendshipStatus)
                 .build();

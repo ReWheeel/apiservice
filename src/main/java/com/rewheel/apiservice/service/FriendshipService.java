@@ -12,6 +12,12 @@ public interface FriendshipService {
 
     FriendshipDTO addFriendship(UUID userFrom, UUID userTo, String status);
 
+    FriendshipDTO sendFriendshipRequest(UUID userFrom, UUID userTo);
+    FriendshipDTO acceptFriendshipRequest(UUID userFrom, UUID userTo);
+
+    String rejectFriendshipRequest(UUID userFrom, UUID userTo);
+
+    String deleteFriendshipRequest(UUID userFrom, UUID userTo);
     List<FriendshipDTO> getAllMyFriendships(UUID userUUID);
 
     List<FriendshipDTO> getAllPendingFriendships(UUID userUUID);

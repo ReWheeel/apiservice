@@ -21,6 +21,7 @@ import static com.rewheel.apiservice.common.ApiConstant.FRIENDSHIP_BASE_PATH;
 public class FriendshipController {
     private final FriendshipService friendshipService;
 
+
     @GetMapping("/getAllFriendships")
     public ResponseEntity<Page<FriendshipDTO>> getAllFriendships(@RequestParam(defaultValue = "0") int page) {
         return ResponseEntity.ok(friendshipService.getAllFriendships(page));
@@ -36,6 +37,27 @@ public class FriendshipController {
     public ResponseEntity<List<FriendshipDTO>> getAllPendingFriendships(@PathVariable UUID uuid) {
         List<FriendshipDTO> friendships = friendshipService.getAllPendingFriendships(uuid);
         return ResponseEntity.ok(friendships);
+    }
+
+    @PostMapping("/sendFriendshipRequest/{userFrom}/{userTo}")
+    public ResponseEntity<FriendshipDTO> sendFriendshipRequest(@PathVariable UUID userFrom, @PathVariable UUID userTo) {
+        FriendshipDTO friendship = friendshipService.sendFriendshipRequest(userFrom, userTo);
+        return ResponseEntity.ok(friendship);
+    }
+    @PostMapping("/acceptFriendshipRequest/{userFrom}/{userTo}")
+    public ResponseEntity<FriendshipDTO> acceptFriendshipRequest(@PathVariable UUID userFrom, @PathVariable UUID userTo) {
+        FriendshipDTO friendship = friendshipService.acceptFriendshipRequest(userFrom, userTo);
+        return ResponseEntity.ok(friendship);
+    }
+    @PostMapping("/rejectFriendshipRequest/{userFrom}/{userTo}")
+    public ResponseEntity<String> rejectFriendshipRequest(@PathVariable UUID userFrom, @PathVariable UUID userTo) {
+        String friendship = friendshipService.rejectFriendshipRequest(userFrom, userTo);
+        return ResponseEntity.ok(friendship);
+    }
+    @DeleteMapping("/deleteFriendshipRequest/{userFrom}/{userTo}")
+    public ResponseEntity<String> deleteFriendshipRequest(@PathVariable UUID userFrom, @PathVariable UUID userTo) {
+        String friendshipMessage = friendshipService.deleteFriendshipRequest(userFrom, userTo);
+        return ResponseEntity.ok(friendshipMessage);
     }
 
     @PostMapping("/addFriendship/{userFrom}/{userTo}")

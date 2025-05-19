@@ -20,16 +20,16 @@ public class UserMapper {
     //* ItsDragon99(Oliver)
     public static UserDTO mapToDTO(User user) {
         UserDTO userDTO = mapWithoutFriendshipsToDTO(user);
-        userDTO.setFriendships(user.getFriendships() != null ? FriendshipMapper.mapToDTOListWithoutFriendships(user.getFriendships()) : null);
+//        userDTO.setFriendships(user.getFriendships() != null ? FriendshipMapper.mapToDTOListWithoutFriendships(user.getFriendships()) : null);
         userDTO.setRoutes(user.getRoutes() != null ? RouteMapper.mapToRouteDTOList(user.getRoutes()) : null);
         userDTO.setSuscription(user.getSuscription() != null ? SuscriptionMapper.mapToDTO(user.getSuscription()) : null);
 
-        // Validar que userEvents no sea nulo antes de mapear
-        if (user.getUserEvents() != null) {
-            userDTO.setEvents(user.getUserEvents().stream()
-                    .map(userEvent -> EventMapper.mapToDTO(userEvent.getEvent()))
-                    .collect(Collectors.toList()));
-        }
+        //! Validar que userEvents no sea nulo antes de mapear
+//        if (user.getUserEvents() != null) {
+//            userDTO.setEvents(user.getUserEvents().stream()
+//                    .map(userEvent -> EventMapper.mapToDTO(userEvent.getEvent()))
+//                    .collect(Collectors.toList()));
+//        }
 
         return userDTO;
     }
