@@ -3,7 +3,7 @@ CREATE TABLE routes (
     name VARCHAR(255) NOT NULL,
     distance_kilometers DOUBLE PRECISION NOT NULL,
     duration_minutes DOUBLE PRECISION NOT NULL,
-    geo_points JSONB,
+--     geo_points JSONB,
     points BIGINT,
     user_uuid UUID NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

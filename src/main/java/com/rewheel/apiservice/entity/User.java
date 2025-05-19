@@ -109,17 +109,18 @@ public class User extends BaseEntity implements UserDetails {
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     @ToString.Exclude
-    @JsonIgnore 
+    @JsonIgnore
     private List<Route> routes;
 
     
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
-        @ToString.Exclude
+    @ToString.Exclude
+    @JsonIgnore
     private List<Friendship> friendships;
 
     @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     @ToString.Exclude 
-    @JsonIgnore
+//    @JsonIgnore
     private List<UserEvent> userEvents;
 
 

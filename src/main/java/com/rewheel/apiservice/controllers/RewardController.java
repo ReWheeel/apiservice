@@ -1,5 +1,6 @@
 package com.rewheel.apiservice.controllers;
 import com.rewheel.apiservice.dto.RewardDTO;
+import com.rewheel.apiservice.dto.TransactionDTO;
 import com.rewheel.apiservice.service.RewardService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -72,6 +73,12 @@ public class RewardController {
     public ResponseEntity<Page<RewardDTO>> getAllRewards(@RequestParam(defaultValue = "0") int page) {
         Page<RewardDTO> rewards = rewardService.getAllRewards(page);
         return ResponseEntity.ok(rewards);
+    }
+
+    @GetMapping("/user/{userUuid}")
+    public ResponseEntity<List<RewardDTO>> getFilterTransactionsByUser(@PathVariable UUID userUuid) {
+        List<RewardDTO> transactions = rewardService.filterTransactionsByUser(userUuid);
+        return ResponseEntity.ok(transactions);
     }
 
 }

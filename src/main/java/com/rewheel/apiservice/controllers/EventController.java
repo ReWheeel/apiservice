@@ -91,8 +91,8 @@ public class EventController {
     }
 
     @GetMapping("/all")
-    public ResponseEntity<Page<EventDTO>> getAllEvents(@RequestParam(defaultValue = "0") int page) {
-        Page<EventDTO> events = eventService.getAllEvents(page);
+    public ResponseEntity<List<EventDTO>> getAllEvents(@RequestParam(defaultValue = "0") int page) {
+        List<EventDTO> events = eventService.getAllEvents(page);
         return ResponseEntity.ok(events);
     }
     @GetMapping("/{uuid}/participants")

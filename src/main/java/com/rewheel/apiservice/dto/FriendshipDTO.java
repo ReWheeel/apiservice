@@ -16,5 +16,5 @@ public class FriendshipDTO {
     private UserDTO user;
     private UserDTO friend;
     private FriendshipStatus status;
-
+    private String statusDetail;
 }

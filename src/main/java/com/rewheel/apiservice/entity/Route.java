@@ -7,6 +7,7 @@ import lombok.*;
 import lombok.experimental.SuperBuilder;
 
 import java.math.BigInteger;
+import java.util.List;
 
 @Entity
 @Data
@@ -23,8 +24,12 @@ public class Route extends BaseEntity {
     @Column(name = "duration_minutes")
     private Double durationMinutes;
 
-    @Column(name = "geo_points")
-    private String geoPoints;
+    // @Column(name = "geo_points")
+    // private String geoPoints;
+
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "route_uuid")
+    private List<GeoPoint> geoPoints;
 
     private BigInteger points;
 

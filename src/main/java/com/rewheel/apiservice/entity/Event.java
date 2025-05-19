@@ -19,7 +19,9 @@ import java.util.List;
 public class Event extends BaseEntity{
     private String name;
     private String description;
+
     private String location;
+
     private BigInteger points;
 
     private String placeName;

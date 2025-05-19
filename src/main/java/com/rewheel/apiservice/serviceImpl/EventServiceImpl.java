@@ -138,10 +138,11 @@ public class EventServiceImpl implements EventService {
     }
 
     @Override
-    public Page<EventDTO> getAllEvents(int page) {
+    public List<EventDTO> getAllEvents(int page) {
         int size = 10;
-        Page<Event> events = eventRepository.findAll(PageRequest.of(page, size));
-        return events.map(EventMapper::mapToDTO);
+        List<Event> eventsPage = eventRepository.findAllListEvents();
+        return  EventMapper.mapToDTOList(eventsPage);
+//        return eventsPage.getContent().stream().map(EventMapper::mapToDTO).toList();
     }
 
     public String getDisplayNameForEvent(String locationJson) throws Exception {

@@ -1,4 +1,22 @@
 INSERT INTO businesses (uuid, name, email, category, location, phone, website, status)
 VALUES
-    ('caf8b428-6e1a-4a48-a10f-96cfa3133713', 'Business 1', 'business1@example.com', 'Category 1', 'Location 1', '12345678910', 'http://business1.com', true),
-    ('1a93d20d-da02-4f28-b0be-02e74a934514', 'Business 2', 'business2@example.com', 'Category 2', 'Location 2', '12345678911', 'http://business2.com', false);
+    ('caf8b428-6e1a-4a48-a10f-000000000001', 'Café Aurora', 'contacto@cafeaurora.com', 'Cafetería', 'Av. Sol 123', '55511122331', 'https://www.cafeaurora.com', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000002', 'Librería El Saber', 'info@elsaber.com', 'Librería', 'Calle Luna 456', '55511122332', 'https://www.elsaberlibros.com', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000003', 'TechNova', 'hola@technova.io', 'Tecnología', 'Carrera 15 #89', '55511122333', 'https://www.technova.io', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000004', 'Panadería Delicias', 'pan@delicias.com', 'Panadería', 'Calle Pan 789', '55511122334', 'https://www.panaderiadelicias.com', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000005', 'Moda & Estilo', 'ventas@modayestilo.com', 'Ropa', 'Calle Fashion 22', '55511122335', 'https://www.modayestilo.com', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000006', 'EcoBici', 'info@ecobici.com', 'Bicicletas', 'Av. Verde 501', '55511122336', 'https://www.ecobicistore.com', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000007', 'PetWorld', 'contacto@petworld.com', 'Mascotas', 'Calle Patitas 12', '55511122337', 'https://www.petworldpets.com', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000008', 'Estética Bella', 'citas@esteticabella.com', 'Estética', 'Carrera Belleza 77', '55511122338', 'https://www.esteticabella.com', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000009', 'Gym Titanes', 'admin@titangym.com', 'Gimnasio', 'Calle Fuerza 30', '55511122339', 'https://www.gymtitanes.com', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000010', 'Verde Vida', 'hola@verdevida.com', 'Alimentos orgánicos', 'Av. Natural 300', '55511122340', 'https://www.verdevida.com', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000011', 'Zapatería Paso Firme', 'ventas@pasofirme.com', 'Zapatería', 'Calle Zapato 18', '55511122341', 'https://www.pasofirmezapateria.com', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000012', 'Cine Local', 'info@cinelocal.com', 'Cine', 'Boulevard Estrella 41', '55511122342', 'https://www.cinelocal.net', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000013', 'Tienda GamerZone', 'support@gamerzone.com', 'Videojuegos', 'Calle Control 99', '55511122343', 'https://www.gamerzonehub.com', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000014', 'Papelería Escolar', 'papel@escolar.com', 'Papelería', 'Calle Lápiz 65', '55511122344', 'https://www.papelescolar.com', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000015', 'AutoService Express', 'servicio@autoservice.com', 'Taller mecánico', 'Av. Motor 101', '55511122345', 'https://www.autoservicexpress.com', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000016', 'Helados Polar', 'info@heladospolar.com', 'Heladería', 'Calle Fría 333', '55511122346', 'https://www.heladospolar.com', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000017', 'Restaurante Fuego Lento', 'reservas@fuegolento.com', 'Restaurante', 'Calle Sabor 88', '55511122347', 'https://www.fuegolentorestaurante.com', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000018', 'Clínica VetAmigos', 'contacto@vetamigos.com', 'Veterinaria', 'Av. Mascota 17', '55511122348', 'https://www.vetamigos.com', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000019', 'Copias y Más', 'info@copiasymas.com', 'Copistería', 'Calle Copia 71', '55511122349', 'https://www.copiasymas.net', TRUE),
+    ('caf8b428-6e1a-4a48-a10f-000000000020', 'Digital Market', 'soporte@digitalmarket.com', 'Tecnología', 'Calle Pixel 55', '55511122350', 'https://www.digitalmarket.tech', TRUE);

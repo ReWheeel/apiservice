@@ -29,4 +29,15 @@ public interface RewardRepository extends JpaRepository<Reward, UUID> {
         WHERE u.uuid = :userUuid
     """)
     Optional<List<Reward>> findAllByUserUuid(@Param("userUuid") UUID userUuid);
+
+
+    @Query("""
+    SELECT r FROM Reward r
+    WHERE r.uuid NOT IN (
+        SELECT t.reward.uuid FROM Transaction t
+        WHERE t.user.uuid = :userUuid
+    )
+""")
+    List<Reward> findRewardsNotRedeemedByUser(@Param("userUuid") UUID userUuid);
+
 }

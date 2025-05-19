@@ -24,5 +24,5 @@ public interface EventService {
     List<EventDTO> getEventBySuscriptionUUID(UUID uuid);
 
     List<EventDTO> searchEvent(String search);
-    Page<EventDTO> getAllEvents(int page);
+    List<EventDTO> getAllEvents(int page);
 }

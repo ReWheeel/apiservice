@@ -20,8 +20,7 @@ public class ImageServiceImpl implements ImageService {
     @Value("${supabase.bucket}")
     private String supabaseBucket;
 
-    @Override
-    public String uploadImage(String imagePath, String imageName, String imageType, String userId) {
+    public String uploadImage(byte[] imageBytes, String imageName, String imageType, String userId) {
         try {
             String fileName = imageName;
 
@@ -33,17 +32,27 @@ public class ImageServiceImpl implements ImageService {
 
             String path = supabaseBucket + "/" + userId + "/" + fileName;
 
+            System.out.println("Uploading image:");
+            System.out.println("Supabase URL: " + supabaseUrl);
+            System.out.println("Bucket: " + supabaseBucket);
+            System.out.println("Path: " + path);
+            System.out.println("Image type: " + imageType);
+//            System.out.println("File exists: " + Files.exists(Paths.get(imagePath)));
+//            System.out.println("File size: " + Files.size(Paths.get(imagePath)));
+
             client.put()
                     .uri("/" + path)
                     .contentType(MediaType.parseMediaType(imageType))
-                    .bodyValue(Files.readAllBytes(Paths.get(imagePath)))
+                    .bodyValue(imageBytes)
                     .retrieve()
                     .toBodilessEntity()
                     .block();
 
-            return supabaseUrl + "/storage/v1/object/public/" ;
+            return supabaseUrl + "/storage/v1/object/public/" + path;
         } catch (Exception e) {
+            e.printStackTrace();
             throw new RuntimeException("Error uploading image: " + e.getMessage(), e);
         }
     }
+
 }
