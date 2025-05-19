@@ -68,6 +68,12 @@ public class RewardServiceImpl implements RewardService {
         return RewardMapper.mapToDTOList(rewards);
     }
 
+    @Override
+    public List<RewardDTO> filterTransactionsByUser(UUID userUuid) {
+        List<Reward> rewards  = rewardRepository.findRewardsNotRedeemedByUser(userUuid);
+        return RewardMapper.mapToDTOList(rewards);
+    }
+
 
     @Override
     public RewardDTO updateReward(RewardDTO rewardDTO, UUID uuid) {

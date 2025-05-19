@@ -28,5 +28,7 @@ public interface RewardService {
     Page<RewardDTO> getAllRewards(int page);
     List<RewardDTO> getAllRewardsByPoints(BigDecimal points);
 
+    List<RewardDTO> filterTransactionsByUser(UUID userUuid);
+
 
 }
