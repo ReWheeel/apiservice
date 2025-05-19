@@ -36,4 +36,9 @@ public interface EventRepository extends JpaRepository<Event, UUID> {
      """)
     List<Event> search(@Param("keyword") String keyword);
 
+
+    @Query("""
+        SELECT e FROM Event e
+    """)
+    List<Event> findAllListEvents();
 }
