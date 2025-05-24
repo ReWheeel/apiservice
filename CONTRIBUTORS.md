@@ -1,15 +1,23 @@
 # Contributors
 
-ReWheel API started as a university team project in 2025. This list is based on
-the commit history of this repository.
+ReWheel started as a university team project in 2025. This list follows the
+commit history of this repository.
 
-| Contributor | Role in the API | Contributions |
+## Current API
+
+| Contributor | Work |
+|---|---|
+| **ItsDragon99** (Oliver Mondragon Reyes) | Project setup, authentication, users, friendships and leaderboard, businesses, rewards, transactions, routes, events, subscriptions, image upload, database schema |
+| **oscarcruz29** | Seed data: users, businesses, rewards, transactions, routes, events, friendships and participants |
+
+## Early prototypes
+
+First versions of some modules, written in March 2025 on separate branches. The
+API kept a different implementation, so their code is part of the history but not
+of the running application.
+
+| Contributor | Branch | Work |
 |---|---|---|
-| **ItsDragon99** (Oliver Mondragon Reyes) | Lead backend developer | Project setup, JWT and Google OAuth authentication, users, friendships and leaderboard, businesses, rewards, transactions, routes and geo points, events, subscriptions, image upload, database schema and migrations |
-| **oscarcruz29** | Backend developer | Seed data for users, businesses, rewards, transactions, routes, events, friendships and event participants. Businesses and rewards modules (`OscarServices` branch) |
-| **Pxnque** | Backend developer | Events and subscriptions modules (`feature/Events&Subscriptions` branch) |
-| **Evelio** | Backend developer | Transactions and routes: controllers, DTOs and entities (`feature/transactionsRoutes` branch) |
-
-Work listed with a branch name was developed in that branch and was not merged:
-`main` contains a separate implementation of those modules. The branches are
-kept in the repository as a record of that work.
+| **oscarcruz29** | `OscarServices` | Businesses and rewards |
+| **Pxnque** | `feature/Events&Subscriptions` | Events and subscriptions |
+| **Evelio** | `feature/transactionsRoutes` | Transactions and routes |
