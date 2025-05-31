@@ -1,5 +1,7 @@
 package com.rewheel.apiservice.controllers;
 
+import com.rewheel.apiservice.config.Access;
+import org.springframework.security.access.prepost.PreAuthorize;
 import com.rewheel.apiservice.dto.BusinessDTO;
 import com.rewheel.apiservice.service.BusinessService;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +22,7 @@ public class BusinessController {
     private final BusinessService businessService;
 
     @PostMapping
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<BusinessDTO> createBusiness(@RequestBody BusinessDTO businessDTO) {
         BusinessDTO createdBusiness = businessService.createBusiness(businessDTO);
         return ResponseEntity.ok(createdBusiness);
@@ -32,18 +35,21 @@ public class BusinessController {
     }
 
     @PutMapping("/{uuid}")
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<BusinessDTO> updateBusiness(@RequestBody BusinessDTO businessDTO, @PathVariable UUID uuid) {
         BusinessDTO updatedBusiness = businessService.updateBusiness(businessDTO, uuid);
         return ResponseEntity.ok(updatedBusiness);
     }
 
     @PutMapping("/{uuid}/status")
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<BusinessDTO> updateBusinessStatus(@PathVariable UUID uuid, @RequestParam Boolean status) {
         BusinessDTO updatedBusiness = businessService.updateBusinessStatus(uuid, status);
         return ResponseEntity.ok(updatedBusiness);
     }
 
     @DeleteMapping("/{uuid}")
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<String> deleteBusiness(@PathVariable UUID uuid) {
         String response = businessService.deleteBusiness(uuid);
         return ResponseEntity.ok(response);

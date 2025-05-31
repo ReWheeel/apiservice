@@ -17,6 +17,8 @@ public interface RouteRepository extends JpaRepository<Route, UUID> {
 
     //* For users
     Optional<Route> findByUuid(UUID uuid);
+
+    boolean existsByUuidAndUserUuid(UUID uuid, UUID userUuid);
     Optional<List<Route>> findAllByUserUuidOrderByPointsDesc(UUID uuid);
     Optional<List<Route>> findAllByUserUuidOrderByCreatedAtDesc(UUID uuid);
     Optional<List<Route>> findAllByUserUuidOrderByDistanceKilometersDesc(UUID uuid);

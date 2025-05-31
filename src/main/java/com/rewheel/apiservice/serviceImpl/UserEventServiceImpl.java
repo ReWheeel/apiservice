@@ -13,7 +13,6 @@ import com.rewheel.apiservice.mapper.UserMapper;
 import com.rewheel.apiservice.repository.EventRepository;
 import com.rewheel.apiservice.repository.UserEventRepository;
 import com.rewheel.apiservice.repository.UserRepository;
-import com.rewheel.apiservice.service.JwtService;
 import com.rewheel.apiservice.service.UserEventService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -30,13 +29,10 @@ public class UserEventServiceImpl implements UserEventService {
     private final UserEventRepository userEventRepository;
     private final UserRepository userRepository;
     private final EventRepository eventRepository;
-    private final JwtService jwtService;
 
 
     @Override
-    public UserEventDTO createUserEvent(UserEventDTO userEventDTO) {
-        UUID userUuid = userEventDTO.getUser().getUuid();
-        UUID eventUuid = userEventDTO.getEvent().getUuid();
+    public UserEventDTO createUserEvent(UUID eventUuid, UUID userUuid) {
 
         User user = userRepository.findByUuid(userUuid)
                 .orElseThrow(() -> new ResourceNotFound("User not found"));
@@ -52,9 +48,7 @@ public class UserEventServiceImpl implements UserEventService {
     }
 
     @Override
-    public String deleteUserInTheEvent(UserEventDTO userEventDTO) {
-        UUID userUuid = userEventDTO.getUser().getUuid();
-        UUID eventUuid = userEventDTO.getEvent().getUuid();
+    public String deleteUserInTheEvent(UUID eventUuid, UUID userUuid) {
 
         User user = userRepository.findByUuid(userUuid)
                 .orElseThrow(() -> new ResourceNotFound("User not found"));
@@ -77,17 +71,8 @@ public class UserEventServiceImpl implements UserEventService {
     }
 
     @Override
-    public Page<EventDTO> getUserEvents(UserEventDTO userEventDTO, int page, String token) {
-        UUID userUUID =  userEventDTO.getUser().getUuid();
-        if(userUUID == null) {
-            userUUID = UUID.fromString(jwtService.extractUsername(token.substring(7)));
-        }
-        final UUID finalUserUUID = userUUID;
-        int size = 10;
-        userRepository.findByUuid(userUUID).orElseThrow(
-                () -> new ResourceNotFound("User not found with UUID: " + finalUserUUID)
-        );
-        Page<Event> events = userEventRepository.findEventsByUserUuid(userUUID, PageRequest.of(page, size));
-        return events.map(EventMapper::mapToDTO);
+    public Page<EventDTO> getUserEvents(UUID userUuid, int page) {
+        return userEventRepository.findEventsByUserUuid(userUuid, PageRequest.of(page, 10))
+                .map(EventMapper::mapToDTO);
     }
 }

@@ -1,16 +1,28 @@
 package com.rewheel.apiservice.serviceImpl;
 
+import com.rewheel.apiservice.exception.InvalidArgument;
 import com.rewheel.apiservice.service.ImageService;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
-import org.springframework.web.reactive.function.client.WebClient;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
+import org.springframework.web.server.ResponseStatusException;
 
-import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.util.Map;
+import java.util.UUID;
 
 @Service
 public class ImageServiceImpl implements ImageService {
+
+    private static final Map<String, String> EXTENSIONS = Map.of(
+            "image/jpeg", "jpg",
+            "image/png", "png",
+            "image/webp", "webp"
+    );
+
     @Value("${supabase.url}")
     private String supabaseUrl;
 
@@ -20,39 +32,30 @@ public class ImageServiceImpl implements ImageService {
     @Value("${supabase.bucket}")
     private String supabaseBucket;
 
-    public String uploadImage(byte[] imageBytes, String imageName, String imageType, String userId) {
-        try {
-            String fileName = imageName;
-
-            WebClient client = WebClient.builder()
-                    .baseUrl(supabaseUrl + "/storage/v1/object")
-                    .defaultHeader("Authorization", "Bearer " + supabaseKey)
-                    .defaultHeader("apikey", supabaseKey)
-                    .build();
-
-            String path = supabaseBucket + "/" + userId + "/" + fileName;
-
-            System.out.println("Uploading image:");
-            System.out.println("Supabase URL: " + supabaseUrl);
-            System.out.println("Bucket: " + supabaseBucket);
-            System.out.println("Path: " + path);
-            System.out.println("Image type: " + imageType);
-//            System.out.println("File exists: " + Files.exists(Paths.get(imagePath)));
-//            System.out.println("File size: " + Files.size(Paths.get(imagePath)));
-
-            client.put()
-                    .uri("/" + path)
-                    .contentType(MediaType.parseMediaType(imageType))
-                    .bodyValue(imageBytes)
-                    .retrieve()
-                    .toBodilessEntity()
-                    .block();
-
-            return supabaseUrl + "/storage/v1/object/public/" + path;
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw new RuntimeException("Error uploading image: " + e.getMessage(), e);
+    @Override
+    public String uploadImage(byte[] imageBytes, String imageType, UUID userUuid) {
+        String extension = imageType == null ? null : EXTENSIONS.get(imageType);
+        if (extension == null) {
+            throw new InvalidArgument("Only JPG, PNG and WEBP images are allowed");
         }
-    }
+        if (supabaseUrl.isBlank() || supabaseKey.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Image storage is not configured");
+        }
 
+        // The file name is generated here, the one sent by the client is not trusted
+        String path = supabaseBucket + "/" + userUuid + "/" + UUID.randomUUID() + "." + extension;
+        try {
+            RestClient.create().put()
+                    .uri(supabaseUrl + "/storage/v1/object/" + path)
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + supabaseKey)
+                    .header("apikey", supabaseKey)
+                    .contentType(MediaType.parseMediaType(imageType))
+                    .body(imageBytes)
+                    .retrieve()
+                    .toBodilessEntity();
+        } catch (RestClientException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "The image could not be stored", e);
+        }
+        return supabaseUrl + "/storage/v1/object/public/" + path;
+    }
 }

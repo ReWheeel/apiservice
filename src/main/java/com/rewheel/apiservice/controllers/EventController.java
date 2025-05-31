@@ -1,5 +1,7 @@
 package com.rewheel.apiservice.controllers;
 
+import com.rewheel.apiservice.config.Access;
+import org.springframework.security.access.prepost.PreAuthorize;
 import com.rewheel.apiservice.dto.EventDTO;
 import com.rewheel.apiservice.dto.UserDTO;
 import com.rewheel.apiservice.service.EventService;
@@ -25,12 +27,14 @@ public class EventController {
     private final UserEventService userEventService;
 
     @PostMapping
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<EventDTO> createEvent(@RequestBody EventDTO eventDTO) {
         EventDTO createdEvent = eventService.createEvent(eventDTO);
         return new ResponseEntity<>(createdEvent, HttpStatus.CREATED);
     }
 
     @PutMapping("/{uuid}")
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<EventDTO> updateEvent(@RequestBody EventDTO eventDTO, @PathVariable UUID uuid) {
         EventDTO updatedEvent = eventService.updateEvent(eventDTO, uuid);
         return ResponseEntity.ok(updatedEvent);
@@ -43,6 +47,7 @@ public class EventController {
     }
 
     @DeleteMapping("/{uuid}")
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<String> deleteEvent(@PathVariable UUID uuid) {
         String message = eventService.deleteEvent(uuid);
         return ResponseEntity.ok(message);
