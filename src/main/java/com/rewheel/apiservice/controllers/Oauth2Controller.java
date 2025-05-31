@@ -47,7 +47,6 @@ public class Oauth2Controller {
                 .role(UserRole.USER)
                 .nickname(nickname)
                 .build();
-        System.out.println("User Attributes: " + principal.getAttributes());
         return  authenticationService.oauth2Authenticate(user);
     }
 }

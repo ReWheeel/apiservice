@@ -1,5 +1,7 @@
 package com.rewheel.apiservice.controllers;
-import com.rewheel.apiservice.dto.RewardDTO;
+
+import com.rewheel.apiservice.config.Access;
+import org.springframework.security.access.prepost.PreAuthorize;import com.rewheel.apiservice.dto.RewardDTO;
 import com.rewheel.apiservice.dto.TransactionDTO;
 import com.rewheel.apiservice.service.RewardService;
 import lombok.RequiredArgsConstructor;
@@ -21,12 +23,14 @@ public class RewardController {
     private final RewardService rewardService;
 
     @PostMapping
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<RewardDTO> createReward(@RequestBody RewardDTO rewardDTO) {
         RewardDTO createdReward = rewardService.createReward(rewardDTO);
         return new ResponseEntity<>(createdReward, HttpStatus.CREATED);
     }
 
     @DeleteMapping("/{uuid}")
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<String> deleteReward(@PathVariable UUID uuid) {
         String message = rewardService.deleteReward(uuid);
         return ResponseEntity.ok(message);
@@ -46,18 +50,21 @@ public class RewardController {
     }
 
     @PutMapping("/{uuid}")
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<RewardDTO> updateReward(@RequestBody RewardDTO rewardDTO, @PathVariable UUID uuid) {
         RewardDTO updatedReward = rewardService.updateReward(rewardDTO, uuid);
         return ResponseEntity.ok(updatedReward);
     }
 
     @PatchMapping("/{uuid}/points")
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<RewardDTO> updateRewardPoints(@PathVariable UUID uuid, @RequestParam BigDecimal points) {
         RewardDTO updatedReward = rewardService.updateRewardPoints(uuid, points);
         return ResponseEntity.ok(updatedReward);
     }
 
     @PatchMapping("/{uuid}/status")
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<RewardDTO> updateRewardStatus(@PathVariable UUID uuid, @RequestParam Boolean status) {
         RewardDTO updatedReward = rewardService.updateRewardStatus(uuid, status);
         return ResponseEntity.ok(updatedReward);
@@ -76,6 +83,7 @@ public class RewardController {
     }
 
     @GetMapping("/user/{userUuid}")
+    @PreAuthorize(Access.SELF_USER)
     public ResponseEntity<List<RewardDTO>> getFilterTransactionsByUser(@PathVariable UUID userUuid) {
         List<RewardDTO> transactions = rewardService.filterTransactionsByUser(userUuid);
         return ResponseEntity.ok(transactions);

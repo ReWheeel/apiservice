@@ -1,5 +1,7 @@
 package com.rewheel.apiservice.controllers;
 
+import com.rewheel.apiservice.config.Access;
+import org.springframework.security.access.prepost.PreAuthorize;
 import com.rewheel.apiservice.dto.SuscriptionDTO;
 import com.rewheel.apiservice.service.SuscriptionService;
 import lombok.RequiredArgsConstructor;
@@ -33,18 +35,21 @@ public class SuscriptionController {
     }
 
     @PostMapping
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<SuscriptionDTO> createSuscription(@RequestBody SuscriptionDTO suscriptionDTO) {
         SuscriptionDTO createdSuscription = suscriptionService.createSuscription(suscriptionDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdSuscription);
     }
 
     @PutMapping("/{uuid}")
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<SuscriptionDTO> updateSuscription(@RequestBody SuscriptionDTO suscriptionDTO, @PathVariable UUID uuid) {
         SuscriptionDTO updatedSuscription = suscriptionService.updateSuscription(suscriptionDTO, uuid);
         return ResponseEntity.ok(updatedSuscription);
     }
 
     @DeleteMapping("/{uuid}")
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<String> deleteSuscription(@PathVariable UUID uuid) {
         String message = suscriptionService.deleteSuscription(uuid);
         return ResponseEntity.ok(message);

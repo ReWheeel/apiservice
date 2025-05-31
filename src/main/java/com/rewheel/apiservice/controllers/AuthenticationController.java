@@ -1,12 +1,12 @@
 package com.rewheel.apiservice.controllers;
 
+import jakarta.validation.Valid;
 import static com.rewheel.apiservice.common.ApiConstant.AUTH_BASE_PATH;
 
 import com.rewheel.apiservice.dto.UserDTO;
 import com.rewheel.apiservice.dto.auth.LoginUserDTO;
 import com.rewheel.apiservice.dto.auth.RegisterDTO;
 import com.rewheel.apiservice.dto.auth.LoginJwtDTO;
-import com.rewheel.apiservice.entity.User;
 import com.rewheel.apiservice.service.AuthenticationService;
 import com.rewheel.apiservice.service.JwtService;
 import com.rewheel.apiservice.service.UserService;
@@ -29,13 +29,13 @@ public class AuthenticationController {
     }
 
     @PostMapping("/signup")
-    public ResponseEntity<User> register(@RequestBody RegisterDTO registerUserDto) {
-        User registeredUser = authenticationService.signup(registerUserDto);
+    public ResponseEntity<UserDTO> register(@Valid @RequestBody RegisterDTO registerUserDto) {
+        UserDTO registeredUser = authenticationService.signup(registerUserDto);
         return ResponseEntity.ok(registeredUser);
     }
 
     @PostMapping("/login")
-    public ResponseEntity<LoginJwtDTO> authenticate(@RequestBody LoginUserDTO loginUserDto, HttpServletResponse response) {
+    public ResponseEntity<LoginJwtDTO> authenticate(@Valid @RequestBody LoginUserDTO loginUserDto, HttpServletResponse response) {
         LoginJwtDTO authenticatedUser = authenticationService.authenticate(loginUserDto);
 
         return ResponseEntity.ok(authenticatedUser);

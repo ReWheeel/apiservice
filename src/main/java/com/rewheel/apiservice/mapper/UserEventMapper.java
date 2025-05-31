@@ -12,7 +12,7 @@ import java.util.stream.Collectors;
 public class UserEventMapper {
     public static UserEventDTO mapToDTO(UserEvent userEvent) {
         return UserEventDTO.builder()
-                .user(userEvent.getUser() != null ? UserMapper.mapWithoutFriendshipsToDTO(userEvent.getUser()) : null)
+                .user(userEvent.getUser() != null ? UserMapper.mapOnlyUser(userEvent.getUser()) : null)
                 .event(userEvent.getEvent() != null ? EventMapper.mapToDTO(userEvent.getEvent()) : null)
                 .build();
     }
