@@ -61,7 +61,7 @@ public class BusinessServiceImpl implements BusinessService {
                 () -> new ResourceNotFound("Business not found with UUID: " + uuid)
         );
         businessRepository.delete(business);
-        return "Business with this uuid " + uuid + "business: "+ business + " has been deleted successfully";
+        return "Business with this uuid " + uuid + " has been deleted";
     }
 
     @Override
@@ -89,19 +89,13 @@ public class BusinessServiceImpl implements BusinessService {
     }
 
     @Override
-    public BusinessDTO findByCategory(String category) {
-        Business business = businessRepository.findByCategory(category).orElseThrow(
-                () -> new ResourceNotFound("Business not found with category: " + category)
-        );
-        return BusinessMapper.mapToDTO(business);
+    public List<BusinessDTO> findByCategory(String category) {
+        return BusinessMapper.mapToDTOList(businessRepository.findByCategory(category));
     }
 
     @Override
-    public BusinessDTO findByLocation(String location) {
-        Business business = businessRepository.findByLocation(location).orElseThrow(
-                () -> new ResourceNotFound("Business not found with location: " + location)
-        );
-        return BusinessMapper.mapToDTO(business);
+    public List<BusinessDTO> findByLocation(String location) {
+        return BusinessMapper.mapToDTOList(businessRepository.findByLocation(location));
     }
 
     @Override
@@ -113,19 +107,13 @@ public class BusinessServiceImpl implements BusinessService {
     }
 
     @Override
-    public BusinessDTO findByStatus(Boolean status) {
-        Business business = businessRepository.findByStatus(status).orElseThrow(
-                () -> new ResourceNotFound("Business not found with status: " + status)
-        );
-        return BusinessMapper.mapToDTO(business);
+    public List<BusinessDTO> findByStatus(Boolean status) {
+        return BusinessMapper.mapToDTOList(businessRepository.findByStatus(status));
     }
 
     @Override
-    public BusinessDTO findAllByStatus(Boolean status) {
-        Business business = businessRepository.findAllByStatus(status).orElseThrow(
-                () -> new ResourceNotFound("Business not found with status: " + status)
-        );
-        return BusinessMapper.mapToDTO(business);
+    public List<BusinessDTO> findAllByStatus(Boolean status) {
+        return BusinessMapper.mapToDTOList(businessRepository.findAllByStatus(status));
     }
 
     @Override

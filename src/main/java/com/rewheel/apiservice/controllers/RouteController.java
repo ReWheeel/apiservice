@@ -1,5 +1,6 @@
 package com.rewheel.apiservice.controllers;
 
+import jakarta.validation.Valid;
 import com.rewheel.apiservice.config.Access;
 import org.springframework.security.access.prepost.PreAuthorize;
 import com.rewheel.apiservice.dto.RouteDTO;
@@ -22,7 +23,7 @@ public class RouteController {
 
     @PostMapping("/user/{uuid}")
     @PreAuthorize(Access.SELF)
-    public ResponseEntity<RouteDTO> createRoute(@RequestBody RouteDTO routeDTO, @PathVariable UUID uuid) {
+    public ResponseEntity<RouteDTO> createRoute(@Valid @RequestBody RouteDTO routeDTO, @PathVariable UUID uuid) {
         routeDTO.setUser_uuid(uuid);
         return ResponseEntity.ok(routeService.createRoute(routeDTO));
     }

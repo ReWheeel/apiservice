@@ -47,7 +47,7 @@ public class RewardServiceImpl implements RewardService {
                 () -> new ResourceNotFound("Reward not found with UUID: " + uuid)
         );
         rewardRepository.delete(reward);
-        return "The reward with UUID: " + uuid+ "reward: "+ reward.toString() +  " has been deleted";
+        return "The reward with UUID: " + uuid+ " has been deleted";
     }
 
     @Override
