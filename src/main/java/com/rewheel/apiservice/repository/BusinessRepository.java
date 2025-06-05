@@ -16,12 +16,12 @@ public interface BusinessRepository extends JpaRepository<Business, UUID> {
     Optional<Business> findByName(String name);
     Optional<Business> findByPhone(String phone);
     Optional<Business> findByEmail(String email);
-    Optional<Business> findByCategory(String category);
-    Optional<Business> findByLocation(String location);
+    List<Business> findByCategory(String category);
+    List<Business> findByLocation(String location);
     Optional<Business> findByWebsite(String website);
-    Optional<Business> findByStatus(Boolean status);
+    List<Business> findByStatus(Boolean status);
 
-    Optional<Business> findAllByStatus(Boolean status);
+    List<Business> findAllByStatus(Boolean status);
     Optional<Business> findByUuid(UUID uuid);
 
     @Query("""

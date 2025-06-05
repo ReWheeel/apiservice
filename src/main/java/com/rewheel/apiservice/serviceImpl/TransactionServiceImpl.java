@@ -1,5 +1,8 @@
 package com.rewheel.apiservice.serviceImpl;
 
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.HttpStatus;
 import com.rewheel.apiservice.dto.TransactionDTO;
 import com.rewheel.apiservice.entity.Reward;
 import com.rewheel.apiservice.entity.Transaction;
@@ -26,19 +29,28 @@ public class TransactionServiceImpl implements TransactionService {
     private final UserRepository userRepository;
     private final RewardRepository rewardRepository;
     @Override
+    @Transactional
     public TransactionDTO createTransaction(TransactionDTO transactionDTO, UUID user_uuid, UUID reward_uuid) {
-        User user =  userRepository.findByUuid(user_uuid).orElseThrow(
-                () -> new ResourceNotFound("User not found with UUID: " + user_uuid)
-        );
-        user.setPoints(user.getPoints().subtract(transactionDTO.getPoints()));
-
         Reward reward = rewardRepository.findByUuid(reward_uuid).orElseThrow(
                 () -> new ResourceNotFound("Reward not found with UUID: " + reward_uuid)
         );
-        Transaction transaction = TransactionMapper.mapToEntity(transactionDTO);
-        transaction.setUser(user);
-        transaction.setReward(reward);
-        userRepository.save(user);
+        if (!Boolean.TRUE.equals(reward.getStatus())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "This reward is not available");
+        }
+        if (transactionRepository.existsByUserUuidAndRewardUuid(user_uuid, reward_uuid)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "You already redeemed this reward");
+        }
+        // The price always comes from the reward
+        if (userRepository.spendPoints(user_uuid, reward.getPoints()) == 0) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "You do not have enough points");
+        }
+
+        Transaction transaction = Transaction.builder()
+                .description(transactionDTO.getDescription())
+                .points(reward.getPoints())
+                .user(userRepository.getReferenceById(user_uuid))
+                .reward(rewardRepository.getReferenceById(reward_uuid))
+                .build();
         return TransactionMapper.mapToDTO(transactionRepository.save(transaction));
     }
 
@@ -65,7 +77,7 @@ public class TransactionServiceImpl implements TransactionService {
                 () -> new ResourceNotFound("Transaction not found with UUID: " + uuid)
         );
         transactionRepository.delete(transaction);
-        return "The transaction with UUID: " + uuid +" transaction: " + transaction +" has been deleted";
+        return "The transaction with UUID: " + uuid +" has been deleted";
     }
 
     @Override

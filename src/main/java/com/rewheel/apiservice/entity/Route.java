@@ -24,11 +24,9 @@ public class Route extends BaseEntity {
     @Column(name = "duration_minutes")
     private Double durationMinutes;
 
-    // @Column(name = "geo_points")
-    // private String geoPoints;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "route_uuid")
+    @OneToMany(mappedBy = "route", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OrderBy("position ASC")
     private List<GeoPoint> geoPoints;
 
     private BigInteger points;

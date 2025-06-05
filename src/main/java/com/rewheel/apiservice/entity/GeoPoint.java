@@ -16,8 +16,11 @@ public class GeoPoint extends BaseEntity {
     private Double latitude;
     private Double longitude;
 
+    private Integer position;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "route_uuid")
     @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private Route route;
 }

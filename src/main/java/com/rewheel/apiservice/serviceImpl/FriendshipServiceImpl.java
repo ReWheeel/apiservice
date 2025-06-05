@@ -103,13 +103,13 @@ public class FriendshipServiceImpl implements FriendshipService {
     @Override
     public List<FriendshipDTO> getAllMyFriendships(UUID userUUID) {
         List<Friendship> allMyFriends = friendshipRepository.findAllMyFriends(userUUID);
-        return FriendshipMapper.mapToDTOListWithoutFriendships(allMyFriends);
+        return allMyFriends.stream().map(friendship -> FriendshipMapper.mapToDTOFor(userUUID, friendship)).toList();
     }
 
     @Override
     public List<FriendshipDTO> getAllPendingFriendships(UUID userUUID) {
         List<Friendship> allMyPendingFriends = friendshipRepository.findAllMyPendingFriends(userUUID);
-        return FriendshipMapper.mapToDTOListWithoutFriendships(allMyPendingFriends);
+        return allMyPendingFriends.stream().map(friendship -> FriendshipMapper.mapToDTOFor(userUUID, friendship)).toList();
     }
 
     @Override
@@ -124,7 +124,7 @@ public class FriendshipServiceImpl implements FriendshipService {
         List<User> friends = Optional.ofNullable(friendshipRepository.findAllMyFriends(userUUID))
                 .orElse(Collections.emptyList())
                 .stream()
-                .map(Friendship::getFriend)
+                .map(friendship -> FriendshipMapper.otherUser(userUUID, friendship))
                 .collect(Collectors.toList());
 
         friends.add(user);
@@ -173,7 +173,7 @@ public class FriendshipServiceImpl implements FriendshipService {
         List<User> allUsers = userRepository.findAll();
         List<UUID> friendUUIDs = friendshipRepository.findAllMyFriends(userUUID)
                 .stream()
-                .map(friendship -> friendship.getFriend().getUuid())
+                .map(friendship -> FriendshipMapper.otherUser(userUUID, friendship).getUuid())
                 .collect(Collectors.toList());
 
         List<User> unknownUsers = allUsers.stream()

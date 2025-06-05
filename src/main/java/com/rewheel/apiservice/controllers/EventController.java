@@ -9,11 +9,12 @@ import com.rewheel.apiservice.service.UserEventService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigInteger;
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -72,13 +73,13 @@ public class EventController {
     }
 
     @GetMapping("/start-date/{startDate}")
-    public ResponseEntity<List<EventDTO>> getAllEventsByStartDate(@PathVariable Date startDate) {
+    public ResponseEntity<List<EventDTO>> getAllEventsByStartDate(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate) {
         List<EventDTO> events = eventService.getAllEventsByStartDate(startDate);
         return ResponseEntity.ok(events);
     }
 
     @GetMapping("/end-date/{endDate}")
-    public ResponseEntity<List<EventDTO>> getAllEventsByEndDate(@PathVariable Date endDate) {
+    public ResponseEntity<List<EventDTO>> getAllEventsByEndDate(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate) {
         List<EventDTO> events = eventService.getAllEventsByEndDate(endDate);
         return ResponseEntity.ok(events);
     }

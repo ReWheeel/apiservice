@@ -20,11 +20,11 @@ public interface BusinessService {
     BusinessDTO findByName(String name);
     BusinessDTO findByPhone(String phone);
     BusinessDTO findByEmail(String email);
-    BusinessDTO findByCategory(String category);
-    BusinessDTO findByLocation(String location);
+    List<BusinessDTO> findByCategory(String category);
+    List<BusinessDTO> findByLocation(String location);
     BusinessDTO findByWebsite(String website);
-    BusinessDTO findByStatus(Boolean status);
-    BusinessDTO findAllByStatus(Boolean status);
+    List<BusinessDTO> findByStatus(Boolean status);
+    List<BusinessDTO> findAllByStatus(Boolean status);
     BusinessDTO findByUuid(UUID uuid);
 
     //* For users

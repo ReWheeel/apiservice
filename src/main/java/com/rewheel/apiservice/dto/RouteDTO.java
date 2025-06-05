@@ -1,5 +1,10 @@
 package com.rewheel.apiservice.dto;
 
+import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -15,12 +20,15 @@ import java.util.UUID;
 @AllArgsConstructor
 public class RouteDTO {
     private UUID uuid;
+    @NotBlank
     private String name;
     private Double distance_kilometers;
+    @NotNull
+    @PositiveOrZero
     private Double duration_minutes;
 
-//    private String geo_points;
-    private List<GeoPointDTO> geo_points;
+    @NotEmpty
+    private List<@Valid GeoPointDTO> geo_points;
     private BigInteger points;
 
     private UUID user_uuid;

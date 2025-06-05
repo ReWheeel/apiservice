@@ -18,6 +18,7 @@ public interface TransactionRepository  extends JpaRepository<Transaction, UUID>
     Optional<Transaction> findByUuid(UUID uuid);
     Optional<List<Transaction>> findAllByPoints(BigInteger points);
     //* For users
+    boolean existsByUserUuidAndRewardUuid(UUID userUuid, UUID rewardUuid);
     Optional<Transaction> findByUserUuidAndRewardUuid(UUID userUuid, UUID rewardUuid);
     List<Transaction>findAllByUser_Uuid(UUID userUuid);
     Optional<List<Transaction>> findAllByRewardUuid(UUID rewardUuid);

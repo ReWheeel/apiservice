@@ -7,7 +7,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.math.BigInteger;
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -20,9 +20,11 @@ public interface EventRepository extends JpaRepository<Event, UUID> {
     Optional<List<Event>> findByLocation(String location);
     Optional<List<Event>> findAllByPoints(BigInteger points_reward);
 
-    Optional<List<Event>> findAllByStartDate(Date startDate);
+    @Query("SELECT e FROM Event e WHERE CAST(e.startDate AS LocalDate) = :date")
+    List<Event> findAllByStartDate(@Param("date") LocalDate date);
 
-    Optional<List<Event>> findAllByEndDate(Date endDate);
+    @Query("SELECT e FROM Event e WHERE CAST(e.endDate AS LocalDate) = :date")
+    List<Event> findAllByEndDate(@Param("date") LocalDate date);
 
     Optional<List<Event>> findBySuscription_uuid(UUID suscription_uuid);
     @Query("""
