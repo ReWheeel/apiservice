@@ -22,6 +22,9 @@ public class Suscription extends BaseEntity {
     @Enumerated(EnumType.STRING)
     private TypePlan plan = TypePlan.BASIC;
 
+    private String name;
+    private String period;
+    private List<String> benefits;
     private  String description;
 
 

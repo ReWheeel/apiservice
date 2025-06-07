@@ -12,4 +12,5 @@ public interface SuscriptionService {
     SuscriptionDTO getSuscriptionByUUID(UUID uuid);
     SuscriptionDTO updateSuscription(SuscriptionDTO suscriptionDTO, UUID uuid);
     String deleteSuscription(UUID uuid);
+    SuscriptionDTO subscribe(UUID userUuid, UUID suscriptionUuid);
 }
