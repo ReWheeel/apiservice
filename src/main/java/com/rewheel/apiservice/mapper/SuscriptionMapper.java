@@ -18,6 +18,9 @@ public class SuscriptionMapper {
                 .uuid(suscriptionDTO.getUuid())
                 .plan(getPlan(suscriptionDTO.getPlan().name()))
                 .payment(getPayment(suscriptionDTO.getPayment().name()))
+                .name(suscriptionDTO.getName())
+                .period(suscriptionDTO.getPeriod())
+                .benefits(suscriptionDTO.getBenefits() != null ? suscriptionDTO.getBenefits() : List.of())
                 .description(suscriptionDTO.getDescription())
                 .price(suscriptionDTO.getPrice())
                 .start_date(suscriptionDTO.getStart_date())
@@ -30,6 +33,9 @@ public class SuscriptionMapper {
                 .uuid(suscription.getUuid())
                 .plan(suscription.getPlan())
                 .payment(suscription.getPayment())
+                .name(suscription.getName())
+                .period(suscription.getPeriod())
+                .benefits(suscription.getBenefits())
                 .description(suscription.getDescription())
                 .price(suscription.getPrice())
                 .start_date(suscription.getStart_date())
@@ -41,6 +47,9 @@ public class SuscriptionMapper {
         suscription.setPlan(suscriptionDTO.getPlan() != null ? getPlan(suscriptionDTO.getPlan().name()) : suscription.getPlan());
         suscription.setPayment(suscriptionDTO.getPayment() != null ? getPayment(suscriptionDTO.getPayment().name()) : suscription.getPayment());
         suscription.setDescription(suscriptionDTO.getDescription() != null ? suscriptionDTO.getDescription() : suscription.getDescription());
+        suscription.setName(suscriptionDTO.getName() != null ? suscriptionDTO.getName() : suscription.getName());
+        suscription.setPeriod(suscriptionDTO.getPeriod() != null ? suscriptionDTO.getPeriod() : suscription.getPeriod());
+        suscription.setBenefits(suscriptionDTO.getBenefits() != null ? suscriptionDTO.getBenefits() : suscription.getBenefits());
         suscription.setPrice(suscriptionDTO.getPrice() != null ? suscriptionDTO.getPrice() : suscription.getPrice());
         return suscription;
     }
