@@ -10,7 +10,6 @@ import java.util.UUID;
 public interface FriendshipService {
     Page<FriendshipDTO> getAllFriendships(int page);
 
-    FriendshipDTO addFriendship(UUID userFrom, UUID userTo, String status);
 
     FriendshipDTO sendFriendshipRequest(UUID userFrom, UUID userTo);
     FriendshipDTO acceptFriendshipRequest(UUID userFrom, UUID userTo);

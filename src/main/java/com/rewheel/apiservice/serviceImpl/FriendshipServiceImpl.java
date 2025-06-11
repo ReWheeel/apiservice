@@ -40,46 +40,15 @@ public class FriendshipServiceImpl implements FriendshipService {
 
     }
 
-    @Override
-    public FriendshipDTO addFriendship(UUID userFrom, UUID userTo, String status) {
-        Friendship existingFriendship = friendshipRepository.hasFriendship(userFrom, userTo)
-                .orElseThrow(() -> new ResourceNotFound("Friendship does not exist"));
-        if(status.equals("REJECTED") && existingFriendship != null){
-            friendshipRepository.delete(existingFriendship);
-            return FriendshipMapper.mapToDTO(existingFriendship);
-        }
-        if (existingFriendship != null) {
-            switch (existingFriendship.getStatus()) {
-                case PENDING:
-                    if ("ACCEPTED".equalsIgnoreCase(status)) {
-                        existingFriendship.setStatus(FriendshipStatus.ACCEPTED);
-                    } else if ("REJECTED".equalsIgnoreCase(status)) {
-                        existingFriendship.setStatus(FriendshipStatus.REJECTED);
-                        friendshipRepository.delete(existingFriendship);
-                    } else {
-                        throw new InvalidArgument("Check the status of the friendship");
-                    }
-                    friendshipRepository.save(existingFriendship);
-                    return FriendshipMapper.mapToDTO(existingFriendship);
-                case ACCEPTED:
-                    throw new ResourceNotFound("Friendship already accepted");
-                case REJECTED:
-                    throw new ResourceNotFound("Friendship was rejected previously");
-                default:
-                    throw new InvalidArgument("Unexpected friendship status");
-            }
-        }
-        return createFriendship(userFrom, userTo);
-    }
 
     @Override
     public FriendshipDTO sendFriendshipRequest(UUID userFrom, UUID userTo) {
-        Friendship existingFriendship = friendshipRepository.hasFriendship(userFrom, userTo)
-                .orElseGet(() -> {
-                    FriendshipDTO newFriendship = createFriendship(userFrom, userTo);
-                    return FriendshipMapper.mapToEntity(newFriendship);
-                });
-        return FriendshipMapper.mapToDTO(existingFriendship);
+        if (userFrom.equals(userTo)) {
+            throw new InvalidArgument("You cannot send a friend request to yourself");
+        }
+        return friendshipRepository.hasFriendship(userFrom, userTo)
+                .map(FriendshipMapper::mapToDTO)
+                .orElseGet(() -> createFriendship(userFrom, userTo));
     }
 
     @Override
@@ -134,13 +103,13 @@ public class FriendshipServiceImpl implements FriendshipService {
     @Override
     public List<FriendshipDTO> getAllMyFriendships(UUID userUUID) {
         List<Friendship> allMyFriends = friendshipRepository.findAllMyFriends(userUUID);
-        return FriendshipMapper.mapToDTOListWithoutFriendships(allMyFriends);
+        return allMyFriends.stream().map(friendship -> FriendshipMapper.mapToDTOFor(userUUID, friendship)).toList();
     }
 
     @Override
     public List<FriendshipDTO> getAllPendingFriendships(UUID userUUID) {
         List<Friendship> allMyPendingFriends = friendshipRepository.findAllMyPendingFriends(userUUID);
-        return FriendshipMapper.mapToDTOListWithoutFriendships(allMyPendingFriends);
+        return allMyPendingFriends.stream().map(friendship -> FriendshipMapper.mapToDTOFor(userUUID, friendship)).toList();
     }
 
     @Override
@@ -155,7 +124,7 @@ public class FriendshipServiceImpl implements FriendshipService {
         List<User> friends = Optional.ofNullable(friendshipRepository.findAllMyFriends(userUUID))
                 .orElse(Collections.emptyList())
                 .stream()
-                .map(Friendship::getFriend)
+                .map(friendship -> FriendshipMapper.otherUser(userUUID, friendship))
                 .collect(Collectors.toList());
 
         friends.add(user);
@@ -204,7 +173,7 @@ public class FriendshipServiceImpl implements FriendshipService {
         List<User> allUsers = userRepository.findAll();
         List<UUID> friendUUIDs = friendshipRepository.findAllMyFriends(userUUID)
                 .stream()
-                .map(friendship -> friendship.getFriend().getUuid())
+                .map(friendship -> FriendshipMapper.otherUser(userUUID, friendship).getUuid())
                 .collect(Collectors.toList());
 
         List<User> unknownUsers = allUsers.stream()

@@ -1,5 +1,7 @@
 package com.rewheel.apiservice.mapper;
 
+import com.rewheel.apiservice.entity.User;
+import java.util.UUID;
 import com.rewheel.apiservice.dto.FriendshipDTO;
 import com.rewheel.apiservice.entity.Friendship;
 import com.rewheel.apiservice.enums.FriendshipStatus;
@@ -14,8 +16,8 @@ import java.util.stream.Collectors;
 public class FriendshipMapper {
     public static FriendshipDTO mapToDTO(Friendship friendship) {
         return FriendshipDTO.builder()
-                .user(UserMapper.mapWithoutFriendshipsToDTO(friendship.getUser()))
-                .friend(UserMapper.mapWithoutFriendshipsToDTO(friendship.getFriend()))
+                .user(UserMapper.mapOnlyUser(friendship.getUser()))
+                .friend(UserMapper.mapOnlyUser(friendship.getFriend()))
                 .status(friendship.getStatus())
                 .build();
     }
@@ -34,14 +36,19 @@ public class FriendshipMapper {
                 .collect(Collectors.toList());
     }
 
-    public static List<FriendshipDTO> mapToDTOListWithoutFriendships(List<Friendship> friends) {
-        return friends.stream()
-                .map(friendship -> FriendshipDTO.builder()
-                        .user(UserMapper.mapWithoutFriendshipsToDTO(friendship.getUser()))
-                        .friend(UserMapper.mapWithoutFriendshipsToDTO(friendship.getFriend()))
-                        .status(friendship.getStatus())
-                        .build())
-                .collect(Collectors.toList());
+    /** Returns the friendship as seen by the given user, so "friend" is always the other person. */
+    public static FriendshipDTO mapToDTOFor(UUID userUuid, Friendship friendship) {
+        User other = otherUser(userUuid, friendship);
+        User self = other == friendship.getFriend() ? friendship.getUser() : friendship.getFriend();
+        return FriendshipDTO.builder()
+                .user(UserMapper.mapOnlyUser(self))
+                .friend(UserMapper.mapOnlyUser(other))
+                .status(friendship.getStatus())
+                .build();
+    }
+
+    public static User otherUser(UUID userUuid, Friendship friendship) {
+        return friendship.getUser().getUuid().equals(userUuid) ? friendship.getFriend() : friendship.getUser();
     }
     public static List<Friendship> mapToEntityList(List<FriendshipDTO> friendsDTOS) {
         return friendsDTOS.stream()

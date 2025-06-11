@@ -1,7 +1,12 @@
 package com.rewheel.apiservice.controllers;
 
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import com.rewheel.apiservice.entity.User;
+import com.rewheel.apiservice.config.Access;
+import org.springframework.security.access.prepost.PreAuthorize;
 import com.rewheel.apiservice.dto.SuscriptionDTO;
 import com.rewheel.apiservice.service.SuscriptionService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
@@ -33,21 +38,29 @@ public class SuscriptionController {
     }
 
     @PostMapping
-    public ResponseEntity<SuscriptionDTO> createSuscription(@RequestBody SuscriptionDTO suscriptionDTO) {
+    @PreAuthorize(Access.ADMIN)
+    public ResponseEntity<SuscriptionDTO> createSuscription(@Valid @RequestBody SuscriptionDTO suscriptionDTO) {
         SuscriptionDTO createdSuscription = suscriptionService.createSuscription(suscriptionDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdSuscription);
     }
 
     @PutMapping("/{uuid}")
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<SuscriptionDTO> updateSuscription(@RequestBody SuscriptionDTO suscriptionDTO, @PathVariable UUID uuid) {
         SuscriptionDTO updatedSuscription = suscriptionService.updateSuscription(suscriptionDTO, uuid);
         return ResponseEntity.ok(updatedSuscription);
     }
 
     @DeleteMapping("/{uuid}")
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<String> deleteSuscription(@PathVariable UUID uuid) {
         String message = suscriptionService.deleteSuscription(uuid);
         return ResponseEntity.ok(message);
     }
 
+    // Demo only: the plan changes right away, no payment is taken
+    @PostMapping("/{uuid}/subscribe")
+    public ResponseEntity<SuscriptionDTO> subscribe(@PathVariable UUID uuid, @AuthenticationPrincipal User user) {
+        return ResponseEntity.ok(suscriptionService.subscribe(user.getUuid(), uuid));
+    }
 }

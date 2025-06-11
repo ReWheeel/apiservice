@@ -22,6 +22,9 @@ public class Suscription extends BaseEntity {
     @Enumerated(EnumType.STRING)
     private TypePlan plan = TypePlan.BASIC;
 
+    private String name;
+    private String period;
+    private List<String> benefits;
     private  String description;
 
 
@@ -35,7 +38,9 @@ public class Suscription extends BaseEntity {
 //    @OneToOne(mappedBy = "suscription", cascade = CascadeType.ALL, orphanRemoval = true)
 //    private User user;
 
-    @OneToMany(mappedBy = "suscription", cascade = CascadeType.ALL , orphanRemoval = true, fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "suscription", cascade = CascadeType.ALL , orphanRemoval = true, fetch = FetchType.LAZY)
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private List<Event> events;
 
 

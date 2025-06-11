@@ -18,7 +18,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
 import java.math.BigInteger;
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -77,7 +77,7 @@ public class EventServiceImpl implements EventService {
                 () -> new ResourceNotFound("Event not found with UUID: " + uuid)
         );
         eventRepository.delete(event);
-        return "The event with UUID: " + uuid + "event: " + event+" has been deleted";
+        return "The event with UUID: " + uuid + " has been deleted";
     }
 
     @Override
@@ -105,19 +105,13 @@ public class EventServiceImpl implements EventService {
     }
 
     @Override
-    public List<EventDTO> getAllEventsByStartDate(Date start_date) {
-        List<Event> event = eventRepository.findAllByStartDate(start_date).orElseThrow(
-                () -> new ResourceNotFound("Event not found with start_date: " + start_date)
-        );
-        return  EventMapper.mapToDTOList(event);
+    public List<EventDTO> getAllEventsByStartDate(LocalDate startDate) {
+        return EventMapper.mapToDTOList(eventRepository.findAllByStartDate(startDate));
     }
 
     @Override
-    public List<EventDTO> getAllEventsByEndDate(Date end_date) {
-        List <Event> event = eventRepository.findAllByEndDate(end_date).orElseThrow(
-                () -> new ResourceNotFound("Event not found with end_date: " + end_date)
-        );
-        return  EventMapper.mapToDTOList(event);
+    public List<EventDTO> getAllEventsByEndDate(LocalDate endDate) {
+        return EventMapper.mapToDTOList(eventRepository.findAllByEndDate(endDate));
     }
 
     @Override

@@ -78,8 +78,7 @@ public class UserServiceImpl implements UserService {
         );
         userRepository.delete(user);
         return
-                "The user with UUID: " + uuid + ", user:" + user.toString()
-                        + " has been deleted successfully" ;
+                "The user with UUID: " + uuid + " has been deleted";
     }
 
     @Override
@@ -89,7 +88,7 @@ public class UserServiceImpl implements UserService {
         );
         user.setPoints(points);
         userRepository.save(user);
-        return "The user with UUID: " + uuid + " has been updated successfully with points: " + points;
+        return "The user with UUID: " + uuid + " now has " + points + " points";
     }
 
     @Override

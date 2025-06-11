@@ -1,5 +1,7 @@
 package com.rewheel.apiservice.controllers;
 
+import com.rewheel.apiservice.config.Access;
+import org.springframework.security.access.prepost.PreAuthorize;
 import com.rewheel.apiservice.dto.BusinessDTO;
 import com.rewheel.apiservice.service.BusinessService;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +22,7 @@ public class BusinessController {
     private final BusinessService businessService;
 
     @PostMapping
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<BusinessDTO> createBusiness(@RequestBody BusinessDTO businessDTO) {
         BusinessDTO createdBusiness = businessService.createBusiness(businessDTO);
         return ResponseEntity.ok(createdBusiness);
@@ -32,18 +35,21 @@ public class BusinessController {
     }
 
     @PutMapping("/{uuid}")
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<BusinessDTO> updateBusiness(@RequestBody BusinessDTO businessDTO, @PathVariable UUID uuid) {
         BusinessDTO updatedBusiness = businessService.updateBusiness(businessDTO, uuid);
         return ResponseEntity.ok(updatedBusiness);
     }
 
     @PutMapping("/{uuid}/status")
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<BusinessDTO> updateBusinessStatus(@PathVariable UUID uuid, @RequestParam Boolean status) {
         BusinessDTO updatedBusiness = businessService.updateBusinessStatus(uuid, status);
         return ResponseEntity.ok(updatedBusiness);
     }
 
     @DeleteMapping("/{uuid}")
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<String> deleteBusiness(@PathVariable UUID uuid) {
         String response = businessService.deleteBusiness(uuid);
         return ResponseEntity.ok(response);
@@ -68,14 +74,14 @@ public class BusinessController {
     }
 
     @GetMapping("/category/{category}")
-    public ResponseEntity<BusinessDTO> findByCategory(@PathVariable String category) {
-        BusinessDTO business = businessService.findByCategory(category);
+    public ResponseEntity<List<BusinessDTO>> findByCategory(@PathVariable String category) {
+        List<BusinessDTO> business = businessService.findByCategory(category);
         return ResponseEntity.ok(business);
     }
 
     @GetMapping("/location/{location}")
-    public ResponseEntity<BusinessDTO> findByLocation(@PathVariable String location) {
-        BusinessDTO business = businessService.findByLocation(location);
+    public ResponseEntity<List<BusinessDTO>> findByLocation(@PathVariable String location) {
+        List<BusinessDTO> business = businessService.findByLocation(location);
         return ResponseEntity.ok(business);
     }
 
@@ -86,14 +92,14 @@ public class BusinessController {
     }
 
     @GetMapping("/status/{status}")
-    public ResponseEntity<BusinessDTO> findByStatus(@PathVariable Boolean status) {
-        BusinessDTO business = businessService.findByStatus(status);
+    public ResponseEntity<List<BusinessDTO>> findByStatus(@PathVariable Boolean status) {
+        List<BusinessDTO> business = businessService.findByStatus(status);
         return ResponseEntity.ok(business);
     }
 
     @GetMapping("/all-status/{status}")
-    public ResponseEntity<BusinessDTO> findAllByStatus(@PathVariable Boolean status) {
-        BusinessDTO business = businessService.findAllByStatus(status);
+    public ResponseEntity<List<BusinessDTO>> findAllByStatus(@PathVariable Boolean status) {
+        List<BusinessDTO> business = businessService.findAllByStatus(status);
         return ResponseEntity.ok(business);
     }
 

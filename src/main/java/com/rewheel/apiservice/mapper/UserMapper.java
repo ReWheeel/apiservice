@@ -52,10 +52,8 @@ public class UserMapper {
     public static UserDTO mapOnlyUser(User user) {
         return UserDTO.builder()
                 .uuid(user.getUuid())
-                .email(user.getEmail())
                 .points(user.getPoints())
                 .role(user.getRole())
-                .phone(user.getPhone())
                 .name(user.getName())
                 .nickname(user.getNickname())
                 .photo(user.getPhoto())
@@ -76,8 +74,6 @@ public class UserMapper {
     }
     public static User mapUpdateToEntity(User user, UserDTO userDTO) {
         user.setEmail(userDTO.getEmail() != null && !userDTO.getEmail().isEmpty() ? userDTO.getEmail() : user.getEmail());
-        user.setPoints(userDTO.getPoints() != null ? userDTO.getPoints() : user.getPoints());
-        user.setRole(userDTO.getRole() != null && !userDTO.getRole().name().isEmpty() ? getRole(userDTO.getRole().name()) : user.getRole());
         user.setPhone(userDTO.getPhone() != null && !userDTO.getPhone().isEmpty() ? userDTO.getPhone() : user.getPhone());
         user.setName(userDTO.getName() != null && !userDTO.getName().isEmpty() ? userDTO.getName() : user.getName());
         user.setNickname(userDTO.getNickname() != null && !userDTO.getNickname().isEmpty() ? userDTO.getNickname() : user.getNickname());

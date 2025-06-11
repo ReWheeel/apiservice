@@ -1,5 +1,9 @@
 package com.rewheel.apiservice.serviceImpl;
 
+import org.springframework.transaction.annotation.Transactional;
+import com.rewheel.apiservice.utils.PointsCalculator;
+import com.rewheel.apiservice.enums.TypePlan;
+import java.math.BigInteger;
 import com.rewheel.apiservice.dto.RouteDTO;
 import com.rewheel.apiservice.entity.GeoPoint;
 import com.rewheel.apiservice.entity.Route;
@@ -28,22 +32,28 @@ public class RouteServiceImpl implements RouteService {
     private final UserRepository userRepository;
 
     @Override
+    @Transactional
     public RouteDTO createRoute(RouteDTO routeDTO) {
         User user = userRepository.findByUuid(routeDTO.getUser_uuid())
                 .orElseThrow(
                         () -> new ResourceNotFound("User not found with UUID: " + routeDTO.getUser_uuid())
                 );
-        user.setPoints(routeDTO.getPoints());
-        userRepository.save(user);
+        double distance = PointsCalculator.distanceKm(routeDTO.getGeo_points());
+        TypePlan plan = user.getSuscription() != null ? user.getSuscription().getPlan() : TypePlan.BASIC;
+        BigInteger points = PointsCalculator.pointsFor(distance, routeDTO.getDuration_minutes(), plan);
+
         Route route = RouteMapper.mapToEntity(routeDTO);
         route.setUser(user);
-        for (GeoPoint geoPoint : route.getGeoPoints()) {
+        route.setDistanceKilometers(distance);
+        route.setPoints(points);
+        for (int i = 0; i < route.getGeoPoints().size(); i++) {
+            GeoPoint geoPoint = route.getGeoPoints().get(i);
             geoPoint.setRoute(route);
-//            GeoPointRepository geoPointRepository = geoPoint.save();
-//            geoPoint.save();
+            geoPoint.setPosition(i);
         }
-        Route savedRoute = routeRepository.save(route);
-        return RouteMapper.mapToRouteDTO(route);
+        RouteDTO savedRoute = RouteMapper.mapToRouteDTO(routeRepository.save(route));
+        userRepository.addPoints(user.getUuid(), points);
+        return savedRoute;
     }
 
     @Override
@@ -61,7 +71,10 @@ public class RouteServiceImpl implements RouteService {
                 .orElseThrow(
                         () -> new ResourceNotFound("Route not found with UUID: " + uuid)
                 );
-        route = RouteMapper.mapUpdateToEntity(route, routeDTO);
+        // Only the name can change, the rest is a record of the ride
+        if (routeDTO.getName() != null && !routeDTO.getName().isBlank()) {
+            route.setName(routeDTO.getName());
+        }
         return RouteMapper.mapToRouteDTO(routeRepository.save(route));
     }
 

@@ -9,9 +9,9 @@ import java.util.List;
 import java.util.UUID;
 
 public interface UserEventService {
-    UserEventDTO createUserEvent(UserEventDTO userEventDTO);
-    String deleteUserInTheEvent(UserEventDTO userEventDTO);
+    UserEventDTO createUserEvent(UUID eventUuid, UUID userUuid);
+    String deleteUserInTheEvent(UUID eventUuid, UUID userUuid);
 
     List<UserDTO> getUsersInTheEvent(UUID eventUUID);
-    Page<EventDTO> getUserEvents(UserEventDTO userEventDTO, int page, String token);
+    Page<EventDTO> getUserEvents(UUID userUuid, int page);
 }

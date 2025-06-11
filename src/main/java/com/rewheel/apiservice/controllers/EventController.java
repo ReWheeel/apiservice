@@ -1,5 +1,7 @@
 package com.rewheel.apiservice.controllers;
 
+import com.rewheel.apiservice.config.Access;
+import org.springframework.security.access.prepost.PreAuthorize;
 import com.rewheel.apiservice.dto.EventDTO;
 import com.rewheel.apiservice.dto.UserDTO;
 import com.rewheel.apiservice.service.EventService;
@@ -7,11 +9,12 @@ import com.rewheel.apiservice.service.UserEventService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigInteger;
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -25,12 +28,14 @@ public class EventController {
     private final UserEventService userEventService;
 
     @PostMapping
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<EventDTO> createEvent(@RequestBody EventDTO eventDTO) {
         EventDTO createdEvent = eventService.createEvent(eventDTO);
         return new ResponseEntity<>(createdEvent, HttpStatus.CREATED);
     }
 
     @PutMapping("/{uuid}")
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<EventDTO> updateEvent(@RequestBody EventDTO eventDTO, @PathVariable UUID uuid) {
         EventDTO updatedEvent = eventService.updateEvent(eventDTO, uuid);
         return ResponseEntity.ok(updatedEvent);
@@ -43,6 +48,7 @@ public class EventController {
     }
 
     @DeleteMapping("/{uuid}")
+    @PreAuthorize(Access.ADMIN)
     public ResponseEntity<String> deleteEvent(@PathVariable UUID uuid) {
         String message = eventService.deleteEvent(uuid);
         return ResponseEntity.ok(message);
@@ -67,13 +73,13 @@ public class EventController {
     }
 
     @GetMapping("/start-date/{startDate}")
-    public ResponseEntity<List<EventDTO>> getAllEventsByStartDate(@PathVariable Date startDate) {
+    public ResponseEntity<List<EventDTO>> getAllEventsByStartDate(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate) {
         List<EventDTO> events = eventService.getAllEventsByStartDate(startDate);
         return ResponseEntity.ok(events);
     }
 
     @GetMapping("/end-date/{endDate}")
-    public ResponseEntity<List<EventDTO>> getAllEventsByEndDate(@PathVariable Date endDate) {
+    public ResponseEntity<List<EventDTO>> getAllEventsByEndDate(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate) {
         List<EventDTO> events = eventService.getAllEventsByEndDate(endDate);
         return ResponseEntity.ok(events);
     }

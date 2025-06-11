@@ -1,5 +1,7 @@
 package com.rewheel.apiservice.repository;
 
+import org.springframework.data.jpa.repository.Modifying;
+import java.math.BigInteger;
 import com.rewheel.apiservice.entity.User;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -21,6 +23,15 @@ public interface UserRepository  extends JpaRepository<User, UUID> {
     Optional<User> findByEmail(String email);
 
     Optional<User> findByUuid(UUID uuid);
+
+    // Both updates run in the database so parallel requests cannot lose points
+    @Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Query("UPDATE User u SET u.points = COALESCE(u.points, 0) + :points WHERE u.uuid = :uuid")
+    void addPoints(@Param("uuid") UUID uuid, @Param("points") BigInteger points);
+
+    @Modifying(flushAutomatically = true, clearAutomatically = true)
+    @Query("UPDATE User u SET u.points = u.points - :points WHERE u.uuid = :uuid AND u.points >= :points")
+    int spendPoints(@Param("uuid") UUID uuid, @Param("points") BigInteger points);
     //* In this part I will search for users by their nickname, name, or email
     //* I create this function beacause JPA doesn't support search by multiple columns
     //* ItsDragon99(Oliver)

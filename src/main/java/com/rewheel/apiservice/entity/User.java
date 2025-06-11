@@ -17,13 +17,11 @@ import java.util.Collection;
 import java.util.UUID;
 
 @Entity
-@Data
+@Getter
+@Setter
 @SuperBuilder
 @AllArgsConstructor
 @NoArgsConstructor
-@Getter
-// @ToString(exclude = {"transactions", "suscription", "routes", "friendships", "userEvents"})
-@ToString
 @Table(name = "users")
 public class User extends BaseEntity implements UserDetails {
 
@@ -37,6 +35,7 @@ public class User extends BaseEntity implements UserDetails {
     private String email;
 
     @Column(unique = false, length = 60, nullable = true)
+    @JsonIgnore
     private String password;
 
     @Column(unique = true, nullable = true, length = 11)
@@ -46,18 +45,16 @@ public class User extends BaseEntity implements UserDetails {
     private String photo;
 
     @Column(columnDefinition = "BIGINT DEFAULT 0")
+    @Builder.Default
     private BigInteger points = BigInteger.valueOf(0);
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
+    @Builder.Default
     private UserRole role = UserRole.USER;
 
 
 
-//    @Override
-//    public Collection<? extends GrantedAuthority> getAuthorities() {
-//        return List.of();
-//    }
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(() -> "ROLE_" + role.name());
@@ -98,28 +95,24 @@ public class User extends BaseEntity implements UserDetails {
         return true;
     }
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     private List<Transaction> transactions;
 
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "suscription_uuid", referencedColumnName = "uuid")
-    @ToString.Exclude
     private Suscription suscription;
 
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
-    @ToString.Exclude
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @JsonIgnore
     private List<Route> routes;
 
     
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
-    @ToString.Exclude
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
     @JsonIgnore
     private List<Friendship> friendships;
 
-    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
-    @ToString.Exclude 
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
 //    @JsonIgnore
     private List<UserEvent> userEvents;
 

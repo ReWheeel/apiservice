@@ -49,20 +49,17 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     }
 
     @Override
-    public User signup(RegisterDTO input) {
+    public UserDTO signup(RegisterDTO input) {
         if (userRepository.findByEmail(input.getEmail()).isPresent()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already in use");
         }
-        if(input.getPassword() != null || !input.getPassword().isEmpty()){
-            input.setPassword(passwordEncoder.encode(input.getPassword()));
-        }
+        input.setPassword(passwordEncoder.encode(input.getPassword()));
         User user = UserMapper.mapRegisterToEntity(input);
         UUID SUSCRIPTION_BASIC_UNIVERSAL = UUID.fromString("b2d68a5b-8d9f-4b24-8c75-3f620aa76029");
         Suscription suscription = suscriptionRepository.findByUuid(SUSCRIPTION_BASIC_UNIVERSAL)
                                     .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Suscription not found"));
         user.setSuscription(suscription);
-        User savedUser = userRepository.save(user);
-        return savedUser;
+        return UserMapper.mapToDTO(userRepository.save(user));
     }
 
     @Override
