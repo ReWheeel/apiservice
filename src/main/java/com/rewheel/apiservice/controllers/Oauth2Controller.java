@@ -1,5 +1,12 @@
 package com.rewheel.apiservice.controllers;
 
+import com.rewheel.apiservice.exception.ErrorDetails;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import com.rewheel.apiservice.dto.UserDTO;
 import com.rewheel.apiservice.dto.auth.LoginJwtDTO;
 import com.rewheel.apiservice.enums.UserRole;
@@ -18,6 +25,7 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.Collections;
 import java.util.Map;
 
+@Tag(name = "Authentication")
 @RestController
 @RequestMapping("/oauth2")
 public class Oauth2Controller {
@@ -30,6 +38,10 @@ public class Oauth2Controller {
         this.authenticationService = authenticationService;
         this.userService = userService;
     }
+    @Operation(summary = "Get a token after the Google login", description = "The browser arrives here from Google.")
+    @ApiResponse(responseCode = "200", description = "OK")
+    @ApiResponse(responseCode = "401", description = "There is no Google session", content = @Content(schema = @Schema(implementation = ErrorDetails.class)))
+    @SecurityRequirements
     @GetMapping("/success")
     public LoginJwtDTO user(@AuthenticationPrincipal OAuth2User principal) {
         if (principal == null) {

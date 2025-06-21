@@ -1,5 +1,6 @@
 package com.rewheel.apiservice.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import com.rewheel.apiservice.entity.User;
 import com.rewheel.apiservice.enums.PaymentMethod;
 import com.rewheel.apiservice.enums.TypePlan;
@@ -22,6 +23,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 public class SuscriptionDTO {
+    @Schema(accessMode = Schema.AccessMode.READ_ONLY)
     private UUID uuid;
 
     @NotNull
@@ -33,12 +35,16 @@ public class SuscriptionDTO {
     @Enumerated(EnumType.STRING)
     private PaymentMethod payment;
 
+    @Schema(example = "Mensual")
     @NotBlank
     private String name;
+    @Schema(example = "cada mes")
     @NotBlank
     private String period;
     private List<String> benefits;
+    @Schema(accessMode = Schema.AccessMode.READ_ONLY)
     private String description;
+    @Schema(description = "MXN", example = "172.00")
     private String price;
     private Date start_date;
     private Date end_date;
