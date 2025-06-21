@@ -1,5 +1,8 @@
 package com.rewheel.apiservice.controllers;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import com.rewheel.apiservice.entity.User;
 import com.rewheel.apiservice.config.Access;
@@ -18,12 +21,14 @@ import java.util.UUID;
 
 import static com.rewheel.apiservice.common.ApiConstant.SUSCRIPTION_BASE_PATH;
 
+@Tag(name = "Subscriptions", description = "Plans and their benefits")
 @RestController
 @RequiredArgsConstructor
 @RequestMapping(SUSCRIPTION_BASE_PATH)
 public class SuscriptionController {
     private final SuscriptionService suscriptionService;
 
+    @Operation(summary = "List the plans")
     @GetMapping("/all")
     public ResponseEntity<Page<SuscriptionDTO>> getAllSuscriptions(@RequestParam(defaultValue = "0") int page) {
         Page<SuscriptionDTO> suscriptions = suscriptionService.getAllSuscriptions(page);
@@ -31,12 +36,15 @@ public class SuscriptionController {
     }
 
 
+    @Operation(summary = "Get a plan")
     @GetMapping("/{uuid}")
     public ResponseEntity<SuscriptionDTO> getSuscriptionByUUID(@PathVariable UUID uuid) {
         SuscriptionDTO suscription = suscriptionService.getSuscriptionByUUID(uuid);
         return ResponseEntity.ok(suscription);
     }
 
+    @Operation(summary = "Create a plan")
+    @ApiResponse(responseCode = "201", description = "Created")
     @PostMapping
     @PreAuthorize(Access.ADMIN)
     public ResponseEntity<SuscriptionDTO> createSuscription(@Valid @RequestBody SuscriptionDTO suscriptionDTO) {
@@ -44,6 +52,7 @@ public class SuscriptionController {
         return ResponseEntity.status(HttpStatus.CREATED).body(createdSuscription);
     }
 
+    @Operation(summary = "Update a plan", description = "Fields left out keep their value.")
     @PutMapping("/{uuid}")
     @PreAuthorize(Access.ADMIN)
     public ResponseEntity<SuscriptionDTO> updateSuscription(@RequestBody SuscriptionDTO suscriptionDTO, @PathVariable UUID uuid) {
@@ -51,6 +60,7 @@ public class SuscriptionController {
         return ResponseEntity.ok(updatedSuscription);
     }
 
+    @Operation(summary = "Delete a plan and its events")
     @DeleteMapping("/{uuid}")
     @PreAuthorize(Access.ADMIN)
     public ResponseEntity<String> deleteSuscription(@PathVariable UUID uuid) {
@@ -59,6 +69,7 @@ public class SuscriptionController {
     }
 
     // Demo only: the plan changes right away, no payment is taken
+    @Operation(summary = "Change your plan", description = "No payment is taken.")
     @PostMapping("/{uuid}/subscribe")
     public ResponseEntity<SuscriptionDTO> subscribe(@PathVariable UUID uuid, @AuthenticationPrincipal User user) {
         return ResponseEntity.ok(suscriptionService.subscribe(user.getUuid(), uuid));
